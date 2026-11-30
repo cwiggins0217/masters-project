@@ -4,19 +4,31 @@ subtitle: "Enriching OpenSCAP Reports with Security and Functional Impact"
 author: "Christopher Wiggins"
 date: "November 2026"
 
-toc: true
-toc-depth: 1
-number-sections: true
+toc: false
+numbersections: true
+documentclass: IEEEtran
+classoption:
+    - conference
 
-documentclass: report
-fontsize: 11pt
-geometry:
-    - margin=1.00in
+syntax-highlighting: idiomatic
 header-includes:
+    - \usepackage{listings}
     - \raggedright
+    - |
+      \lstset{
+              basicstyle=\ttfamily\footnotesize,
+              linewidth=\columnwidth,
+              xleftmargin=0pt,
+              xrightmargin=0pt,
+              resetmargins=true,
+              breaklines=true,
+              breakatwhitespace=false,
+              breakautoindent=false,
+              breakindent=1em,
+              columns=fullflexible,
+              keepspaces=true,
+          }
 ---
-
-\newpage
 
 ```abstract
 
@@ -137,13 +149,14 @@ real document has more srtucture, this shows the part that will be
 transformed:
 ```xslt
 <xccdf:TestResult
-    xmlns:xccdf="http://checklists.nist.gov/xccdf/1.2">
+ xmlns:xccdf=
+ "http://checklists.nist.gov/xccdf/1.2">
 
-  <xccdf:rule-result
-      idref="xccdf_org.ssgproject.content_rule_sshd_disable_root_login">
-    <xccdf:result>fail</xccdf:result>
+ <xccdf:rule-result
+  idref="xccdf_org.ssgproject
+  .content_rule_sshd_disable_root_login">
+   <xccdf:result>fail</xccdf:result>
   </xccdf:rule-result>
-
 </xccdf:TestResult>
 ```
 
@@ -195,28 +208,27 @@ output document, for example, the resulting HTML report [4].
 
 ```xslt
 <xsl:stylesheet version="1.0"
-    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-    xmlns:x="http://checklists.nist.gov/xccdf/1.2"
-    exclude-result-prefixes="x">
+ xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+ xmlns:x="http://checklists.nist.gov/xccdf/1.2"
+ exclude-result-prefixes="x">
 
-  <xsl:output method="html" encoding="UTF-8" indent="yes"/>
+ <xsl:output method="html"
+ encoding="UTF-8" indent="yes"/>
 
-  <!-- Starting template: process the document as a whole. -->
-  <xsl:template match="/">
-    <html>
-      <head>
-        <title>Assessment results</title>
-      </head>
-      <body>
-        <h1>Assessment results</h1>
+ <xsl:template match="/">
+  <html>
+   <head>
+    <title>Assessment results</title>
+     </head>
+     <body>
+      <h1>Assessment results</h1>
 
-        <!-- Find each XCCDF rule result and process it with a matching template. -->
-        <xsl:apply-templates select="//x:rule-result"/>
-      </body>
-    </html>
-  </xsl:template>
+      <xsl:apply-templates select=
+      "//x:rule-result"/>
+     </body>
+  </html>
+</xsl:template>
 
-  <!-- This template runs once for each x:rule-result element. -->
   <xsl:template match="x:rule-result">
     <div class="rule">
       <h2>
@@ -233,10 +245,12 @@ output document, for example, the resulting HTML report [4].
           <p>The rule passed its check.</p>
         </xsl:when>
         <xsl:when test="x:result = 'fail'">
-          <p>The system did not meet this rule's conditions.</p>
+          <p>The system did not meet
+          this rule's conditions.</p>
         </xsl:when>
         <xsl:otherwise>
-          <p>Review the recorded result for this rule.</p>
+          <p>Review the recorded
+          result for this rule.</p>
         </xsl:otherwise>
       </xsl:choose>
     </div>
@@ -508,14 +522,16 @@ transport failure, and mismatched scan metadata.
 The November 17 used a prepared baseline with a root public key
 deliberately placed and authorized to test direct root SSH access.
 
-| Measurement | Before intervention | After intervention |
-|---|---|---|
-| Effective `PermitRootLogin` | `without-password` | `no` |
-| `sshd_disable_root_login` | Fail | Pass |
-| Drop-in permissions rule | Pass | Pass |
-| Controlled direct-root SSH | Root identity; exit 0 | Authentication denied; exit 255 |
-| `cis-test` login followed by sudo | Succeeded; exit 0 | Succeeded; exit 0 |
-| Full-profile scan exit | 2 | 2 |
+| Measurement                       | Before intervention   | After intervention              |
+|---                                |---                    |---                              |
+| Effective `PermitRootLogin`       | `without-password`    | `no`                            |
+| `sshd_disable_root_login`         | Fail                  | Pass                            |
+| Drop-in permissions rule          | Pass                  | Pass                            |
+| Controlled direct-root SSH        | Root identity; exit 0 | Authentication denied; exit 255 |
+| `cis-test` login followed by sudo | Succeeded; exit 0     | Succeeded; exit 0               |
+| Full-profile scan exit            | 2                     | 2                               |
+
+: Test {.float}
 
 The intervention added a root-owned, mode 0600 SSH drop-in setting
 `PermitRootLogin no`. The recorded procedure validated and reloaded SSH.
@@ -537,10 +553,12 @@ evidence and information will be displayed here
 The separate November 4-5 run demonstrates why related-rule context
 matters:
 
-| Rule | Pre | Initial post | Follow-up |
-|---|---|---|---|
-| Disable root SSH login | Fail | Pass | Pass |
-| SSH drop-in permissions | Pass | Fail | Pass |
+| Rule                    | Pre  | Initial post | Follow-up |
+|---                      |---   |---           |---        |
+| Disable root SSH login  | Fail | Pass         | Pass      |
+| SSH drop-in permissions | Pass | Fail         | Pass      |
+
+: Results after hardening {.float}
 
 The new drop-in was recorded with mode 0644, and the permissions result
 failed. The later correction to mode 0600 restored a pass. This is an
