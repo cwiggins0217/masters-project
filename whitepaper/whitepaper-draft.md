@@ -517,10 +517,88 @@ The assessment builder and renderer were evaluated for the following:
 The package's tests cover recorded pre/post outcomes, missing evidence,
 transport failure, and mismatched scan metadata.
 
-## Main system experiment: Fresh SSH run
+## First system experiment: Fresh SSH run
 
-The November 17 used a prepared baseline with a root public key
-deliberately placed and authorized to test direct root SSH access.
+The first experiment I performed, for the purposes of this paper will be
+called "EXP-01", examined whether disabling direct SSH login for root
+changed the relevant OpenSCAP result and blocked that tested access path
+while preserving normal administration through the user cis-test.
+
+There was an initial experiment run on November 4th, and a cleaner
+follow-up demonstration on November 17th, which will be kept separate.
+The first exposed a permissions regression, while the later demonstrated
+the access change with the drop-in permissions correct from the start.
+
+The prepared baseline, named "scap-exp01, Proxmox ID 100", was based on
+a snapshot named "exp01-pre", and a clone of the control running Ubuntu
+24.04.5 LTS with Linux kernel 6.8.0-147-generic. The scans used OpenSCAP
+1.3.9 and ComplianceAsCode Security Guide 0.1.82 and `CIS Ubuntu 24.04
+LTS Level 1 Server` profile.
+
+The main control was `sshd_disable_root_login`. Before the change, the
+effective SSH configuration included:
+
+- `PermitRootLogin without-password`
+- `PubkeyAuthentication yes`
+- `PasswordAuthentication yes`
+
+The `without-password` configuration allowed root to authenticate with a
+public key. For the experiment, an authorized public key for root was
+deliberately installed to be able to measure the effect of the
+configuration, i.e. if that known access path was denied or allowed.
+A key for `cis-test` user was also tested using `sudo ssh`. The
+pre-scan reported `sshd_disable_root_login: fail`, which was the
+expected result.
+
+The intervention added a root-owned, mode 0600 SSH drop-in setting
+`PermitRootLogin no`. The recorded procedure validated and reloaded SSH
+with `sshd -T` and reported `permitrootlogin no`. The file hash of the
+authorized key remained unchanged across the intervention,
+distinguishing the configuration change from a change to the file. The
+result supports the following: the tested root SSH route changed from
+successful to denied while the tested account administrative workflow
+remained available. The post root ssh attempt returned exit-code 255,
+while `cis-test` user sudo ssh test succeeded with exit 0 and returned
+the root identity. The post-scan reported `root-login` rule as a pass,
+which was the expected result. It does not establish that every
+administrative task or service remained functional. Other SSH
+cipher, key-exchange, and MAC checks remained `failed`, which is why
+the profile scan still exited 2.
+
+The experiment revealed an unintended side effect: the new drop-in was
+mode 0644, so the related `file_permissions_sshd_drop_in_config` rule
+changed from pass to fail. The affected file was corrected to 0600 and a
+targeted follow-up scan passed the rule for both the root-login and drop-in
+permissions. This was a separate, targeted follow-up, not another
+full-profile scan.
+
+The original full scans both returned exit code 2. The aggregate counts
+in the HTML stayed at 229 pass, 114 fail, and 65 "not applicable", even
+though two individual rules moved in opposite directions. (Totals alone
+concealed the root-login improvement and the permissions regression)
+
+The later November 17th experiment used the same `PermitRootLogin`
+change, but created the drop-in as 00-exp01-demo.conf with mode 0600 and
+root ownership, effectively preventing the earlier unexpected
+permissions error. The recorded pre-post datastream was identical.
+
+Before the intervention, the controlled root SSH test succeeded with
+exit code 0 and returned UID 0. After the intervention, the verbose SSH
+log supported authentication denial, and the test returned exit code
+255. The `cis-test` login followed by sudo ssh succeeded both before and
+after, with exit code 0.
+
+- `sshd_disable_root_login:` fail-> pass
+- `file_permissions_sshd_drop_in_config:` pass -> pass
+- Full-profile scan exit 2 before and after
+
+Other SSH checks, including cipher, key-exchange, and MAC findings,
+remained failed. These controls are outside of the scope of the
+experiment.
+
+```sh
+evidence and information will be displayed here
+```
 
 | Measurement                       | Before intervention   | After intervention              |
 |---                                |---                    |---                              |
@@ -531,61 +609,140 @@ deliberately placed and authorized to test direct root SSH access.
 | `cis-test` login followed by sudo | Succeeded; exit 0     | Succeeded; exit 0               |
 | Full-profile scan exit            | 2                     | 2                               |
 
-: Test {.float}
-
-The intervention added a root-owned, mode 0600 SSH drop-in setting
-`PermitRootLogin no`. The recorded procedure validated and reloaded SSH.
-The file hash of the authorized key remained unchanged across the
-intervention, distinguishing the configuration change from a change to
-the file. The result supports the following: the tested root SSH route
-changed from successful to denied while the tested account
-administrative workflow remained available. It does not establish that
-every administrative task or service remained functional. Other SSH
-cipher, key-exchange, and MAC checks remained `failed`, which is why the
-profile scan still exited 2.
-
-```sh
-evidence and information will be displayed here
-```
-
-## Historical SSH permissions case
-
-The separate November 4-5 run demonstrates why related-rule context
-matters:
-
-| Rule                    | Pre  | Initial post | Follow-up |
-|---                      |---   |---           |---        |
-| Disable root SSH login  | Fail | Pass         | Pass      |
-| SSH drop-in permissions | Pass | Fail         | Pass      |
-
-: Results after hardening {.float}
-
-The new drop-in was recorded with mode 0644, and the permissions result
-failed. The later correction to mode 0600 restored a pass. This is an
-example of a related control changing the interpretation of the
-remediation.
+: EXP-01 Results {.float}
 
 ## Supporting Observations
 
-In the nginx experiment, the baseline served the expected page with HTTP
-200. Later, nginx was disabled and inactive while its package remained
-installed. The draft shows the complete paired evidence/report
-presentation was not part of the... well fuck me
+The November 17th experiment showed us that the change in
+`PermitRootLogin` from `without-password` to `no` changed the selected
+OpenSCAP rule from fail to pass. The captured test and log showed that
+the direct-root SSH path succeeded before the intervention and was
+denied afterword, showing a meaningful change in both compliance and
+security for the selected control. The tested user path for `cis-test`
+also remained available. Additionally, the November 4th experiment
+separately showed why related rules matter: the root-login result
+improved while the new drop-in's permissions regressed, then both
+selected rules passed after a correction.
+
 
 ## Overall Interpretation
 
+Overall, as this was a controlled access-path test, this is not proof
+that changes prevent all attacks on root or demonstrates credential
+theft or exploitation. The results support a conditional recommendation
+to keep the root login restriction where user account administration
+meets the host's requirements, and separately review automation that
+relies on direct root SSH.
 
+
+## Second system experiment: nginx service availability and exposure
+
+The second experiment, named `EXP-02`, was intended to examine two
+related but different CIS checks: whether nginx is installed, and
+whether its service is enabled or running. The point was to distinguish
+software presence from service operation, while checking what disabling
+nginx does to a legitimate web request.
+
+The baseline machine was cloned from the same control as the EXP-01. The
+second experiment had nginx 1.24.0 installed from the default ubuntu
+repository, and created a test page at /var/www/html/exp02.txt  with the
+expected text "exp02-baseline-v1". Before the intervention, a request
+returned HTTP 200 and the page checksum was recorded.
+
+The nginx experiment seeks to separates three states that are easy to
+conflate:
+
+1. *Package installed*: nginx files are present.
+2. *Service Enabled*: systemd is configured to start nginx automatically.
+3. *Service active and reachable*: nginx is running and the test client
+   can reach the web page.
+
+The benchmark rules address separate parts of the whole:
+`package_nginx_removed` checks package presence, while
+`service_nginx_disabled` concerns the service. Both belong to the
+benchmark's "web server services are not in use" control.[5]
+
+The baseline scan reported both rules as failing:
+
+- `package_nginx_removed:` nginx was installed.
+- `service_nginx_disabled`: nginx was enabled and running.
+
+These findings identify configuration states and do no establish the
+possibility of an attacker exploiting nginx. The HTTP check adds evidence
+that the test page was being served from the test client's position.
+
+The recorded intervention was to disable nginx with `systemctl disable
+nginx`. The service was later confirmed inactive and disabled. The
+package remained installed, so this condition tested service
+disablement, not package removal. The CIS content's suggested remediation
+for the service rule uses `systemctl mask --now nginx.service`.
+
+The pre-intervention test included an HTTP request to test the nginx
+service, which resulted in an HTTP 200 response.
+
+
+| Condition                          | Package Rule     | Service Rule                                  | Functional Check                           |
+|---                                 |---               |---                                            |---                                         |
+| nginx serving test page            | fail             | fail                                          | HTTP 200 with expected content             |
+| service disabled, package retained | expected to fail | expected to pass if requred state was reached | repeat same HTTP request and record result |
+| package removed                    | expected to pass | exptected to pass if service is absent        | repeat same request, record response       |
+
+:test {.float}
+
+The complete paired scan and post-intervention HTTP record still need to
+be assembled, so the above will be treated as an observation, not a
+claim for a measured HTTP failure or scan pass.
+
+## System experiment 3: cron directory permissions
+
+The third experiment, named "EXP-03" is a permissions change to
+/etc/cron.d, followed by a check that a scheduled heartbeat job ran. It
+ran on a cloned VM similar to the former experiments with changes only
+to cron. The baseline /etc/cron.d was recorded as mode 0755, owned by
+root:root. The experiment changed the directory to 0700, which leaves
+the owner and root with read, write and execute permissions, while group
+and other users lose access to list or traverse. A user named
+'exp03-probe' was created to test listing and reading the heartbeat job
+before and after the change.
+
+After the permission change, the cron restart returned exit code 0 and
+the service was reported active. The heartbeat log contains entries at
+one-minute intervals through 21:54:01 UTC; the log was read at 21:54:25
+UTC. This supports the conclusion that the measured heartbeat continued
+during the observed period, including after the cron restart. It doesn't
+prove that other scheduled jobs on the system continued to work or that
+the permission change is safe for every cron workload.
+
+The targeted rule `file_permissions_cron_d` from the OpenSCAP scan
+changed from fail before the intervention to pass in the first post-scan
+and the repeat post-scan. The scan exit codes were 2 before and 0 for
+both post-scans. Each result file contains 648 entries: one evaluated
+rule and 647 marked `notselected`.
+
+Evidence also showed that the exp03-user could list and read the
+heartbeat job before the change, but not after. Appending to the job
+with `cat '' >> /etc/cron.d/file`` was denied both before and after.
+Administrator reading succeeded and the heartbeat continued both before
+and after cron restarted successfully.
+
+The change restricts group and other users from reading or traversing
+/etc/cron.d, but mode 0755 from before intervention already denied them
+write access. Therefore, the change does not by itself demonstrate that
+an unprivileged user was prevented from modifying cron jobs; the
+recorded modes indicate that they lacked that write permission
+beforehand.
+
+After tightening access to the cron configuration directory, the
+observed scheduled task kept running through the test window.
 
 # Discussion
 
-Overall, I think there is enough evidence to support that the prototype
-demonstrated the ability to combine scan results with selected
+Overall, the results show there is enough evidence to support that the
+prototype demonstrated the ability to combine scan results with selected
 configuration and behavior evidence into a report and change its
 interpretation between different (before/after) phases. Barring
 limitations of the method and data gathered, the demonstration was
 within the tested scope.
-
-The SSH result shows that
 
 
 # Conclusion and Future Work
@@ -618,3 +775,5 @@ The SSH result shows that
 [3] https://csrc.nist.gov/pubs/ir/7275/r4/upd1/final
 
 [4] https://www.w3.org/TR/xslt-10/
+
+[5] https://complianceascode.github.io/content-pages/rendered-policies/ubuntu2404/cis_ubuntu2404.html?utm_source=chatgpt.com
