@@ -1,0 +1,48 @@
+\begin{thebibliography}{6}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{ComplianceAsCode Project}()]{complianceascode-ubuntu2404}
+{ComplianceAsCode Project}.
+\newblock Guide to the secure configuration of ubuntu 24.04: Cis level 1
+  server.
+\newblock URL
+  \url{https://complianceascode.github.io/content-pages/guides/ssg-ubuntu2404-guide-cis_level1_server.html}.
+\newblock Content release v0.1.82; profile aligned with CIS Benchmark v1.0.0.
+
+\bibitem[{MITRE}()]{mitre-t1078-003}
+{MITRE}.
+\newblock Valid accounts: Local accounts, t1078.003.
+\newblock MITRE ATT\&CK.
+\newblock URL \url{https://attack.mitre.org/techniques/T1078/003/}.
+
+\bibitem[{National Institute of Standards and Technology}(2011)]{nist-xccdf12}
+{National Institute of Standards and Technology}.
+\newblock Specification for the extensible configuration checklist description
+  format (xccdf) version 1.2.
+\newblock NISTIR 7275 Rev. 4, NIST, 2011.
+
+\bibitem[{National Institute of Standards and Technology}(2018)]{nist-scap13}
+{National Institute of Standards and Technology}.
+\newblock The technical specification for the security content automation
+  protocol (scap): Scap version 1.3.
+\newblock Special Publication 800-126 Rev. 3, NIST, 2018.
+
+\bibitem[{OpenSCAP Project}()]{openscap-manual}
+{OpenSCAP Project}.
+\newblock \emph{OpenSCAP User Manual}.
+\newblock OpenSCAP Project.
+\newblock URL
+  \url{https://static.open-scap.org/openscap-1.3/oscap_user_manual.html}.
+\newblock Version 1.3.x.
+
+\bibitem[{World Wide Web Consortium}(1999)]{w3c-xslt10}
+{World Wide Web Consortium}.
+\newblock Xsl transformations (xslt) version 1.0.
+\newblock W3C Recommendation, 1999.
+\newblock URL \url{https://www.w3.org/TR/xslt-10/}.
+
+\end{thebibliography}

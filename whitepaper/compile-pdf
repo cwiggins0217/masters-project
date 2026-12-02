@@ -3,8 +3,9 @@
 
 # use this when ready to start editing citations
 pandoc whitepaper-draft.md \
-	--template=./conference_101719.tex \
-	--pdf-engine=xelatex \
+	--standalone \
+	--natbib \
+	--bibliography=references.bib \
 	-o whitepaper.tex
 
 xelatex whitepaper.tex
@@ -12,4 +13,4 @@ bibtex whitepaper
 xelatex whitepaper.tex
 xelatex whitepaper.tex
 
-cp paper.pdf $WIN/Downloads/
+cp whitepaper.pdf $WIN/Downloads/
