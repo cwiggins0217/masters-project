@@ -1,0 +1,37 @@
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Debian) (preloaded format=xelatex 2026.12.2)  2 DEC 2026 13:08
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**whitepaper.tex
+(./whitepaper.tex
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-09-09>
+
+! LaTeX Error: Environment Shaded undefined.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.1 \begin{Shaded}
+                  
+? 
+! Emergency stop.
+ ...                                              
+                                                  
+l.1 \begin{Shaded}
+                  
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+ 
+Here is how much of TeX's memory you used:
+ 14 strings out of 469594
+ 407 string characters out of 5461884
+ 431020 words of memory out of 5000000
+ 29269 multiletter control sequences out of 15000+600000
+ 628489 words of font info for 40 fonts, out of 8000000 for 9000
+ 14 hyphenation exceptions out of 8191
+ 11i,0n,13p,60b,16s stack positions out of 10000i,1000n,20000p,200000b,200000s
+No pages of output.

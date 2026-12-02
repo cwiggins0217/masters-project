@@ -3,31 +3,12 @@ title: "Context-aware Assessment of Linux Hardening"
 subtitle: "Enriching OpenSCAP Reports with Security and Functional Impact"
 author: "Christopher Wiggins"
 date: "November 2026"
+bibliography: references.bib
 
-toc: false
-numbersections: true
 documentclass: IEEEtran
-classoption:
-    - conference
+classoption: conference
 
 syntax-highlighting: idiomatic
-header-includes:
-    - \usepackage{listings}
-    - \raggedright
-    - |
-      \lstset{
-              basicstyle=\ttfamily\footnotesize,
-              linewidth=\columnwidth,
-              xleftmargin=0pt,
-              xrightmargin=0pt,
-              resetmargins=true,
-              breaklines=true,
-              breakatwhitespace=false,
-              breakautoindent=false,
-              breakindent=1em,
-              columns=fullflexible,
-              keepspaces=true,
-          }
 ---
 
 ```abstract
@@ -43,7 +24,7 @@ and remediation of security vulnerabilities. The Security Content Automation
 Protocol (SCAP), developed by the National Institute of Standards and
 Technology (NIST), was created to facilitate this solution, and is an
 attempt to provide a standard that could be used by different products
-to automate security compliance scanning and hardening.
+to automate security compliance scanning and hardening \cite{nist-scap13}.
 
 OpenSCAP assesses a system's security compliance against established
 baselines and scans for known software vulnerabilities. It provides
@@ -57,11 +38,12 @@ and software versions against vulnerability databases like Red Hat
 Security Advisories or CVEs to identify security flaws.
 
 OpenSCAP evaluates security configuration using SCAP content and can
-produce reports from the resulting assessments. ComplianceAsCode
-supplies machine-readable security policies, including content
-implementing CIS guidance. These capabilities provide the foundation
-for this project; the proposed enrichment supplements the existing
-report rather than replacing its checks or remediation information.
+produce reports from the resulting assessments \cite{openscap-manual}.
+ComplianceAsCode supplies machine-readable security policies, including
+content implementing CIS guidance. These capabilities provide the
+foundation for this project; the proposed enrichment supplements the
+existing report rather than replacing its checks or remediation
+information.
 
 One of the weaknesses of the current implementation of OpenSCAP is that
 the reports generated can be difficult to read and use by the user. The
@@ -127,22 +109,24 @@ tools that allow administrators to assess, measure, and enforce security
 controls. It is a software for evaluating security configuration and
 vulnerability content expressed through SCAP specifications. SCAP is a
 family of specifications; XCCDF provides a structured format for
-checklists, benchmarks, rules, and assessment results [1]. OpenSCAP can
-evaluate a SCAP datastream against a chosen profile and produce
-machine-readable results and an HTML report. Depending on content,
-checks may use OVAL or another supported check engine [2]. OpenSCAP can
-generate remediation scripts from the resulting XCCDF content, in the
-form of a bash script or an Ansible yaml playbook.
+checklists, benchmarks, rules, and assessment results
+\cite{nist-scap13}. OpenSCAP can evaluate a SCAP datastream against a
+chosen profile and produce machine-readable results and an HTML report.
+Depending on content, checks may use OVAL or another supported check
+engine \cite{openscap-manual}. OpenSCAP can generate remediation scripts
+from the resulting XCCDF content, in the form of a bash script or an
+Ansible yaml playbook.
 
-### XCCDF and it's use by OpenSCAP
+## XCCDF and it's use by OpenSCAP
 
 XCCDF is "A structured collection of security configuration rules for
-some set of target systems." It is an XML format for expressing
+some set of target systems."\cite{nist-xccdf12}. It is an XML format for expressing
 security checklists and benchmarks. It is designed to support generating
 documentation for tailoring based on organization and situation and automate
 compliance testing through scoring. The specification defines a data
 model and format for storing results of checklists and other guides, and
-therefore facilitates a more common use of better security practices [3].
+therefore facilitates a more common use of better security practices
+\cite{nist-xccdf12}.
 
 example 1.1: an XCCDF result records a rule identifier and its result. The
 real document has more srtucture, this shows the part that will be
@@ -187,7 +171,7 @@ these should not be treated as interchangeable. Scan results are narrower than
 a security verdict. From the result definitions, it follows that a failed check
 establishes nonconformance with a rule's conditions, but by itself, it does not
 prove an attacker can exploit the system. Likewise, a passing check does not
-prove the entire system is secure [2].
+prove the entire system is secure \cite{openscap-manual}.
 
 OpenSCAP is the evaluator. For example, in the lab, it receives the
 Ubuntu SCAP content and the CIS Level 1 Server profile, evaluates the
@@ -195,7 +179,7 @@ selected checks against the VM, and records results. The content is
 packaged as a SCAP source data stream, which may bundle the XCCDF
 benchmark with check definitions and platform applicability information.
 OpenSCAP can save "machine-readable" results and generate an HTML report
-from those results [2].
+from those results \cite{openscap-manual}.
 
 ## Overview of XSLT
 
@@ -203,7 +187,7 @@ XSLT is a language for transforming XML documents, and the technology
 used for OpenSCAP's XCCDF stylesheets. A stylesheet contains templates
 that match parts of an input document. "XPath" expressions select
 elements or values from the XML and the templates use them to build an
-output document, for example, the resulting HTML report [4].
+output document, for example, the resulting HTML report \cite{w3c-xslt10}.
 
 
 ```xslt
@@ -277,10 +261,10 @@ and the XSLT displays it.
 OpenSCAP can provide more detail than a pass/fail label. It's HTML
 reports can contain detailed check information. For OVAL-based checks,
 the manual says full OVAL results files are generated when
-`--oval-results` is requested.
+`--oval-results` is requested \cite{openscap-manual}.
 
 The evaluation of the experiment does not measure usability or broad
-effectiveness of ... The project demonstrates a prototype and selected
+effectiveness of. The project demonstrates a prototype and selected
 cases, it can not claim that administrators make better decisions or
 that the report improves security overall until user study or broader
 comparative evaluation is conducted.
@@ -375,7 +359,7 @@ even more notes and information
 
 ## First applied intervention
 
-The first interventioned applied to the experiment VM was an addition of
+The first intervention applied to the experiment VM was an addition of
 a root-owned (file mode 0600) SSH configuration drop-in setting:
 `PermitRootLogin no`. SSH configuration was then validated and the
 service was reloaded. The evidence recorded the effective setting and
@@ -406,15 +390,14 @@ root-login experiment failed.
 
 ## Testing reporting logic
 
-## Separating experiments
-
-
 # System Design and Implementation
+
+## Architecture and Data Flow
 
 The prototype system is an evidence layer around OpenSCAP, not a
 replacement scanner.
 
-![System Design Overview](charts/td.png)
+![System Architecture Overview](charts/td.png)
 
 The system uses three kinds of input, each with a different role:
 
@@ -465,6 +448,14 @@ were authentic.
 
 ## "Dynamic" Reporting
 
+The starting point was the HTML report generated from an OpenSCAP XCCDF
+result file. The file presented benchmark rules, the scan's pass/fail
+outcomes, and the associated check details. The report provided an
+authoritative record of the evaluated scan, but lacked proper details
+and context that would help an administrator understand the
+preconditions of the configuration that led to the result, why each
+control matters, and what evidence might verify operation.
+
 I established earlier that the prototype is capable of generating
 reports "dynamically". "Dynamic" in this context is referring to the
 ability of the report generator to update the interpretation of the scan
@@ -476,23 +467,250 @@ login, and the "post" report can show the rule passing and the
 root-login test begin denied, while the named-account administrative
 test remains successful.
 
-(will provide screenshots here illustrating above)
+## Enrichment
+
+The first extension added curated rule context to the report. An
+external context document maps a rule to relevant context using the
+benchmark identifier and version, along with the rule identifier. The
+enrichment stylesheet reads the document and renders a contextual
+section alongside the corresponding rule in the HTML report.
+
+Depending on the rule, the section can include a review status, an
+explanation or guidance, source references, and ATT&CK reference,
+verification guidance, and known limitations. For example, it can tell
+the user what a rule is intended to protect and point to relevant
+documentation containing more information. The benchmark and rule
+matching makes the mapping specific to the content being scanned rather
+than relying only on a rule name or broad topic.
+
+This stage enriches the interpretation of the OpenSCAP result, but it
+does not change the scan or determine whether the target is compliant.
+The added context is curated reference material, not a new observation
+about the host. The report therefore keeps the scan result distinct from
+the explanatory material.
+
+The template matches context using the benchmark ID, version, and rule
+ID, then renders the review status and curated guidance.
+
+```xslt
+<xsl:variable name="entry"
+  select="$map/e:benchmark[
+    @id=$benchmark/@id and @version=$benchmark/
+    cdf:version]/e:rule[@id=$item/@id]"/>
+
+<xsl:when test="$entry">
+  <p><strong>Review status: </strong>
+    <xsl:value-of select="$entry/@review-status"/>
+  </p>
+  <xsl:for-each select="$entry/e:guidance">
+    <h5><xsl:value-of select="@heading"/></h5>
+    <p><xsl:value-of select="e:text"/></p>
+  </xsl:for-each>
+</xsl:when>
+```
+
+## Evidence-based Assessment
+
+The next extension added an assessment tied to the experiment's scan
+phases, such as pre-remediation, post-remediation, and follow-up. A
+separate assessment document contains phase-specific metadata and
+observations. The report stylesheet receives that document and a phase
+selection, then associates the evidence with the relevant rule result.
+
+The assessment section explains the reason for the evaluated result,
+identifies the rule and phase, and presents the configuration or
+operational evidence captured for that phase. It can also summarize
+security effect and functional verification, provide decision or
+remediation guidance, and list supporting evidence and documentation.
+For example, in EXP-01, the report can show the effective
+`PermitRootLogin` value alongside the rule's scan result and the
+access-test evidence for that phase.
+
+Before explaining a pass or fail, the template checks whether the
+captured configuration agrees with the scan result. If they conflict, it
+reports the cause as "indeterminate" rather than guessing.
+
+```xslt
+<xsl:when test="
+  $p/consistency/@status!='consistent'
+  or not($p/consistency/@status)
+  or (($setting/value='no') != ($result='pass'))
+">
+  The cause is indeterminate because the scan and
+  configuration evidence require reconciliation.
+</xsl:when>
+<xsl:when test="$result='pass'">
+  The captured setting meets this requirement and
+  supports the PASS result.
+</xsl:when>
+<xsl:otherwise>
+  The captured setting differs from the
+  required value and supports
+  the FAIL result.
+</xsl:otherwise>
+```
+
+A key design decision was to avoid presenting mismatched or incomplete
+inputs as a confident conclusion. The assessment checks that its phase
+and rule information correspond to the selected scan, including metadata
+such as the target, profile, timestamps, and result status. If required
+information is missing, duplicated, or inconsistent, the report
+identifies the assessment as indeterminate. Where the experiment did not
+capture a detail, the report says so instead of inferring it from a
+pass/fail result.
+
+| Report iteration  | Added content                                                                                                                                                                                   | Contribution                                                                                                                                           |
+|---                |---                                                                                                                                                                                              |---                                                                                                                                                     |
+| Default OpenSCAP  | XCCDF rule results and check details in the generated HTML report.                                                                                                                              | Preserves the scan’s findings, but leaves their broader security and operational meaning to the reader.                                                |
+| Enriched report   | Curated rule context matched by benchmark, version, and rule ID: explanations, review status, references, and relevant limitations or verification guidance.                                    | Places guidance beside the finding without changing the underlying OpenSCAP result.                                                                    |
+| Assessment report | Phase-specific experiment evidence linked to the scan: reason for the result, observed configuration, security or functional observations where captured summary, and supporting documentation. | Shows how the finding relates to the tested system state before or after remediation. Missing or inconsistent evidence is identified as indeterminate. |
+
+: Progress from Default Report to Enriched Assessment Report {.float}
+
+## Integration and Rule-Specific Handling
+
+The report extensions are integrated into OpenSCAP's existing HTML
+rendering path. The report implementation stylesheet
+`xccdf-report-imple.xsl` includes the enrichment and assessment
+stylesheets. Within the existing rule-detail panel, it calls the
+evidence-assessment template and then the security-context template,
+passing the current rule and, for assessment, the current XCCDF test
+rule status. This places the new material alongside the original check
+details while preserving OpenSCAP's existing result and report
+structure.
+
+The two additions use separate inputs and serve different purposes. The
+enrichment template reads a curated context document through the
+`enrichment-file` parameter. It matches entries against the current
+benchmark ID and version and rule ID, then renders material such as the
+review status, explanation, references, and limitations. If no mapping
+exists, it displays a message that context is unavailable. This lookup
+is rule-specific, but its rendering logic is shared across rules.
+
+The assessment template reads experiment data through `assessment-uri`
+and selects a scan phase through `assessment-phase`. It associates the
+assessment entry with the current rule and XCCDF test result. Before
+presenting an explanation, it checks that the selected phase and rule
+are unique and that key metadata such as the test-result ID, target,
+profile, etc. matches the report. When the inputs cannot be matched
+reliably, it reports the assessment as indeterminate.
+
+Assessment content is specialized for the experiments rather than
+generated from a universal rule interpretation. In the SSH experiment,
+the template checks the captured effective `PermitRootLogin` setting
+against the scan result. It also displays related SSH drop-in
+permission results and any supplied root-login and administrator-access
+test evidence. If per-file permissions were not captured, the report
+says that those details are unavailable instead of inferring them from
+the rule status.
+
+[maybe put the following in the experiments section]
+For EXP-03, the assessment template dispatches the
+`file_permissions_cron_d` rule to a separate cron-specific template.
+That template checks the assessment metadata against the scan's
+benchmark, version, phase, target, profile, timestamp, and rule result.
+It then renders the recorded directory mode, observed security effect,
+functional verification, related rule results, decision guidance, and
+evidence references. The report also qualifies those observations: for
+example, a heartbeat or service check provides evidence about that
+tested function, but does not prove that every scheduled job behaved
+correctly.
 
 ## Implementation and Validation Boundaries
 
-The earlier workflow utilized a script written in perl to compare and
-convert information. The November 17 package describes a newer python
-assessment builder and its XSLT integration; those should be presented
-as project stages, not as if one implementation replaced every earlier
-component in the repository. The package's tests check selected software
-behaviors, including missing evidence, transport errors, conflicting
-output, wrong-host output, and mismatched metadata. They support the
-assessment logic's handling of those cases and are not independent
-security experiments.
+The main limitation of the prototype is that the report adds
+interpretation to selected OpenSCAP results, but it does not make the
+underlying scan "more comprehensive", which is a qualitative and
+subjective measurement and those additions depend on their own data
+sources and rules.
 
-In the Nov 18 draft, the packaged transforms and tests had run, while
-integration into the intended checkout, recording the integrated
-revision, and visual browser review were still listed as follow-up work.
+Enrichment requires a context entry that matches the benchmark ID,
+version, and rule ID. That specificity helps avoid attaching guidance to
+the wrong version of a rule, but it also means the report only has
+enriched context for rules that have been mapped. If the benchmark
+version or rule ID changes, the mapping may stop matching until it is
+reviewed and updated. The template can report that no context matches,
+but it currently does not automatically discover or write new guidance.
+
+The context itself is maintained material. Explanations, ATT&CK
+references, verification advice, and limitations may become outdated or
+may not cover every environment. A reference to an ATT&CK technique
+describes a relationship considered relevant to the control
+\cite{mitre-t1078-003}; it does not demonstrate that the tested host is
+vulnerable to that technique or that an attack succeeded. Similarly, a
+control’s association with a vulnerability or threat does not establish
+that the host has a particular CVE.
+
+The assessment logic contains cases for the rules and experiments
+implemented so far, including SSH settings and the cron directory
+permission experiment. These cases can connect a rule result to details
+that matter for that experiment, such as an effective SSH setting or a
+recorded directory mode. They do not provide a universal explanation for
+every XCCDF rule.
+
+Adding another control may require more than adding text to the report.
+The experiment must capture suitable evidence, represent it in the
+assessment input, and have template logic that interprets it
+appropriately. Without those pieces, the report can show the original
+OpenSCAP result and check details, but it cannot produce the same
+tailored assessment.
+
+A result is only as informative as the evidence captured for its phase.
+For example, the SSH assessment can relate `PermitRootLogin` to the scan
+result and display the access tests that were recorded. A service or
+heartbeat check in the cron experiment supports a statement about that
+tested behavior; it does not show that every scheduled task ran
+correctly or that all workloads were unaffected.
+
+Evidence is also time- and environment-specific. A scan and a
+configuration capture made at different times may reflect different
+system states. The templates check selected metadata to ensure that
+phase and scan inputs correspond, and they can report an assessment as
+indeterminate when required information is missing or inconsistent.
+Those checks reduce the chance of presenting mismatched evidence as a
+confident explanation; they cannot guarantee that every observation is
+complete or that no system state changed between measurements.
+
+The report can state that an observed setting agrees with a rule’s
+requirement and supports the reported result. That is narrower than
+proving that the setting alone caused the result in every circumstance.
+Other configuration sources, conditional settings, timing, or check
+behavior may matter. Likewise, a passing result indicates that the
+evaluated check passed under the scan conditions; it is not proof that
+the host is secure. A failing result identifies a configuration finding,
+but does not by itself prove exploitability or quantify the likelihood
+or impact of an attack.
+
+For that reason, the assessment includes uncertainty language and points
+readers to the original check details and evidence. When the evidence
+does not establish a cause, the report should say that rather than infer
+one.
+
+The XSLT templates transform scan and assessment data into HTML. They do
+not change the target system, execute the compliance checks, or alter
+OpenSCAP’s XCCDF results. The added assessment is therefore a separate
+interpretation layer. If the assessment input or its generation process
+is wrong, the HTML can present incorrect supplemental material even
+though the underlying scan result remains unchanged.
+
+This also creates a maintenance dependency: the XSLT templates,
+assessment-data format, benchmark content, and report-generation process
+must remain compatible. Changes to the XCCDF structure or rule
+identifiers may require updates to the lookup and rule-specific
+templates.
+
+The experiments show that the system can generate reports that combine
+OpenSCAP outcomes with selected context and captured evidence for the
+tested controls. Unless you conducted a user study or a broader
+technical evaluation, they do not establish that the reports improve
+administrator comprehension, reduce remediation errors, or generalize to
+arbitrary benchmarks and systems. You can describe those as potential
+benefits or future evaluation goals, but your current results should
+stay tied to the controls and evidence you actually tested.
+
+The evaluation therefore demonstrates report generation for the selected
+experiments, rather than general coverage or improved administrator
+decision-making.
 
 # Evaluation and Results
 
@@ -533,7 +751,7 @@ The prepared baseline, named "scap-exp01, Proxmox ID 100", was based on
 a snapshot named "exp01-pre", and a clone of the control running Ubuntu
 24.04.5 LTS with Linux kernel 6.8.0-147-generic. The scans used OpenSCAP
 1.3.9 and ComplianceAsCode Security Guide 0.1.82 and `CIS Ubuntu 24.04
-LTS Level 1 Server` profile.
+LTS Level 1 Server` profile \cite{complianceascode-ubuntu2404}.
 
 The main control was `sshd_disable_root_login`. Before the change, the
 effective SSH configuration included:
@@ -660,7 +878,8 @@ conflate:
 The benchmark rules address separate parts of the whole:
 `package_nginx_removed` checks package presence, while
 `service_nginx_disabled` concerns the service. Both belong to the
-benchmark's "web server services are not in use" control.[5]
+benchmark's "web server services are not in use" control
+\cite{complianceascode-ubuntu2404}.
 
 The baseline scan reported both rules as failing:
 
@@ -767,13 +986,3 @@ within the tested scope.
 # Appendix
 
 # References
-
-[1] https://csrc.nist.gov/Projects/security-content-automation-protocol/Specifications/xccdf
-
-[2] https://static.open-scap.org/openscap-1.3/oscap_user_manual.html
-
-[3] https://csrc.nist.gov/pubs/ir/7275/r4/upd1/final
-
-[4] https://www.w3.org/TR/xslt-10/
-
-[5] https://complianceascode.github.io/content-pages/rendered-policies/ubuntu2404/cis_ubuntu2404.html?utm_source=chatgpt.com

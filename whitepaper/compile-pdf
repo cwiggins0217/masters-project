@@ -1,0 +1,15 @@
+#!/bin/sh
+#pandoc whitepaper-draft.md -o paper.pdf --pdf-engine=xelatex
+
+# use this when ready to start editing citations
+pandoc whitepaper-draft.md \
+	--template=./conference_101719.tex \
+	--pdf-engine=xelatex \
+	-o whitepaper.tex
+
+xelatex whitepaper.tex
+bibtex whitepaper
+xelatex whitepaper.tex
+xelatex whitepaper.tex
+
+cp paper.pdf $WIN/Downloads/
