@@ -6,6 +6,7 @@ pandoc whitepaper-draft.md \
 	--standalone \
 	--natbib \
 	--bibliography=references.bib \
+	--template=whitepaper-template.tex \
 	-o whitepaper.tex
 
 xelatex whitepaper.tex

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Debian) (preloaded format=xelatex 2026.12.2)  2 DEC 2026 17:17
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Debian) (preloaded format=xelatex 2026.12.2)  3 DEC 2026 14:55
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -855,42 +855,42 @@ Package: xurl 2022/01/09 v 0.10 modify URL breaks
 ) (./whitepaper.aux)
 \openout1 = `whitepaper.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 135.
-LaTeX Font Info:    ... okay on input line 135.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 135.
-LaTeX Font Info:    ... okay on input line 135.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 135.
-LaTeX Font Info:    ... okay on input line 135.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 135.
-LaTeX Font Info:    ... okay on input line 135.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 135.
-LaTeX Font Info:    ... okay on input line 135.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 135.
-LaTeX Font Info:    ... okay on input line 135.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 135.
-LaTeX Font Info:    ... okay on input line 135.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 135.
-LaTeX Font Info:    ... okay on input line 135.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 135.
-LaTeX Font Info:    ... okay on input line 135.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 135.
-LaTeX Font Info:    ... okay on input line 135.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 143.
+LaTeX Font Info:    ... okay on input line 143.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 143.
+LaTeX Font Info:    ... okay on input line 143.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 143.
+LaTeX Font Info:    ... okay on input line 143.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 143.
+LaTeX Font Info:    ... okay on input line 143.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 143.
+LaTeX Font Info:    ... okay on input line 143.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 143.
+LaTeX Font Info:    ... okay on input line 143.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 143.
+LaTeX Font Info:    ... okay on input line 143.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 143.
+LaTeX Font Info:    ... okay on input line 143.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 143.
+LaTeX Font Info:    ... okay on input line 143.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 143.
+LaTeX Font Info:    ... okay on input line 143.
 
 -- Lines per column: 56 (exact).
 LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/lmr/m/n --> TU/lmr/m/n on input line 135.
+(Font)                  OT1/lmr/m/n --> TU/lmr/m/n on input line 143.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/lmr/m/it --> TU/lmr/m/it on input line 135.
+(Font)                  OT1/lmr/m/it --> TU/lmr/m/it on input line 143.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/lmr/bx/n --> TU/lmr/bx/n on input line 135.
+(Font)                  OT1/lmr/bx/n --> TU/lmr/bx/n on input line 143.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/lmss/m/n --> TU/lmss/m/n on input line 135.
+(Font)                  OT1/lmss/m/n --> TU/lmss/m/n on input line 143.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/lmss/bx/n --> TU/lmss/bx/n on input line 135.
+(Font)                  OT1/lmss/bx/n --> TU/lmss/bx/n on input line 143.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/lmtt/m/n --> TU/lmtt/m/n on input line 135.
+(Font)                  OT1/lmtt/m/n --> TU/lmtt/m/n on input line 143.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/lmtt/m/n --> TU/lmtt/bx/n on input line 135.
+(Font)                  OT1/lmtt/m/n --> TU/lmtt/bx/n on input line 143.
 
 Package fontspec Info: 
 (fontspec)             latinmodern-math scale = 0.9999964596882403.
@@ -921,7 +921,7 @@ pt=math;language=dflt;"
 pt=math;language=dflt;"
 
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(0)/m/n' will be
-(Font)              scaled to size 10.0pt on input line 135.
+(Font)              scaled to size 10.0pt on input line 143.
 
 Package fontspec Info: 
 (fontspec)             latinmodern-math scale = 0.9999964596882403.
@@ -964,18 +964,18 @@ ath.otf]/OT:script=math;language=dflt;+ssty=1;"
 pt=math;language=dflt;"
 
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 10.0pt on input line 135.
+(Font)              scaled to size 10.0pt on input line 143.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 135.
+(Font)              `operators' in the math version `normal' on input line 143.
 
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  OT1/lmr/m/n --> TU/latinmodern-math.otf(1)/m/n on input
- line 135.
+ line 143.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 135.
+(Font)              `operators' in the math version `bold' on input line 143.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
 (Font)                  OT1/lmr/bx/n --> TU/latinmodern-math.otf(1)/b/n on inpu
-t line 135.
+t line 143.
 
 Package fontspec Info: 
 (fontspec)             latinmodern-math scale = 0.9999964596882403.
@@ -1049,15 +1049,15 @@ ript=math;language=dflt;"<6-8.5>s*[1.000096459334209]"[latinmodern-math.otf]/OT
 t=math;language=dflt;"
 
 LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
-(Font)              `symbols' in the math version `normal' on input line 135.
+(Font)              `symbols' in the math version `normal' on input line 143.
 LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
 (Font)                  OMS/lmsy/m/n --> TU/latinmodern-math.otf(2)/m/n on inpu
-t line 135.
+t line 143.
 LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
-(Font)              `symbols' in the math version `bold' on input line 135.
+(Font)              `symbols' in the math version `bold' on input line 143.
 LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
 (Font)                  OMS/lmsy/b/n --> TU/latinmodern-math.otf(2)/b/n on inpu
-t line 135.
+t line 143.
 
 Package fontspec Info: 
 (fontspec)             latinmodern-math scale = 0.9999964596882403.
@@ -1126,23 +1126,23 @@ pt=math;language=dflt;"
 
 LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
 (Font)              `largesymbols' in the math version `normal' on input line 1
-35.
+43.
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
 (Font)                  OMX/lmex/m/n --> TU/latinmodern-math.otf(3)/m/n on inpu
-t line 135.
+t line 143.
 LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
-(Font)              `largesymbols' in the math version `bold' on input line 135
+(Font)              `largesymbols' in the math version `bold' on input line 143
 .
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
 (Font)                  OMX/lmex/m/n --> TU/latinmodern-math.otf(3)/b/n on inpu
-t line 135.
-LaTeX Info: Redefining \microtypecontext on input line 135.
-Package microtype Info: Applying patch `item' on input line 135.
-Package microtype Info: Applying patch `toc' on input line 135.
-Package microtype Info: Applying patch `eqnum' on input line 135.
-Package microtype Info: Applying patch `footnote' on input line 135.
-Package microtype Info: Applying patch `verbatim' on input line 135.
-LaTeX Info: Redefining \microtypesetup on input line 135.
+t line 143.
+LaTeX Info: Redefining \microtypecontext on input line 143.
+Package microtype Info: Applying patch `item' on input line 143.
+Package microtype Info: Applying patch `toc' on input line 143.
+Package microtype Info: Applying patch `eqnum' on input line 143.
+Package microtype Info: Applying patch `footnote' on input line 143.
+Package microtype Info: Applying patch `verbatim' on input line 143.
+LaTeX Info: Redefining \microtypesetup on input line 143.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using protrusion set `basicmath'.
 Package microtype Info: No adjustment of tracking.
@@ -1155,9 +1155,40 @@ ern Roman (RS)
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: hyperref package is loaded.
 Package caption Info: End \AtBeginDocument code.
-Package hyperref Info: Link coloring OFF on input line 135.
+Package hyperref Info: Link coloring OFF on input line 143.
 
-Underfull \hbox (badness 4341) in paragraph at lines 156--166
+Underfull \hbox (badness 10000) in paragraph at lines 145--165
+[]\TU/lmr/bx/it/9 Abstract\TU/lmr/bx/n/9 —Security compliance scanning identifi
+es
+ []
+
+
+Underfull \hbox (badness 4429) in paragraph at lines 145--165
+\TU/lmr/bx/n/9 benchmark failures but provides limited context
+ []
+
+
+Underfull \hbox (badness 6016) in paragraph at lines 145--165
+\TU/lmr/bx/n/9 for understanding their security implications or
+ []
+
+
+Underfull \hbox (badness 1558) in paragraph at lines 145--165
+\TU/lmr/bx/n/9 was evaluated in three controlled experiments on
+ []
+
+
+Underfull \hbox (badness 1377) in paragraph at lines 145--165
+\TU/lmr/bx/n/9 /etc/cron.d. In the SSH experiment, the relevant
+ []
+
+
+Underfull \hbox (badness 6445) in paragraph at lines 145--165
+\TU/lmr/bx/n/9 change disrupts a workload. These experiments
+ []
+
+
+Underfull \hbox (badness 4341) in paragraph at lines 179--189
 []\TU/ptm/bx/it/10 OpenSCAP assesses a system’s security compliance
  []
 
@@ -1166,39 +1197,40 @@ Underfull \hbox (badness 4341) in paragraph at lines 156--166
 
 ]
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 266.
-
-Overfull \hbox (5.25pt too wide) detected at line 326
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 289.
+ [2]
+Overfull \hbox (5.25pt too wide) detected at line 349
 [][] \TU/lmtt/m/n/10 xmlns:xsl=[][]"http://www.w3.org/1999/XSL/Transform"[] 
  []
 
-[2]
-Underfull \hbox (badness 1742) in paragraph at lines 378--385
+
+Underfull \hbox (badness 1742) in paragraph at lines 401--408
 \TU/ptm/bx/it/10 ing context or assesssment data to render an addi-
  []
 
+[3]
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 7.0pt on input line 437.
+(Font)              scaled to size 7.0pt on input line 460.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 5.0pt on input line 437.
+(Font)              scaled to size 5.0pt on input line 460.
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 4
-37.
-(/usr/share/texmf/tex/latex/lm/omllmm.fd
+60.
+ (/usr/share/texmf/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 10.00092pt on input line 437.
+(Font)              scaled to size 10.00092pt on input line 460.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 7.00064pt on input line 437.
+(Font)              scaled to size 7.00064pt on input line 460.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 5.00046pt on input line 437.
+(Font)              scaled to size 5.00046pt on input line 460.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 437.
+(Font)              scaled to size 9.99893pt on input line 460.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 437.
+(Font)              scaled to size 6.99925pt on input line 460.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 437.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 437
+(Font)              scaled to size 4.99947pt on input line 460.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 460
 .
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
@@ -1207,7 +1239,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 437
+LaTeX Font Info:    Trying to load font information for U+msb on input line 460
 .
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
@@ -1215,160 +1247,156 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
-) [3]
+)
 
 LaTeX Warning: No positions in optional float specifier.
-               Default added (so using `tbp') on input line 476.
+               Default added (so using `tbp') on input line 499.
 
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 8.0pt on input line 481.
+(Font)              scaled to size 8.0pt on input line 504.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 6.0pt on input line 481.
+(Font)              scaled to size 6.0pt on input line 504.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 8.00073pt on input line 481.
+(Font)              scaled to size 8.00073pt on input line 504.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 6.00055pt on input line 481.
+(Font)              scaled to size 6.00055pt on input line 504.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 7.99915pt on input line 481.
+(Font)              scaled to size 7.99915pt on input line 504.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 5.99936pt on input line 481.
+(Font)              scaled to size 5.99936pt on input line 504.
+[4]
 File: charts/td.png Graphic file (type bmp)
 <charts/td.png>
-[4] [5]
-Overfull \hbox (10.5pt too wide) detected at line 676
+ [5]
+Overfull \hbox (10.5pt too wide) detected at line 711
 []    []\TU/lmtt/b/n/10 <[][]\TU/lmtt/m/n/10 xsl:value-of[][] select=[][]"$entr
 y/@review-status"[][]\TU/lmtt/b/n/10 />[] 
  []
 
 
-Overfull \hbox (5.25pt too wide) detected at line 714
+Overfull \hbox (5.25pt too wide) detected at line 749
 []  \TU/lmtt/m/n/10 The cause is indeterminate because the scan and 
  []
 
 
-Overfull \hbox (5.25pt too wide) detected at line 718
+Overfull \hbox (5.25pt too wide) detected at line 753
 []  \TU/lmtt/m/n/10 The captured setting meets this requirement and 
  []
 
 
 LaTeX Warning: No positions in optional float specifier.
-               Default added (so using `tbp') on input line 738.
+               Default added (so using `tbp') on input line 773.
 
-
-Underfull \hbox (badness 3919) in paragraph at lines 793--801
+[6]
+Underfull \hbox (badness 3919) in paragraph at lines 828--836
 \TU/lmtt/m/n/10 assessment-uri \TU/ptm/bx/it/10 and selects a scan phase throug
 h
  []
 
-[6]
-Underfull \hbox (badness 4353) in paragraph at lines 811--821
+
+Underfull \hbox (badness 4353) in paragraph at lines 846--856
 \TU/lmtt/m/n/10 file_permissions_cron_d \TU/ptm/bx/it/10 rule to a separate cro
 n-
  []
 
-[7]
-Underfull \hbox (badness 3547) in paragraph at lines 1007--1014
+[7] [8]
+Underfull \hbox (badness 3547) in paragraph at lines 1042--1049
 []\TU/ptm/bx/it/10 The experiment revealed an unintended side effect:
  []
 
 
-Underfull \hbox (badness 5637) in paragraph at lines 1007--1014
+Underfull \hbox (badness 5637) in paragraph at lines 1042--1049
 \TU/ptm/bx/it/10 the new drop-in was mode 0644, so the related
  []
 
-[8]
 
 LaTeX Warning: No positions in optional float specifier.
-               Default added (so using `tbp') on input line 1054.
+               Default added (so using `tbp') on input line 1089.
 
 
-Overfull \hbox (21.71213pt too wide) in paragraph at lines 1072--1072
+Overfull \hbox (21.71213pt too wide) in paragraph at lines 1107--1107
 []|\TU/lmtt/m/n/8 sshd_disable_root_login|  
  []
 
 
-Underfull \hbox (badness 1472) in paragraph at lines 1085--1095
+Underfull \hbox (badness 1472) in paragraph at lines 1120--1130
 []\TU/ptm/bx/it/10 The November 17th experiment showed us that the
  []
 
+[9]
 
 LaTeX Warning: No positions in optional float specifier.
-               Default added (so using `tbp') on input line 1167.
+               Default added (so using `tbp') on input line 1202.
 
-[9]
-Underfull \hbox (badness 10000) in paragraph at lines 1249--1257
+
+Underfull \hbox (badness 10000) in paragraph at lines 1284--1292
 []\TU/ptm/bx/it/10 In the November 17th EXP-01 experiment, the
  []
 
 
-Underfull \hbox (badness 2435) in paragraph at lines 1249--1257
+Underfull \hbox (badness 2435) in paragraph at lines 1284--1292
 \TU/ptm/bx/it/10 for the tested key, while named-account SSH login
  []
 
 [10]
-Underfull \hbox (badness 1874) in paragraph at lines 1315--1324
+Underfull \hbox (badness 1874) in paragraph at lines 1350--1359
 []\TU/ptm/bx/it/10 Evidence association and interpretation also rely on
  []
 
 [11]
 
 LaTeX Warning: No positions in optional float specifier.
-               Default added (so using `tbp') on input line 1412.
+               Default added (so using `tbp') on input line 1447.
 
 
-Overfull \hbox (19.25612pt too wide) in paragraph at lines 1428--1429
-[]|\TU/lmr/m/n/8 sshd_disable_root_login: 
- []
-
-
-Overfull \hbox (11.32011pt too wide) in paragraph at lines 1428--1429
+Overfull \hbox (11.32011pt too wide) in paragraph at lines 1463--1464
 \TU/lmr/m/n/8 _sshd_drop_in_config: 
  []
 
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <8> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 1452.
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 1487.
 
-Overfull \hbox (12.20811pt too wide) in paragraph at lines 1448--1452
+Overfull \hbox (12.20811pt too wide) in paragraph at lines 1483--1487
 \TU/lmtt/b/n/8 package_nginx_removed 
  []
 
 
-Overfull \hbox (16.40813pt too wide) in paragraph at lines 1448--1452
+Overfull \hbox (16.40813pt too wide) in paragraph at lines 1483--1487
 \TU/lmtt/b/n/8 service_nginx_disabled 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1465--1470
+Underfull \hbox (badness 10000) in paragraph at lines 1500--1505
 []\TU/ptm/bx/it/10 The EXP-01 demonstration used
  []
 
-
-Underfull \hbox (badness 1412) in paragraph at lines 1474--1478
+[12]
+Underfull \hbox (badness 1412) in paragraph at lines 1509--1513
 []\TU/ptm/bx/it/10 The experiment evidence archive contains the phase-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1482--1485
+Underfull \hbox (badness 10000) in paragraph at lines 1517--1520
 []\TU/lmtt/m/n/10 evidence/pre/results.xml \TU/ptm/bx/it/10 and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1485--1488
+Underfull \hbox (badness 10000) in paragraph at lines 1520--1523
 []\TU/lmtt/m/n/10 evidence/pre/sshd-effective.txt \TU/ptm/bx/it/10 and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1491--1494
+Underfull \hbox (badness 10000) in paragraph at lines 1526--1529
 []\TU/lmtt/m/n/10 evidence/intervention.log \TU/ptm/bx/it/10 and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1494--1496
+Underfull \hbox (badness 10000) in paragraph at lines 1529--1531
 []\TU/lmtt/m/n/10 reports/assessment.xml\TU/ptm/bx/it/10 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1494--1496
+Underfull \hbox (badness 10000) in paragraph at lines 1529--1531
 \TU/lmtt/m/n/10 reports/pre-assessed.html\TU/ptm/bx/it/10 , and
  []
 
@@ -1377,7 +1405,7 @@ Underfull \hbox (badness 1515) in paragraph at lines 17--21
 []\TU/ptm/bx/it/10 MITRE.  Valid accounts: Local accounts, t1078.003.
  []
 
-[12])
+)
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -1402,12 +1430,12 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
  ) 
 Here is how much of TeX's memory you used:
- 21575 strings out of 469594
- 398310 string characters out of 5461884
- 1007548 words of memory out of 5000000
- 50425 multiletter control sequences out of 15000+600000
+ 21580 strings out of 469594
+ 398436 string characters out of 5461884
+ 1006016 words of memory out of 5000000
+ 50430 multiletter control sequences out of 15000+600000
  634235 words of font info for 119 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 90i,11n,114p,1007b,547s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,11n,114p,1007b,503s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on whitepaper.pdf (13 pages).
