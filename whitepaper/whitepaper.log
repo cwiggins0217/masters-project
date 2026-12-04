@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Debian) (preloaded format=xelatex 2026.12.2)  3 DEC 2026 14:55
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Debian) (preloaded format=xelatex 2026.12.2)  4 DEC 2026 10:18
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1248,160 +1248,168 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
+Underfull \hbox (badness 2828) in paragraph at lines 531--538
+[]\TU/ptm/bx/it/10 Scapolite addresses the quality and maintenance of
+ []
+
 
 LaTeX Warning: No positions in optional float specifier.
-               Default added (so using `tbp') on input line 499.
+               Default added (so using `tbp') on input line 565.
 
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 8.0pt on input line 504.
+(Font)              scaled to size 8.0pt on input line 570.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 6.0pt on input line 504.
+(Font)              scaled to size 6.0pt on input line 570.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 8.00073pt on input line 504.
+(Font)              scaled to size 8.00073pt on input line 570.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 6.00055pt on input line 504.
+(Font)              scaled to size 6.00055pt on input line 570.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 7.99915pt on input line 504.
+(Font)              scaled to size 7.99915pt on input line 570.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 5.99936pt on input line 504.
+(Font)              scaled to size 5.99936pt on input line 570.
+
+Overfull \hbox (1.256pt too wide) in paragraph at lines 582--585
+\TU/lmr/m/n/8 (\TU/lmtt/m/n/8 xccdf_org.ssgproject.content 
+ []
+
 [4]
 File: charts/td.png Graphic file (type bmp)
 <charts/td.png>
  [5]
-Overfull \hbox (10.5pt too wide) detected at line 711
+Overfull \hbox (10.5pt too wide) detected at line 773
 []    []\TU/lmtt/b/n/10 <[][]\TU/lmtt/m/n/10 xsl:value-of[][] select=[][]"$entr
 y/@review-status"[][]\TU/lmtt/b/n/10 />[] 
  []
 
-
-Overfull \hbox (5.25pt too wide) detected at line 749
+[6]
+Overfull \hbox (5.25pt too wide) detected at line 811
 []  \TU/lmtt/m/n/10 The cause is indeterminate because the scan and 
  []
 
 
-Overfull \hbox (5.25pt too wide) detected at line 753
+Overfull \hbox (5.25pt too wide) detected at line 815
 []  \TU/lmtt/m/n/10 The captured setting meets this requirement and 
  []
 
 
 LaTeX Warning: No positions in optional float specifier.
-               Default added (so using `tbp') on input line 773.
+               Default added (so using `tbp') on input line 835.
 
-[6]
-Underfull \hbox (badness 3919) in paragraph at lines 828--836
+
+Underfull \vbox (badness 1242) has occurred while \output is active []
+
+
+Underfull \hbox (badness 3919) in paragraph at lines 890--898
 \TU/lmtt/m/n/10 assessment-uri \TU/ptm/bx/it/10 and selects a scan phase throug
 h
  []
 
-
-Underfull \hbox (badness 4353) in paragraph at lines 846--856
+[7]
+Underfull \hbox (badness 4353) in paragraph at lines 908--918
 \TU/lmtt/m/n/10 file_permissions_cron_d \TU/ptm/bx/it/10 rule to a separate cro
 n-
  []
 
-[7] [8]
-Underfull \hbox (badness 3547) in paragraph at lines 1042--1049
+[8]
+Underfull \hbox (badness 3547) in paragraph at lines 1116--1123
 []\TU/ptm/bx/it/10 The experiment revealed an unintended side effect:
  []
 
 
-Underfull \hbox (badness 5637) in paragraph at lines 1042--1049
+Underfull \hbox (badness 5637) in paragraph at lines 1116--1123
 \TU/ptm/bx/it/10 the new drop-in was mode 0644, so the related
- []
-
-
-LaTeX Warning: No positions in optional float specifier.
-               Default added (so using `tbp') on input line 1089.
-
-
-Overfull \hbox (21.71213pt too wide) in paragraph at lines 1107--1107
-[]|\TU/lmtt/m/n/8 sshd_disable_root_login|  
- []
-
-
-Underfull \hbox (badness 1472) in paragraph at lines 1120--1130
-[]\TU/ptm/bx/it/10 The November 17th experiment showed us that the
  []
 
 [9]
 
 LaTeX Warning: No positions in optional float specifier.
-               Default added (so using `tbp') on input line 1202.
+               Default added (so using `tbp') on input line 1163.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1284--1292
+Underfull \hbox (badness 1472) in paragraph at lines 1194--1204
+[]\TU/ptm/bx/it/10 The November 17th experiment showed us that the
+ []
+
+[10]
+
+LaTeX Warning: No positions in optional float specifier.
+               Default added (so using `tbp') on input line 1277.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1361--1369
 []\TU/ptm/bx/it/10 In the November 17th EXP-01 experiment, the
  []
 
 
-Underfull \hbox (badness 2435) in paragraph at lines 1284--1292
+Underfull \hbox (badness 2435) in paragraph at lines 1361--1369
 \TU/ptm/bx/it/10 for the tested key, while named-account SSH login
  []
 
-[10]
-Underfull \hbox (badness 1874) in paragraph at lines 1350--1359
+[11]
+Underfull \hbox (badness 1874) in paragraph at lines 1427--1436
 []\TU/ptm/bx/it/10 Evidence association and interpretation also rely on
  []
 
-[11]
+[12]
 
 LaTeX Warning: No positions in optional float specifier.
-               Default added (so using `tbp') on input line 1447.
+               Default added (so using `tbp') on input line 1524.
 
 
-Overfull \hbox (11.32011pt too wide) in paragraph at lines 1463--1464
+Overfull \hbox (11.32011pt too wide) in paragraph at lines 1540--1541
 \TU/lmr/m/n/8 _sshd_drop_in_config: 
  []
 
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <8> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 1487.
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 1564.
 
-Overfull \hbox (12.20811pt too wide) in paragraph at lines 1483--1487
+Overfull \hbox (12.20811pt too wide) in paragraph at lines 1560--1564
 \TU/lmtt/b/n/8 package_nginx_removed 
  []
 
 
-Overfull \hbox (16.40813pt too wide) in paragraph at lines 1483--1487
+Overfull \hbox (16.40813pt too wide) in paragraph at lines 1560--1564
 \TU/lmtt/b/n/8 service_nginx_disabled 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1500--1505
+Underfull \hbox (badness 10000) in paragraph at lines 1577--1582
 []\TU/ptm/bx/it/10 The EXP-01 demonstration used
  []
 
-[12]
-Underfull \hbox (badness 1412) in paragraph at lines 1509--1513
+
+Underfull \hbox (badness 1412) in paragraph at lines 1586--1590
 []\TU/ptm/bx/it/10 The experiment evidence archive contains the phase-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1517--1520
+Underfull \hbox (badness 10000) in paragraph at lines 1594--1597
 []\TU/lmtt/m/n/10 evidence/pre/results.xml \TU/ptm/bx/it/10 and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1520--1523
+Underfull \hbox (badness 10000) in paragraph at lines 1597--1600
 []\TU/lmtt/m/n/10 evidence/pre/sshd-effective.txt \TU/ptm/bx/it/10 and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1526--1529
+Underfull \hbox (badness 10000) in paragraph at lines 1603--1606
 []\TU/lmtt/m/n/10 evidence/intervention.log \TU/ptm/bx/it/10 and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1529--1531
+Underfull \hbox (badness 10000) in paragraph at lines 1606--1608
 []\TU/lmtt/m/n/10 reports/assessment.xml\TU/ptm/bx/it/10 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1529--1531
+Underfull \hbox (badness 10000) in paragraph at lines 1606--1608
 \TU/lmtt/m/n/10 reports/pre-assessed.html\TU/ptm/bx/it/10 , and
  []
 
-(./whitepaper.bbl
-Underfull \hbox (badness 1515) in paragraph at lines 17--21
+[13] (./whitepaper.bbl
+Underfull \hbox (badness 1515) in paragraph at lines 24--28
 []\TU/ptm/bx/it/10 MITRE.  Valid accounts: Local accounts, t1078.003.
  []
 
@@ -1417,7 +1425,7 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[13
+[14
 
 ] (./whitepaper.aux)
  ***********
@@ -1430,12 +1438,12 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
  ) 
 Here is how much of TeX's memory you used:
- 21580 strings out of 469594
- 398436 string characters out of 5461884
- 1006016 words of memory out of 5000000
- 50430 multiletter control sequences out of 15000+600000
+ 21597 strings out of 469594
+ 398839 string characters out of 5461884
+ 1006401 words of memory out of 5000000
+ 50447 multiletter control sequences out of 15000+600000
  634235 words of font info for 119 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 90i,11n,114p,1007b,503s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,11n,114p,1007b,553s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on whitepaper.pdf (13 pages).
+Output written on whitepaper.pdf (14 pages).

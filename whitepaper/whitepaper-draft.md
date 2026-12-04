@@ -44,7 +44,7 @@ and remediation of security vulnerabilities. The Security Content Automation
 Protocol (SCAP), developed by the National Institute of Standards and
 Technology (NIST), was created to facilitate this solution, and is an
 attempt to provide a standard that could be used by different products
-to automate security compliance scanning and hardening \cite{nist-scap13}.
+to automate security compliance scanning and hardening [@nist-scap13].
 
 OpenSCAP assesses a system's security compliance against established
 baselines and scans for known software vulnerabilities. It provides
@@ -58,7 +58,7 @@ and software versions against vulnerability databases like Red Hat
 Security Advisories or CVEs to identify security flaws.
 
 OpenSCAP evaluates security configuration using SCAP content and can
-produce reports from the resulting assessments \cite{openscap-manual}.
+produce reports from the resulting assessments [@openscap-manual].
 ComplianceAsCode supplies machine-readable security policies, including
 content implementing CIS guidance. These capabilities provide the
 foundation for this project; the proposed enrichment supplements the
@@ -130,27 +130,28 @@ controls. It is a software for evaluating security configuration and
 vulnerability content expressed through SCAP specifications. SCAP is a
 family of specifications; XCCDF provides a structured format for
 checklists, benchmarks, rules, and assessment results
-\cite{nist-scap13}. OpenSCAP can evaluate a SCAP datastream against a
+[@nist-scap13]. OpenSCAP can evaluate a SCAP datastream against a
 chosen profile and produce machine-readable results and an HTML report.
 Depending on content, checks may use OVAL or another supported check
-engine \cite{openscap-manual}. OpenSCAP can generate remediation scripts
+engine [@openscap-manual]. OpenSCAP can generate remediation scripts
 from the resulting XCCDF content, in the form of a bash script or an
 Ansible yaml playbook.
 
 ## XCCDF and it's use by OpenSCAP
 
 XCCDF is "A structured collection of security configuration rules for
-some set of target systems."\cite{nist-xccdf12}. It is an XML format for
+some set of target systems."[@nist-xccdf12]. It is an XML format for
 expressing security checklists and benchmarks. It is designed to support
 generating documentation for tailoring based on organization and
 situation and automate compliance testing through scoring. The
 specification defines a data model and format for storing results of
 checklists and other guides, and therefore facilitates a more common use
-of better security practices \cite{nist-xccdf12}.
+of better security practices [@nist-xccdf12].
 
 example 1.1: an XCCDF result records a rule identifier and its result. The
 real document has more srtucture, this shows the part that will be
 transformed:
+
 ```xslt
 <xccdf:TestResult
  xmlns:xccdf=
@@ -192,7 +193,7 @@ results are narrower than a security verdict. From the result
 definitions, it follows that a failed check establishes
 nonconformance with a rule's conditions, but by itself, it does not
 prove an attacker can exploit the system. Likewise, a passing check
-does not prove the entire system is secure \cite{openscap-manual}.
+does not prove the entire system is secure [@openscap-manual].
 
 OpenSCAP is the evaluator. For example, in the lab, it receives the
 Ubuntu SCAP content and the CIS Level 1 Server profile, evaluates the
@@ -200,7 +201,7 @@ selected checks against the VM, and records results. The content is
 packaged as a SCAP source data stream, which may bundle the XCCDF
 benchmark with check definitions and platform applicability information.
 OpenSCAP can save "machine-readable" results and generate an HTML report
-from those results \cite{openscap-manual}.
+from those results [@openscap-manual].
 
 ## Overview of XSLT
 
@@ -208,7 +209,7 @@ XSLT is a language for transforming XML documents, and the technology
 used for OpenSCAP's XCCDF stylesheets. A stylesheet contains templates
 that match parts of an input document. "XPath" expressions select
 elements or values from the XML and the templates use them to build an
-output document, for example, the resulting HTML report \cite{w3c-xslt10}.
+output document, for example, the resulting HTML report [@w3c-xslt10].
 
 
 ```xslt
@@ -282,7 +283,7 @@ and the XSLT displays it.
 OpenSCAP can provide more detail than a pass/fail label. It's HTML
 reports can contain detailed check information. For OVAL-based checks,
 the manual says full OVAL results files are generated when
-`--oval-results` is requested \cite{openscap-manual}.
+`--oval-results` is requested [@openscap-manual].
 
 The evaluation of the experiment does not measure usability or broad
 effectiveness of. The project demonstrates a prototype and selected
@@ -334,6 +335,69 @@ The study does not evaluate other operating systems or profiles, every
 CIS control, all services or attack paths, quantitative risk, or
 administrator comprehension.
 
+# Related Work
+
+## SCAP Assessment and Reporting
+
+OpenSCAP provides the assessment and reporting foundation for this
+project. Its command-line tool evaluates SCAP content against a selected
+XCCDF profile and can save the results as an ARF record. It can also
+generate a human-readable HTML report during the scan or later from
+saved XCCDF or ARF results. When the content includes remediation data,
+OpenSCAP can generate scripts or Ansible playbooks for selected rules
+[@openscap-manual].
+
+This project builds on the workflow by extending report generation while
+preserving the native OpenSCAP result. It adds curated rule context and
+an assessment based on separately collected configuration, access-test,
+and administrative-function evidence. The extension therefore adds an
+evidence-linked interpretation alongside the scan result; it does not
+replace the scanner’s evaluation.
+
+## Context in Configuration-Assessment Tools
+
+Configuration-assessment tools often provide explanatory material
+alongside a compliance result. CIS-CAT Pro’s HTML report can include a
+recommendation’s description, rationale, remediation, references, the
+collected state of the target, and the expected conditions for passing.
+Its “Impact” field describes adverse consequences that may occur when a
+recommendation is implemented [@cis-cat-html-report].
+
+Wazuh’s Security Configuration Assessment (SCA) also supports
+contextualized checks. Its check definitions can include a description,
+rationale, remediation, and compliance mappings, including MITRE ATT&CK
+mappings in the documented example. Wazuh reports check states such as
+passed, failed, and not applicable; for a check that cannot be
+evaluated, it can provide a reason [@wazuh-sca-how-it-works].
+
+Rule explanations, remediation guidance, impact descriptions, and
+framework mappings are already established features of assessment tools,
+shown in these examples . The distinction in this project is its use of
+separately collected, host-specific behavioral evidence alongside the
+scan result: for example, testing whether the SSH access path was denied
+and whether the required administrative workflow remained available
+after the change. This is a comparison of the documented capabilities
+relevant to the project, not a comprehensive evaluation of either
+product.
+
+## Testing Hardening Guidance
+
+Scapolite addresses the quality and maintenance of
+security-configuration guides. Its authors describe guides that store
+machine-readable implementation and validation information, with
+automated pipelines that generate implementation and checking artifacts
+and test them on system images. They emphasize this testing because
+errors in hardening instructions or checks can affect both security and
+system functionality [@stockle2022scapolite].
+
+Scapolite is related to this project through its emphasis on validating
+hardening guidance and its effects. The focus differs: Scapolite’s
+pipeline tests the implementation and validation artifacts are generated
+from a guide, while this project extends the report workflow to
+interpret scan results alongside separately collected evidence of system
+behavior. This is a comparison of emphasis, not a claim that Scapolite
+cannot produce contextual reports.
+
 # Experimental Methodology
 
 In summary, the methodology is a paired, evidence-based before-and-after
@@ -352,14 +416,14 @@ machines reused an IP address, so the IP was not treated as proof of VM
 identity, instead, the hostname, VM selection, snapshot notes, and scan
 metadata established which target the evidence came from.
 
-| Item                  | Details to report                                                                                                                          |
-|---                    |---                                                                                                                                         |
-| Target                | Ubuntu Server 24.04.x and kernel version, if recorded                                                                                      |
-| Scanner and content   | OpenSCAP 1.3.9; ComplianceAsCode 0.1.82; CIS Level 1 Server profile                                                                        |
-| Attacker              | Parrot Security 7.4 for the SSH tests                                                                                                      |
-| VM state              | Proxmox VM/snapshot used for each run, plus how snapshots supported rollback                                                               |
-| Target identification | Clones shared the `cis-test` account and IP; IP alone did not identify the VM, so I also recorded hostname, VM/snapshot, and scan metadata |
-| VM/network specs      | vCPU, RAM, Proxmox version, and virtual network details only if you recorded them and they matter to reproducing the tests                 |
+| Item                  | Recorded details                                                                                                                                                                                                                                                                   |
+|---                    |---                                                                                                                                                                                                                                                                                 |
+| Target                | Ubuntu Server 24.04.5 LTS; kernel `6.8.0-147-generic` was recorded on baseline VM `scap-b`. The notes I found don’t independently confirm the kernel on the primary experiment VM, `scap-exp01`.                                                                                   |
+| Scanner and content   | OpenSCAP 1.3.9; ComplianceAsCode content 0.1.82; CIS Ubuntu 24.04 Level 1 Server profile (`xccdf_org.ssgproject.content _profile_cis_level1_server`).                                                                                                                               |
+| Attacker              | Parrot Security 7.4 workstation used for the SSH tests.                                                                                                                                                                                                                            |
+| VM state              | Primary run: Proxmox VM 100, `scap-exp01`, with snapshot `exp01-pre` recorded. The baseline notes identify VM 200, `scap-b`, snapshot `b00-clean-os`. Snapshots provided a recovery point; the primary run’s recovery procedure was not tested.                                    |
+| Target identification | For the primary run, clones shared the `cis-test` account and IP `10.10.20.136`, so IP alone was insufficient. The run was identified using hostname `scap-exp01`, VM/snapshot notes, and scan metadata. Older notes record `10.10.20.198`; keep that address tied to its own run. |
+| VM/network specs      | Baseline VM `scap-b`: 2 vCPU, 4 GB RAM, 64 GB disk. I found no confirmed Proxmox version, VM 100 resource record, or virtual bridge/VLAN details. The lab notebook’s other resource figures are marked as planned values, so I left them out.                                      |
 
 : Laboratory Environment {.float}
 
@@ -401,22 +465,6 @@ passed in both phases. The profile scan still exited with status 2
 because other rules such as the selected cipher, key-exchanged, and MAC
 checks remained `failed`. The exit status therefore does not mean the
 root-login experiment failed.
-
-## Testing reporting logic
-
-The reporting logic was tested with eight automated tests in
-tools/test_assessment.py. The tests used the saved EXP-01 pre/post
-evidence to check the expected SSH access classifications, plus negative
-cases for missing evidence, transport failure, a wrong hostname, absent
-sudo evidence, and conflicting log output. The tests also checked that
-the rendered report showed the expected assessment and evidence links,
-and that mismatched report metadata produced an indeterminate
-assessment.
-
-The tests passed in development and were rerun on the workstation,
-where the output reported
-`Ran 8 tests ... OK.`.
-
 
 # System Design and Implementation
 
@@ -644,7 +692,23 @@ example, a heartbeat or service check provides evidence about that
 tested function, but does not prove that every scheduled job behaved
 correctly.
 
-## Implementation and Validation Boundaries
+## Testing reporting logic
+
+The reporting logic was tested with eight automated tests in
+tools/test_assessment.py. The tests used the saved EXP-01 pre/post
+evidence to check the expected SSH access classifications, plus negative
+cases for missing evidence, transport failure, a wrong hostname, absent
+sudo evidence, and conflicting log output. The tests also checked that
+the rendered report showed the expected assessment and evidence links,
+and that mismatched report metadata produced an indeterminate
+assessment.
+
+The tests passed in development and were rerun on the workstation,
+where the output reported
+`Ran 8 tests ... OK.`.
+
+
+## Implementation and Validation Limitations
 
 The main limitation of the prototype is that the report adds
 interpretation to selected OpenSCAP results, but it does not make the
@@ -664,7 +728,7 @@ The context itself is maintained material. Explanations, ATT&CK
 references, verification advice, and limitations may become outdated or
 may not cover every environment. A reference to an ATT&CK technique
 describes a relationship considered relevant to the control
-\cite{mitre-t1078-003}; it does not demonstrate that the tested host is
+[@mitre-t1078-003] ; it does not demonstrate that the tested host is
 vulnerable to that technique or that an attack succeeded. Similarly, a
 control’s association with a vulnerability or threat does not establish
 that the host has a particular CVE.
@@ -777,7 +841,7 @@ The prepared baseline, named "scap-exp01, Proxmox ID 100", was based on
 a snapshot named "exp01-pre", and a clone of the control running Ubuntu
 24.04.5 LTS with Linux kernel 6.8.0-147-generic. The scans used OpenSCAP
 1.3.9 and ComplianceAsCode Security Guide 0.1.82 and `CIS Ubuntu 24.04
-LTS Level 1 Server` profile \cite{complianceascode-ubuntu2404}.
+LTS Level 1 Server` profile [@complianceascode-ubuntu2404].
 
 The main control was `sshd_disable_root_login`. Before the change, the
 effective SSH configuration included:
@@ -847,7 +911,7 @@ evidence and information will be displayed here
 | Measurement                       | Before intervention   | After intervention              |
 |---                                |---                    |---                              |
 | Effective `PermitRootLogin`       | `without-password`    | `no`                            |
-| `sshd_disable_root_login`         | Fail                  | Pass                            |
+| `sshd_disable_root _login`        | Fail                  | Pass                            |
 | Drop-in permissions rule          | Pass                  | Pass                            |
 | Controlled direct-root SSH        | Root identity; exit 0 | Authentication denied; exit 255 |
 | `cis-test` login followed by sudo | Succeeded; exit 0     | Succeeded; exit 0               |
@@ -869,7 +933,7 @@ improved while the new drop-in's permissions regressed, then both
 selected rules passed after a correction.
 
 
-## Overall Interpretation
+## Interpretation of SSH Results
 
 Overall, as this was a controlled access-path test, this is not proof
 that changes prevent all attacks on root or demonstrates credential
@@ -879,7 +943,7 @@ meets the host's requirements, and separately review automation that
 relies on direct root SSH.
 
 
-## Second system experiment: nginx service availability and exposure
+## Second System Experiment: Nginx Service Availability and Exposure
 
 The second experiment, named `EXP-02`, was intended to examine two
 related but different CIS checks: whether nginx is installed, and
@@ -905,7 +969,7 @@ The benchmark rules address separate parts of the whole:
 `package_nginx_removed` checks package presence, while
 `service_nginx_disabled` concerns the service. Both belong to the
 benchmark's "web server services are not in use" control
-\cite{complianceascode-ubuntu2404}.
+[@complianceascode-ubuntu2404].
 
 The baseline scan reported both rules as failing:
 
@@ -966,7 +1030,7 @@ rule and 647 marked `notselected`.
 
 Evidence also showed that the exp03-user could list and read the
 heartbeat job before the change, but not after. Appending to the job
-with `cat '' >> /etc/cron.d/file`` was denied both before and after.
+with `cat '' >> /etc/cron.d/file` was denied both before and after.
 Administrator reading succeeded and the heartbeat continued both before
 and after cron restarted successfully.
 
@@ -1146,9 +1210,9 @@ constitute independent experimental trials.
 
 ## A.2 Experiment observations
 
-| Experiment and phase            | Configuration or scan evidence                                                                                                                                                                                                                                                   | Functional evidence                                                                                                                                                                                                       |
-|---                              |---                                                                                                                                                                                                                                                                               |---                                                                                                                                                                                                                        |
-| EXP-01 historical, pre          | sshd_disable _root_login: fail; file_permissions _sshd_drop_in_config: pass                                                                                                                                                                                                    | Historical access-test records are insufficient to establish comparable pre/post authentication outcomes.                                                                                                                 |
+| Experiment and phase| Configuration or scan evidence|Functional evidence|
+|---       |---                                                                                                                                                                                                                                                                               |---                                                                                                                                                                                                                        |
+| EXP-01 historical, pre          | sshd_disable _root_login: fail; file_permissions _sshd_drop_in_config: pass                                                                                                                                                                                                      | Historical access-test records are insufficient to establish comparable pre/post authentication outcomes.                                                                                                                 |
 | EXP-01 historical, initial post | Root-login rule: pass; drop-in permissions rule: fail                                                                                                                                                                                                                            | The new SSH drop-in was recorded as mode `0644`.                                                                                                                                                                          |
 | EXP-01 historical, follow-up    | Root-login rule: pass; drop-in permissions rule: pass                                                                                                                                                                                                                            | The drop-in permission was corrected to `0600`.                                                                                                                                                                           |
 | EXP-01 demonstration, pre       | Effective `PermitRootLogin without-password`; root-login rule: fail; drop-in permissions rule: pass                                                                                                                                                                              | Controlled root SSH succeeded with exit status 0. Named-account login and `sudo` succeeded.                                                                                                                               |
@@ -1156,7 +1220,7 @@ constitute independent experimental trials.
 | EXP-02 nginx                    | Nginx packages remained installed. After `systemctl disable nginx`, the service was observed inactive and no Nginx listener was observed. **Insert exact saved pre/post scan results for `package_nginx_removed` and `service_nginx_disabled` after checking the result files.** | Before the intervention, the test page returned HTTP 200 with body `exp02-baseline-v1`.                                                                                                                                   |
 | EXP-03 cron directory           | `/etc/cron.d` changed from mode `0755` to `0700`; the recorded heartbeat-file hash was unchanged. **Insert the exact cron-directory rule result from the saved OpenSCAP results.**                                                                                               | Cron restart returned 0, the service remained active, and heartbeat entries continued at roughly one-minute intervals through 21:54 UTC.                                                                                  |
 
-: Table of Experiments and their Evidence {.float}
+: Experiments and their Evidence {.float}
 
 The EXP-01 demonstration used
 `/etc/ssh/sshd_config.d/00-exp01-demo.conf`, owned by root with mode

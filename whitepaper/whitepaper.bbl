@@ -1,9 +1,16 @@
-\begin{thebibliography}{6}
+\begin{thebibliography}{9}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Center for Internet Security}()]{cis-cat-html-report}
+{Center for Internet Security}.
+\newblock {HTML Report: CIS-CAT Pro Assessor v4 Guide}.
+\newblock
+  \url{https://ciscat-assessor.docs.cisecurity.org/en/latest/ReportHTML/}.
+\newblock Accessed: 2026-12-04.
 
 \bibitem[{ComplianceAsCode Project}()]{complianceascode-ubuntu2404}
 {ComplianceAsCode Project}.
@@ -38,6 +45,23 @@
 \newblock URL
   \url{https://static.open-scap.org/openscap-1.3/oscap_user_manual.html}.
 \newblock Version 1.3.x.
+
+\bibitem[Stöckle et~al.(2022)Stöckle, Pruteanu, Grobauer, and
+  Pretschner]{stockle2022scapolite}
+Patrick Stöckle, Ionut Pruteanu, Bernd Grobauer, and Alexander Pretschner.
+\newblock Hardening with scapolite: a devops-based approach for improved
+  authoring and testing of security-configuration guides in large-scale
+  organizations.
+\newblock In \emph{Proceedings of the 12th ACM Conference on Data and
+  Application Security and Privacy}. ACM, 2022.
+\newblock \doi{10.1145/3508398.3511525}.
+
+\bibitem[{Wazuh}()]{wazuh-sca-how-it-works}
+{Wazuh}.
+\newblock {How SCA works: Security Configuration Assessment}.
+\newblock
+  \url{https://documentation.wazuh.com/current/user-manual/capabilities/sec-config-assessment/how-it-works.html}.
+\newblock Accessed: 2026-12-04.
 
 \bibitem[{World Wide Web Consortium}(1999)]{w3c-xslt10}
 {World Wide Web Consortium}.
