@@ -1251,3 +1251,49 @@ python3 tools/test_assessment.py
 ```
 
 # References
+
+Center for Internet Security. HTML Report: CIS-CAT Pro
+Assessor v4 Guide. https://ciscat-assessor.docs.cisecuri
+ty.org/en/latest/ReportHTML/. Accessed: 2026-12-04.
+
+ComplianceAsCode Project. Guide to the secure configuration
+of ubuntu 24.04: Cis level 1 server. URL
+https://complianceascode.github.io/content-pages/
+guides/ssg-ubuntu2404-guide-cis_level1_server.html.
+Content release v0.1.82; profile aligned with CIS Benchmark
+v1.0.0.
+
+MITRE. Valid accounts: Local accounts, t1078.003.
+MITRE ATT&CK. URL https://attack.mitre.org/t
+echniques/T1078/003/.
+
+National Institute of Standards and Technology. Specification
+for the extensible configuration checklist description
+format (xccdf) version 1.2. NISTIR 7275 Rev. 4,
+NIST, 2011.
+
+National Institute of Standards and Technology. The technical
+specification for the security content automation
+protocol (scap): Scap version 1.3. Special Publication
+800-126 Rev. 3, NIST, 2018.
+
+OpenSCAP Project. OpenSCAP User Manual. Open-
+SCAP Project. URL https://static.open-scap.org/o
+penscap-1.3/oscap_user_manual.html. Version 1.3.x.
+
+Patrick Stöckle, Ionut Pruteanu, Bernd Grobauer, and
+Alexander Pretschner. Hardening with scapolite: a
+devops-based approach for improved authoring and testing
+of security-configuration guides in large-scale organizations.
+In Proceedings of the 12th ACM Conference on
+Data and Application Security and Privacy. ACM, 2022.
+doi: 10.1145/3508398.3511525.
+
+Wazuh. How SCA works: Security Configuration Assessment.
+https://documentation.wazuh.com/current/usermanual/
+capabilities/sec-config-assessment/how-itworks.
+html. Accessed: 2026-12-04.
+
+World Wide Web Consortium. Xsl transformations (xslt)
+version 1.0. W3C Recommendation, 1999. URL https:
+//www.w3.org/TR/xslt-10/.
