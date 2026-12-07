@@ -72,7 +72,7 @@ my $doc = XML::LibXML::Document->new(
 
 my $root = $doc->createElement('attack-context');
 
-$root->setAttribute('schema', '1.0');
+$root->setAttribute('schema', '1.1');
 $root->setAttribute('platform', 'Linux');
 $root->setAttribute('attack-version', '20.1');
 $root->setAttribute('mapping-version', '12.1');
@@ -205,46 +205,9 @@ for my $rule ($xc->findnodes('//xccdf:Rule')) {
             'score', sprintf('%.4f', $score)
         );
 
-        my $technique = $techniques{$tid};
-
-        $candidate->appendTextChild(
-            'name', $technique->findvalue('name')
-        );
-
-        $candidate->appendTextChild(
-            'url', $technique->findvalue('url')
-        );
-
         $candidate->appendTextChild(
     'description',
-    $technique->findvalue('description')
 );
-
-$candidate->appendTextChild(
-    'version',
-    $technique->findvalue('version')
-);
-
-$candidate->appendTextChild(
-    'modified',
-    $technique->findvalue('modified')
-);
-
-for my $platform (
-    $technique->findnodes('platform')
-) {
-    $candidate->appendTextChild(
-        'platform', $platform->textContent
-    );
-}
-
-        for my $tactic (
-            $technique->findnodes('tactic')
-        ) {
-            $candidate->appendTextChild(
-                'tactic', $tactic->textContent
-            );
-        }
 
         # Preserve the individual CTID relationships.
 

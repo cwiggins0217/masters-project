@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<reviewed-mappings schema="1.0">
+
+    <rule id="xccdf_org.ssgproject.content_rule_sshd_disable_root_login">
+
+        <technique id="T1021.004">
+            <rationale>
+                Disabling SSH root login restricts
+                direct privileged authentication
+                through the SSH protocol.
+            </rationale>
+            <limitation>
+                SSH access through non-root accounts
+                remains possible.
+            </limitation>
+        </technique>
+
+        <technique id="T1078">
+            <rationale>
+                Disabling SSH root login restricts
+                one avenue through which valid
+                privileged credentials can be used.
+            </rationale>
+            <limitation>
+                Other valid accounts and methods
+                of authentication remain available.
+            </limitation>
+        </technique>
+
+    </rule>
+
+</reviewed-mappings>
