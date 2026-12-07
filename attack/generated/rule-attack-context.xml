@@ -1,0 +1,1617 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<attack-context schema="1.0" platform="Linux" attack-version="20.1" mapping-version="12.1" framework="nist800-53-r4" rule-count="1">
+  <rule id="xccdf_org.ssgproject.content_rule_sshd_disable_root_login" resolved-controls="5" candidate-count="208">
+    <control-reference original="AC-6(2)" resolved="AC-6" method="parent"/>
+    <control-reference original="AC-17(A)" resolved="AC-17" method="parent"/>
+    <control-reference original="IA-2" resolved="IA-2" method="exact"/>
+    <control-reference original="IA-2(5)" resolved="IA-2" method="parent"/>
+    <control-reference original="CM-7(A)" resolved="CM-7" method="parent"/>
+    <control-reference original="CM-7(B)" resolved="CM-7" method="parent"/>
+    <control-reference original="CM-6(A)" resolved="CM-6" method="parent"/>
+    <candidate id="T1021.005" matches="5" score="1.0000">
+      <name>VNC</name>
+      <url>https://attack.mitre.org/techniques/T1021/005</url>
+      <tactic>lateral-movement</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--874de0b5-b575-438f-b875-c51eab98a6e1"/>
+      <mapping-source control="AC-6" relationship-id="relationship--d6123f70-f1c6-466a-8606-ce2574d28c54"/>
+      <mapping-source control="CM-6" relationship-id="relationship--083c7bc9-6839-4647-b3e7-fa4cf139a3fb"/>
+      <mapping-source control="CM-7" relationship-id="relationship--9c7fda81-be13-404e-8018-96ea11c7d890"/>
+      <mapping-source control="IA-2" relationship-id="relationship--dcaeabed-d508-4321-a1c1-1d3e94ebb2de"/>
+    </candidate>
+    <candidate id="T1059" matches="5" score="1.0000">
+      <name>Command and Scripting Interpreter</name>
+      <url>https://attack.mitre.org/techniques/T1059</url>
+      <tactic>execution</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--1ae70a38-7a6b-427c-aa06-5da1b10f0bdd"/>
+      <mapping-source control="AC-6" relationship-id="relationship--55602cb5-b309-4c7f-8d48-1b32c5e7652d"/>
+      <mapping-source control="CM-6" relationship-id="relationship--a9efbbee-16b0-47d6-af4e-9e8e555fd145"/>
+      <mapping-source control="CM-7" relationship-id="relationship--af7841b1-6c06-4a7c-a18f-f6472025bb41"/>
+      <mapping-source control="IA-2" relationship-id="relationship--4f36fbe2-4a0e-4435-ac0c-61727d595246"/>
+    </candidate>
+    <candidate id="T1059.001" matches="5" score="1.0000">
+      <name>PowerShell</name>
+      <url>https://attack.mitre.org/techniques/T1059/001</url>
+      <tactic>execution</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--29820d48-4037-4023-b585-8d737864a48e"/>
+      <mapping-source control="AC-6" relationship-id="relationship--fe80ddb7-ee40-4c98-bf31-4796175db8e1"/>
+      <mapping-source control="CM-6" relationship-id="relationship--6c7c513e-5917-4778-a716-ac667f8377ce"/>
+      <mapping-source control="CM-7" relationship-id="relationship--90617847-6e6b-4d74-b95d-a697d3f4dcaa"/>
+      <mapping-source control="IA-2" relationship-id="relationship--823e153a-5140-4c9a-afeb-d25af99b9cdc"/>
+    </candidate>
+    <candidate id="T1133" matches="5" score="1.0000">
+      <name>External Remote Services</name>
+      <url>https://attack.mitre.org/techniques/T1133</url>
+      <tactic>persistence</tactic>
+      <tactic>initial-access</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--fe2536c4-eadf-42a7-b08d-a1238d9dfb78"/>
+      <mapping-source control="AC-6" relationship-id="relationship--3c5c7bb2-91d0-4483-998f-bc4bd568d9cc"/>
+      <mapping-source control="CM-6" relationship-id="relationship--3249218a-05c4-4fb6-bcf8-4e40dcaa0ed4"/>
+      <mapping-source control="CM-7" relationship-id="relationship--d2c3336b-5c78-4c12-85ff-41ca6970e9ff"/>
+      <mapping-source control="IA-2" relationship-id="relationship--a2a6594a-cc12-4da9-8e47-79b50a17ee18"/>
+    </candidate>
+    <candidate id="T1213" matches="5" score="1.0000">
+      <name>Data from Information Repositories</name>
+      <url>https://attack.mitre.org/techniques/T1213</url>
+      <tactic>collection</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--eefe0c39-ce75-49d9-b46b-5d2300b2cb6d"/>
+      <mapping-source control="AC-6" relationship-id="relationship--7a4d4fef-afc8-4128-8a8f-b5a783a3707a"/>
+      <mapping-source control="CM-6" relationship-id="relationship--cf18f86e-eb2d-46a0-9cf3-56ce5eeaefaf"/>
+      <mapping-source control="CM-7" relationship-id="relationship--aebb914d-59f3-434a-94b9-68eef39b41ba"/>
+      <mapping-source control="IA-2" relationship-id="relationship--a7e24667-3909-44f1-a961-ebed4e595e9a"/>
+    </candidate>
+    <candidate id="T1543" matches="5" score="1.0000">
+      <name>Create or Modify System Process</name>
+      <url>https://attack.mitre.org/techniques/T1543</url>
+      <tactic>persistence</tactic>
+      <tactic>privilege-escalation</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--24492e63-744f-4d1f-b6ba-bd8e6403b881"/>
+      <mapping-source control="AC-6" relationship-id="relationship--0293aa55-9174-474f-b185-1cd5e2245fd2"/>
+      <mapping-source control="CM-6" relationship-id="relationship--af2cf7d8-91a6-44dd-a7a5-063d2fdf2f90"/>
+      <mapping-source control="CM-7" relationship-id="relationship--4f1b4d53-7f74-4a01-89cb-f6f84a53ee2e"/>
+      <mapping-source control="IA-2" relationship-id="relationship--6ddd5a33-1160-4364-8624-fa9c32dd3469"/>
+    </candidate>
+    <candidate id="T1552" matches="5" score="1.0000">
+      <name>Unsecured Credentials</name>
+      <url>https://attack.mitre.org/techniques/T1552</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--3137a654-3c61-484e-b39c-cc5a4d5f430f"/>
+      <mapping-source control="AC-6" relationship-id="relationship--1a409865-c3cf-431b-aa98-06766333e2b6"/>
+      <mapping-source control="CM-6" relationship-id="relationship--b94f8e6c-4818-40a3-a6aa-8f0a28d9a2b0"/>
+      <mapping-source control="CM-7" relationship-id="relationship--0593c183-b54f-403f-b031-e4d82cb1bd5f"/>
+      <mapping-source control="IA-2" relationship-id="relationship--57196f90-6f92-43c3-b8e3-54aadb90326a"/>
+    </candidate>
+    <candidate id="T1563" matches="5" score="1.0000">
+      <name>Remote Service Session Hijacking</name>
+      <url>https://attack.mitre.org/techniques/T1563</url>
+      <tactic>lateral-movement</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--19ba3947-859a-4632-badd-ac4315541584"/>
+      <mapping-source control="AC-6" relationship-id="relationship--ca83ce61-c248-498f-bdbd-ee81b7181c50"/>
+      <mapping-source control="CM-6" relationship-id="relationship--31d35732-def9-40e0-9f4c-c9e5b94f3a8e"/>
+      <mapping-source control="CM-7" relationship-id="relationship--65d8f5d3-9698-4719-bc05-8a51e11d0b9e"/>
+      <mapping-source control="IA-2" relationship-id="relationship--b603a5f0-2026-4303-be6e-ffc1f8505c37"/>
+    </candidate>
+    <candidate id="T1563.001" matches="5" score="1.0000">
+      <name>SSH Hijacking</name>
+      <url>https://attack.mitre.org/techniques/T1563/001</url>
+      <tactic>lateral-movement</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--5b1e369e-5caf-4443-91d4-36978490b32c"/>
+      <mapping-source control="AC-6" relationship-id="relationship--afb274f4-45d0-405f-b409-146cfe46c3f5"/>
+      <mapping-source control="CM-6" relationship-id="relationship--77fb6799-613c-4bdb-8d7f-234f4c672586"/>
+      <mapping-source control="CM-7" relationship-id="relationship--4647b26b-a4b4-4e6e-8ab3-5e8738c6c804"/>
+      <mapping-source control="IA-2" relationship-id="relationship--9be96c99-977c-4a71-a4f4-9324e15d7815"/>
+    </candidate>
+    <candidate id="T1003" matches="4" score="0.8000">
+      <name>OS Credential Dumping</name>
+      <url>https://attack.mitre.org/techniques/T1003</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--a154dcf4-5817-44cd-a052-3eda0dd41fbc"/>
+      <mapping-source control="CM-6" relationship-id="relationship--eeacddab-5b5b-416c-998e-8f9f1bdec283"/>
+      <mapping-source control="CM-7" relationship-id="relationship--9d3ed491-807f-40b6-b035-e32afb036f8c"/>
+      <mapping-source control="IA-2" relationship-id="relationship--84103b58-ce54-4ba5-b74f-dc0b26c5df12"/>
+    </candidate>
+    <candidate id="T1003.005" matches="4" score="0.8000">
+      <name>Cached Domain Credentials</name>
+      <url>https://attack.mitre.org/techniques/T1003/005</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--deb28fd6-738f-4a36-9793-088f6521eeef"/>
+      <mapping-source control="CM-6" relationship-id="relationship--b5eebfe9-3c00-41e6-aeb1-98e318c2831d"/>
+      <mapping-source control="CM-7" relationship-id="relationship--f5e38ddd-8ffe-4aae-bc47-9c4850779c57"/>
+      <mapping-source control="IA-2" relationship-id="relationship--29b2c095-f970-417c-81aa-6d05418c6bc7"/>
+    </candidate>
+    <candidate id="T1021" matches="4" score="0.8000">
+      <name>Remote Services</name>
+      <url>https://attack.mitre.org/techniques/T1021</url>
+      <tactic>lateral-movement</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--0933bde4-eeec-4609-a176-674a5b850f08"/>
+      <mapping-source control="AC-6" relationship-id="relationship--d8aa73f1-2cf6-43cd-9f62-6b970791373e"/>
+      <mapping-source control="CM-6" relationship-id="relationship--2173a620-300d-43ad-8d46-ba181a090cb2"/>
+      <mapping-source control="IA-2" relationship-id="relationship--0425f98a-857e-4fed-81a5-39aadf34b356"/>
+    </candidate>
+    <candidate id="T1021.004" matches="4" score="0.8000">
+      <name>SSH</name>
+      <url>https://attack.mitre.org/techniques/T1021/004</url>
+      <tactic>lateral-movement</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--525d2f8b-423f-43dc-a2c9-a7a5f3854e0a"/>
+      <mapping-source control="AC-6" relationship-id="relationship--466af0d5-d40e-4ad4-b04b-2f0513f0c664"/>
+      <mapping-source control="CM-6" relationship-id="relationship--f1481c1b-fd42-4324-b7fc-f6295c3f17e9"/>
+      <mapping-source control="IA-2" relationship-id="relationship--fef92425-5f6c-4ad5-8b79-5372b4bd2e35"/>
+    </candidate>
+    <candidate id="T1053" matches="4" score="0.8000">
+      <name>Scheduled Task/Job</name>
+      <url>https://attack.mitre.org/techniques/T1053</url>
+      <tactic>execution</tactic>
+      <tactic>persistence</tactic>
+      <tactic>privilege-escalation</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--2deaafea-48db-4fb0-b891-8a5172223345"/>
+      <mapping-source control="CM-6" relationship-id="relationship--f6e0756a-8818-4568-b693-eace2e9e1a44"/>
+      <mapping-source control="CM-7" relationship-id="relationship--b359e25c-3481-47a2-bb3a-0ea30d1261c3"/>
+      <mapping-source control="IA-2" relationship-id="relationship--e5b58b3b-beba-494d-a115-638ff18473f4"/>
+    </candidate>
+    <candidate id="T1053.002" matches="4" score="0.8000">
+      <name>At</name>
+      <url>https://attack.mitre.org/techniques/T1053/002</url>
+      <tactic>execution</tactic>
+      <tactic>persistence</tactic>
+      <tactic>privilege-escalation</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--cdc41068-3acd-4e89-8ab6-78cf0e3f0604"/>
+      <mapping-source control="CM-6" relationship-id="relationship--7090be1f-3969-4ab6-ab85-71a81fdb5cf4"/>
+      <mapping-source control="CM-7" relationship-id="relationship--9656efa3-57f9-4ebe-9bdc-978fc59e73a2"/>
+      <mapping-source control="IA-2" relationship-id="relationship--6ce52d30-0c1a-4219-9b9f-2746043d312b"/>
+    </candidate>
+    <candidate id="T1059.004" matches="4" score="0.8000">
+      <name>Unix Shell</name>
+      <url>https://attack.mitre.org/techniques/T1059/004</url>
+      <tactic>execution</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--4d593885-162e-4ed8-971c-e5f2cfba277b"/>
+      <mapping-source control="AC-6" relationship-id="relationship--75d33b25-27bc-40aa-a1b3-14beaf203c35"/>
+      <mapping-source control="CM-6" relationship-id="relationship--7cd1befc-fe44-4088-845f-243754eed79e"/>
+      <mapping-source control="CM-7" relationship-id="relationship--d64e788e-a53c-46f0-a6a1-85e87dc22ba4"/>
+    </candidate>
+    <candidate id="T1059.005" matches="4" score="0.8000">
+      <name>Visual Basic</name>
+      <url>https://attack.mitre.org/techniques/T1059/005</url>
+      <tactic>execution</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--5c027c2e-2d99-42b8-8785-77bfe70ada5b"/>
+      <mapping-source control="AC-6" relationship-id="relationship--ffbbca33-3a0f-4e0b-a052-5360e9364ddd"/>
+      <mapping-source control="CM-6" relationship-id="relationship--c279fca9-28d7-4b4a-93e2-1efa9bfdb70d"/>
+      <mapping-source control="CM-7" relationship-id="relationship--f5972ce2-026b-48e7-9f50-0d4943eb89c3"/>
+    </candidate>
+    <candidate id="T1059.006" matches="4" score="0.8000">
+      <name>Python</name>
+      <url>https://attack.mitre.org/techniques/T1059/006</url>
+      <tactic>execution</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--f2d7b461-406d-4578-a506-e27411db8494"/>
+      <mapping-source control="AC-6" relationship-id="relationship--1780e218-3d87-44c1-86dd-8ede4dbfa5de"/>
+      <mapping-source control="CM-6" relationship-id="relationship--e20c73fe-07fa-425a-8fad-64d8102d8619"/>
+      <mapping-source control="CM-7" relationship-id="relationship--fbcf726c-238d-454d-b5e2-67d8bbff8082"/>
+    </candidate>
+    <candidate id="T1059.007" matches="4" score="0.8000">
+      <name>JavaScript</name>
+      <url>https://attack.mitre.org/techniques/T1059/007</url>
+      <tactic>execution</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--efc62a49-80fc-4ad9-89e8-a2962433d79e"/>
+      <mapping-source control="AC-6" relationship-id="relationship--05769140-801e-4cb8-8b88-49b73fb0e18f"/>
+      <mapping-source control="CM-6" relationship-id="relationship--d341db86-75fa-4b01-8405-b39d1e172b19"/>
+      <mapping-source control="CM-7" relationship-id="relationship--0fd46523-2b93-45fb-81ef-4bfbdc87985e"/>
+    </candidate>
+    <candidate id="T1072" matches="4" score="0.8000">
+      <name>Software Deployment Tools</name>
+      <url>https://attack.mitre.org/techniques/T1072</url>
+      <tactic>execution</tactic>
+      <tactic>lateral-movement</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--2deb033c-3138-48e5-bfce-24fb8b01c764"/>
+      <mapping-source control="CM-6" relationship-id="relationship--a77e43b8-5852-4a9d-8371-99b57aa582e2"/>
+      <mapping-source control="CM-7" relationship-id="relationship--6f420e7a-82d6-4291-9ab0-2e6e3ad1e2f0"/>
+      <mapping-source control="IA-2" relationship-id="relationship--d83cabe4-3f85-43bb-82e8-65b3d8afce99"/>
+    </candidate>
+    <candidate id="T1098" matches="4" score="0.8000">
+      <name>Account Manipulation</name>
+      <url>https://attack.mitre.org/techniques/T1098</url>
+      <tactic>persistence</tactic>
+      <tactic>privilege-escalation</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--8ffdf3ac-4a77-4016-8678-141df22f77ad"/>
+      <mapping-source control="CM-6" relationship-id="relationship--97ac0702-e3e6-4280-8ae1-9ce64c7508b1"/>
+      <mapping-source control="CM-7" relationship-id="relationship--7da36532-1d41-46f3-9206-32f9ec36992a"/>
+      <mapping-source control="IA-2" relationship-id="relationship--535dc4b3-8a21-4a88-b138-87c48b2bcbc2"/>
+    </candidate>
+    <candidate id="T1098.004" matches="4" score="0.8000">
+      <name>SSH Authorized Keys</name>
+      <url>https://attack.mitre.org/techniques/T1098/004</url>
+      <tactic>persistence</tactic>
+      <tactic>privilege-escalation</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--170cc98c-8ba1-4169-ba9a-713c7a320243"/>
+      <mapping-source control="CM-6" relationship-id="relationship--1ca81d84-3545-4b49-993e-61ecbe1164d3"/>
+      <mapping-source control="CM-7" relationship-id="relationship--12de6747-2a38-4fd1-873a-873570c51067"/>
+      <mapping-source control="IA-2" relationship-id="relationship--eda2a2e3-207c-4f95-ab19-1c78a56d4206"/>
+    </candidate>
+    <candidate id="T1136" matches="4" score="0.8000">
+      <name>Create Account</name>
+      <url>https://attack.mitre.org/techniques/T1136</url>
+      <tactic>persistence</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--efd66971-180b-410f-baf6-2542df893c69"/>
+      <mapping-source control="CM-6" relationship-id="relationship--a6a15dbd-4119-448d-8a39-09816b9f78ac"/>
+      <mapping-source control="CM-7" relationship-id="relationship--c256e0af-a708-44bc-8151-5e568a0d6dc2"/>
+      <mapping-source control="IA-2" relationship-id="relationship--ce7f7015-cab8-466c-84a6-c482ee53e459"/>
+    </candidate>
+    <candidate id="T1136.002" matches="4" score="0.8000">
+      <name>Domain Account</name>
+      <url>https://attack.mitre.org/techniques/T1136/002</url>
+      <tactic>persistence</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--afb6cd31-46c6-45e4-8f03-b4a8e9707a3a"/>
+      <mapping-source control="CM-6" relationship-id="relationship--783f7733-da57-4655-bd1e-3248fd683ddd"/>
+      <mapping-source control="CM-7" relationship-id="relationship--6a83e415-6eab-45fc-9e25-abba54b3346d"/>
+      <mapping-source control="IA-2" relationship-id="relationship--5449aed9-91dc-4843-a1db-ff241e344fd7"/>
+    </candidate>
+    <candidate id="T1190" matches="4" score="0.8000">
+      <name>Exploit Public-Facing Application</name>
+      <url>https://attack.mitre.org/techniques/T1190</url>
+      <tactic>initial-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--9ddd8a03-381d-4f2a-ba78-7a15094c76bf"/>
+      <mapping-source control="CM-6" relationship-id="relationship--76b9dd6d-90b3-4e8c-83c6-8fef58a9a7e3"/>
+      <mapping-source control="CM-7" relationship-id="relationship--c2ef28cb-5eb5-4746-a7b2-1a5d0a0e2302"/>
+      <mapping-source control="IA-2" relationship-id="relationship--ab4fe107-746e-46a8-bb64-e402c4b070c9"/>
+    </candidate>
+    <candidate id="T1210" matches="4" score="0.8000">
+      <name>Exploitation of Remote Services</name>
+      <url>https://attack.mitre.org/techniques/T1210</url>
+      <tactic>lateral-movement</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--8614ce10-eb71-4526-913d-4427cbc6cfbb"/>
+      <mapping-source control="CM-6" relationship-id="relationship--d1095011-b761-4a2e-9edc-c67258b5c76a"/>
+      <mapping-source control="CM-7" relationship-id="relationship--50eeab18-5bf1-4693-ab55-9fd735b77564"/>
+      <mapping-source control="IA-2" relationship-id="relationship--bc9f23be-84b0-424a-aa4f-941e7a830eb3"/>
+    </candidate>
+    <candidate id="T1218" matches="4" score="0.8000">
+      <name>System Binary Proxy Execution</name>
+      <url>https://attack.mitre.org/techniques/T1218</url>
+      <tactic>stealth</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--47ff75e2-3f77-467c-8dc5-09e6d58fb3e7"/>
+      <mapping-source control="CM-6" relationship-id="relationship--dc7cab2f-95da-4009-8d8d-33f1bb565620"/>
+      <mapping-source control="CM-7" relationship-id="relationship--5bcabd78-f947-4dc8-b31f-6d298a62711e"/>
+      <mapping-source control="IA-2" relationship-id="relationship--7cdbe126-ef7c-4d6b-89c9-3cbb97b70144"/>
+    </candidate>
+    <candidate id="T1489" matches="4" score="0.8000">
+      <name>Service Stop</name>
+      <url>https://attack.mitre.org/techniques/T1489</url>
+      <tactic>impact</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--f4a9099a-66cf-4012-a367-261ff7b5405f"/>
+      <mapping-source control="CM-6" relationship-id="relationship--a2e2a446-edcc-40c7-b299-908baa0f16e9"/>
+      <mapping-source control="CM-7" relationship-id="relationship--b6508ee5-50d0-4d40-a85f-e16ae38049e8"/>
+      <mapping-source control="IA-2" relationship-id="relationship--88a2f5b7-0a5c-451f-a4a7-19dd403f4633"/>
+    </candidate>
+    <candidate id="T1547.006" matches="4" score="0.8000">
+      <name>Kernel Modules and Extensions</name>
+      <url>https://attack.mitre.org/techniques/T1547/006</url>
+      <tactic>persistence</tactic>
+      <tactic>privilege-escalation</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--12f8c6d6-bf97-4561-b87b-7626028d0bf2"/>
+      <mapping-source control="CM-6" relationship-id="relationship--c701b1b8-9395-4ea8-a499-84f4f0ebb676"/>
+      <mapping-source control="CM-7" relationship-id="relationship--f5143513-8fe1-4f47-9d29-97c63f50d2b7"/>
+      <mapping-source control="IA-2" relationship-id="relationship--82495e23-d994-4f50-9e38-d0cd1ec16dc4"/>
+    </candidate>
+    <candidate id="T1547.013" matches="4" score="0.8000">
+      <name>XDG Autostart Entries</name>
+      <url>https://attack.mitre.org/techniques/T1547/013</url>
+      <tactic>persistence</tactic>
+      <tactic>privilege-escalation</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--a990a875-8099-4bbb-9c99-060591fe93de"/>
+      <mapping-source control="AC-6" relationship-id="relationship--b02797e6-0497-445f-9a84-1178cf8233a1"/>
+      <mapping-source control="CM-6" relationship-id="relationship--7af0bac2-369a-429b-842a-5561a69e9149"/>
+      <mapping-source control="IA-2" relationship-id="relationship--2cac1042-eae7-4c3c-ba99-0b590f9f5c1f"/>
+    </candidate>
+    <candidate id="T1548" matches="4" score="0.8000">
+      <name>Abuse Elevation Control Mechanism</name>
+      <url>https://attack.mitre.org/techniques/T1548</url>
+      <tactic>privilege-escalation</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--30f47286-98e6-43e9-b068-0117241d680e"/>
+      <mapping-source control="CM-6" relationship-id="relationship--ad3dde12-9651-4c97-81c0-9ccbc02eef30"/>
+      <mapping-source control="CM-7" relationship-id="relationship--0026dfb8-0c70-4df0-9799-fb01c7a8cbce"/>
+      <mapping-source control="IA-2" relationship-id="relationship--c92c5623-7f64-4be0-a7af-815353a96a47"/>
+    </candidate>
+    <candidate id="T1548.003" matches="4" score="0.8000">
+      <name>Sudo and Sudo Caching</name>
+      <url>https://attack.mitre.org/techniques/T1548/003</url>
+      <tactic>privilege-escalation</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--bf60b7fa-c4da-41ca-bdae-662271778798"/>
+      <mapping-source control="CM-6" relationship-id="relationship--13f9e720-b578-49b3-bf38-6e3305afab0a"/>
+      <mapping-source control="CM-7" relationship-id="relationship--46ee9c87-f663-469c-b99f-cda154f9ac17"/>
+      <mapping-source control="IA-2" relationship-id="relationship--11b24f00-e734-463d-a0fc-0e138d3652ff"/>
+    </candidate>
+    <candidate id="T1553" matches="4" score="0.8000">
+      <name>Subvert Trust Controls</name>
+      <url>https://attack.mitre.org/techniques/T1553</url>
+      <tactic>defense-impairment</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--597b0207-fef7-467b-b7dd-2b3df99fd117"/>
+      <mapping-source control="CM-6" relationship-id="relationship--cd4b0067-67b9-4528-b844-00e6bdfa5297"/>
+      <mapping-source control="CM-7" relationship-id="relationship--1203dd40-b497-4b18-bc22-5d50ba14b460"/>
+      <mapping-source control="IA-2" relationship-id="relationship--a3403539-3927-4eff-b610-5f9a8869769f"/>
+    </candidate>
+    <candidate id="T1556" matches="4" score="0.8000">
+      <name>Modify Authentication Process</name>
+      <url>https://attack.mitre.org/techniques/T1556</url>
+      <tactic>defense-impairment</tactic>
+      <tactic>persistence</tactic>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--6b77ab3f-9563-4f6a-8f67-44d28d3604a6"/>
+      <mapping-source control="CM-6" relationship-id="relationship--330c4185-4c8d-4e38-9374-fcf81f9376c5"/>
+      <mapping-source control="CM-7" relationship-id="relationship--6399a727-6739-4ace-b87e-e0e0f5dba3c3"/>
+      <mapping-source control="IA-2" relationship-id="relationship--a3c07883-61de-4653-aaa8-d0d29a7aac6b"/>
+    </candidate>
+    <candidate id="T1558" matches="4" score="0.8000">
+      <name>Steal or Forge Kerberos Tickets</name>
+      <url>https://attack.mitre.org/techniques/T1558</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--37b0c433-81b0-4287-aa35-714a0c068078"/>
+      <mapping-source control="AC-6" relationship-id="relationship--6b4ef0f5-d9fb-4d0d-b1ae-4f1c1add879a"/>
+      <mapping-source control="CM-6" relationship-id="relationship--b7cf71ee-cb7d-49c0-9949-e04683181532"/>
+      <mapping-source control="IA-2" relationship-id="relationship--86e534c3-e97d-462a-8399-f780adb20269"/>
+    </candidate>
+    <candidate id="T1559" matches="4" score="0.8000">
+      <name>Inter-Process Communication</name>
+      <url>https://attack.mitre.org/techniques/T1559</url>
+      <tactic>execution</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--1fe95a1a-826d-486d-9864-0010ebb48410"/>
+      <mapping-source control="CM-6" relationship-id="relationship--32ba437e-292b-4122-a915-6f4f19c92c5c"/>
+      <mapping-source control="CM-7" relationship-id="relationship--3fcd9ea8-b39b-4d54-99d7-3a0ab8c7a925"/>
+      <mapping-source control="IA-2" relationship-id="relationship--eda3696d-1308-481d-a201-ca3bea4fae87"/>
+    </candidate>
+    <candidate id="T1569" matches="4" score="0.8000">
+      <name>System Services</name>
+      <url>https://attack.mitre.org/techniques/T1569</url>
+      <tactic>execution</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--e13d0cb4-2650-4024-83ff-47ef5846955b"/>
+      <mapping-source control="CM-6" relationship-id="relationship--80157ef8-1734-48b5-aa07-4235c9b4237a"/>
+      <mapping-source control="CM-7" relationship-id="relationship--f7bc6a86-0d30-4e6b-aa17-0e97407ddcb6"/>
+      <mapping-source control="IA-2" relationship-id="relationship--241f21ab-1bab-4df3-9799-5137702c1f91"/>
+    </candidate>
+    <candidate id="T1574" matches="4" score="0.8000">
+      <name>Hijack Execution Flow</name>
+      <url>https://attack.mitre.org/techniques/T1574</url>
+      <tactic>stealth</tactic>
+      <tactic>execution</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--2b6a48f4-a6dc-4743-b4b9-455171a57568"/>
+      <mapping-source control="CM-6" relationship-id="relationship--db89a710-907e-455b-816a-fb98b46437bc"/>
+      <mapping-source control="CM-7" relationship-id="relationship--1efe9a4c-2831-4cb3-97d6-07ca17c59f22"/>
+      <mapping-source control="IA-2" relationship-id="relationship--527a4bd1-f5d4-47ab-bd8b-f7aeaf4e04b7"/>
+    </candidate>
+    <candidate id="T1611" matches="4" score="0.8000">
+      <name>Escape to Host</name>
+      <url>https://attack.mitre.org/techniques/T1611</url>
+      <tactic>privilege-escalation</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--7a81b63b-7e78-489e-83bb-fdee6aff2a8e"/>
+      <mapping-source control="CM-6" relationship-id="relationship--f6234e9f-8a64-46e8-9280-c04551352a0a"/>
+      <mapping-source control="CM-7" relationship-id="relationship--400359f5-75cb-4f48-8b85-f4c991d717d0"/>
+      <mapping-source control="IA-2" relationship-id="relationship--72833618-4174-4ae5-853b-7056de528562"/>
+    </candidate>
+    <candidate id="T1003.007" matches="3" score="0.6000">
+      <name>Proc Filesystem</name>
+      <url>https://attack.mitre.org/techniques/T1003/007</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--73f89901-4501-4055-bc7b-8219026b49d6"/>
+      <mapping-source control="CM-6" relationship-id="relationship--8b0af67c-d5c6-4fdb-803c-88837d75203d"/>
+      <mapping-source control="IA-2" relationship-id="relationship--a5efd639-79e2-42e5-b687-76f0eb7c40c0"/>
+    </candidate>
+    <candidate id="T1003.008" matches="3" score="0.6000">
+      <name>/etc/passwd and /etc/shadow</name>
+      <url>https://attack.mitre.org/techniques/T1003/008</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--a325b237-0049-4a3d-8ed3-96de787e6622"/>
+      <mapping-source control="CM-6" relationship-id="relationship--21f53716-8a4f-4eed-a77e-7f4a2fa455c4"/>
+      <mapping-source control="IA-2" relationship-id="relationship--326113af-d037-4735-8593-23eccc638734"/>
+    </candidate>
+    <candidate id="T1036" matches="3" score="0.6000">
+      <name>Masquerading</name>
+      <url>https://attack.mitre.org/techniques/T1036</url>
+      <tactic>stealth</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--c8356677-fa84-4843-854a-e2b50ebc606b"/>
+      <mapping-source control="CM-6" relationship-id="relationship--01ad4c3f-fd5a-4f90-8aaa-5f2c941cb224"/>
+      <mapping-source control="CM-7" relationship-id="relationship--50ecd7c0-e46d-418c-a1a8-1a9131847d86"/>
+    </candidate>
+    <candidate id="T1036.005" matches="3" score="0.6000">
+      <name>Match Legitimate Resource Name or Location</name>
+      <url>https://attack.mitre.org/techniques/T1036/005</url>
+      <tactic>stealth</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--c741c438-57ee-476d-92e7-120891243b2f"/>
+      <mapping-source control="CM-6" relationship-id="relationship--9af33fbb-19b9-4354-8579-1c38868c3873"/>
+      <mapping-source control="CM-7" relationship-id="relationship--1a169a5e-69ce-4e6e-9c0c-72f3b93ca7c5"/>
+    </candidate>
+    <candidate id="T1037" matches="3" score="0.6000">
+      <name>Boot or Logon Initialization Scripts</name>
+      <url>https://attack.mitre.org/techniques/T1037</url>
+      <tactic>persistence</tactic>
+      <tactic>privilege-escalation</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--3aeb97ca-4ce0-4f6f-800a-17e63a178310"/>
+      <mapping-source control="CM-6" relationship-id="relationship--92538072-499b-41ac-aba5-3acf2791bc24"/>
+      <mapping-source control="CM-7" relationship-id="relationship--12e8973c-4e4c-4d33-b7a1-7da2ad5c6d9f"/>
+    </candidate>
+    <candidate id="T1048" matches="3" score="0.6000">
+      <name>Exfiltration Over Alternative Protocol</name>
+      <url>https://attack.mitre.org/techniques/T1048</url>
+      <tactic>exfiltration</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--a4ab7d61-3927-423c-8a0d-9d5db56a512f"/>
+      <mapping-source control="CM-6" relationship-id="relationship--23f231d5-e7cf-487a-ad16-c417fa7001ec"/>
+      <mapping-source control="CM-7" relationship-id="relationship--e2c04494-7536-48f2-b135-1dd4016f7522"/>
+    </candidate>
+    <candidate id="T1048.002" matches="3" score="0.6000">
+      <name>Exfiltration Over Asymmetric Encrypted Non-C2 Protocol</name>
+      <url>https://attack.mitre.org/techniques/T1048/002</url>
+      <tactic>exfiltration</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--61df6d4c-e922-4dbd-acdb-1103020b6a1d"/>
+      <mapping-source control="CM-6" relationship-id="relationship--14797809-e3e8-4412-be16-393c642951bc"/>
+      <mapping-source control="CM-7" relationship-id="relationship--988b2e73-d0d7-4c4a-9f2a-52a6e2aeba99"/>
+    </candidate>
+    <candidate id="T1048.003" matches="3" score="0.6000">
+      <name>Exfiltration Over Unencrypted Non-C2 Protocol</name>
+      <url>https://attack.mitre.org/techniques/T1048/003</url>
+      <tactic>exfiltration</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--695f81ef-25db-4382-8c60-3af412615d12"/>
+      <mapping-source control="CM-6" relationship-id="relationship--d9c5accf-daf3-4c44-be33-88f4a4d625a1"/>
+      <mapping-source control="CM-7" relationship-id="relationship--5f965bb6-0fab-4bd2-b83c-302a2bd0b24f"/>
+    </candidate>
+    <candidate id="T1052" matches="3" score="0.6000">
+      <name>Exfiltration Over Physical Medium</name>
+      <url>https://attack.mitre.org/techniques/T1052</url>
+      <tactic>exfiltration</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--f5c2513e-5994-4ff4-81ad-1dbf23b3644a"/>
+      <mapping-source control="CM-6" relationship-id="relationship--a09b2c79-18a1-46aa-a342-a7be85a38c2c"/>
+      <mapping-source control="CM-7" relationship-id="relationship--da5afdd9-5a82-40bc-99d1-36218d14ddf7"/>
+    </candidate>
+    <candidate id="T1052.001" matches="3" score="0.6000">
+      <name>Exfiltration over USB</name>
+      <url>https://attack.mitre.org/techniques/T1052/001</url>
+      <tactic>exfiltration</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--8512f3ac-7930-4df8-b400-d95dede70559"/>
+      <mapping-source control="CM-6" relationship-id="relationship--a463934d-4d76-4430-8749-b44dd14b26c5"/>
+      <mapping-source control="CM-7" relationship-id="relationship--5fbb3b06-34b7-4689-a8ad-cf2ad895e22f"/>
+    </candidate>
+    <candidate id="T1053.006" matches="3" score="0.6000">
+      <name>Systemd Timers</name>
+      <url>https://attack.mitre.org/techniques/T1053/006</url>
+      <tactic>execution</tactic>
+      <tactic>persistence</tactic>
+      <tactic>privilege-escalation</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--d1849aac-a58a-42a2-b303-84472882f997"/>
+      <mapping-source control="CM-6" relationship-id="relationship--4e241a1d-93e7-4f0a-9e33-effb067efe6a"/>
+      <mapping-source control="IA-2" relationship-id="relationship--e76d91a2-b5ad-410d-967b-86cc5aaef1d1"/>
+    </candidate>
+    <candidate id="T1055" matches="3" score="0.6000">
+      <name>Process Injection</name>
+      <url>https://attack.mitre.org/techniques/T1055</url>
+      <tactic>stealth</tactic>
+      <tactic>privilege-escalation</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--c01562eb-62b6-46a6-b24c-421ca6df27ca"/>
+      <mapping-source control="CM-6" relationship-id="relationship--ec00cbb2-ccd3-4e04-bdfc-b18d09f8e5fd"/>
+      <mapping-source control="IA-2" relationship-id="relationship--9e75baf8-52bd-4824-be41-187b4550102c"/>
+    </candidate>
+    <candidate id="T1055.008" matches="3" score="0.6000">
+      <name>Ptrace System Calls</name>
+      <url>https://attack.mitre.org/techniques/T1055/008</url>
+      <tactic>stealth</tactic>
+      <tactic>privilege-escalation</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--15ce1830-6f53-4ce0-8ce5-18b1997c4f23"/>
+      <mapping-source control="CM-6" relationship-id="relationship--e07b1e2d-3310-45cb-a5a9-5cbe2826ab3b"/>
+      <mapping-source control="IA-2" relationship-id="relationship--5ce5f8d4-db81-4233-ac27-eafeed300bc7"/>
+    </candidate>
+    <candidate id="T1056.003" matches="3" score="0.6000">
+      <name>Web Portal Capture</name>
+      <url>https://attack.mitre.org/techniques/T1056/003</url>
+      <tactic>collection</tactic>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--08daa7de-415a-49db-8130-a6a3855b302c"/>
+      <mapping-source control="CM-6" relationship-id="relationship--409c0401-73a7-4eb6-acec-8d7453568c46"/>
+      <mapping-source control="IA-2" relationship-id="relationship--78f362ad-bc21-409e-97cf-87c8880e03c1"/>
+    </candidate>
+    <candidate id="T1068" matches="3" score="0.6000">
+      <name>Exploitation for Privilege Escalation</name>
+      <url>https://attack.mitre.org/techniques/T1068</url>
+      <tactic>privilege-escalation</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--812cb22f-8d77-4c4c-adb6-cd44ffce4835"/>
+      <mapping-source control="CM-6" relationship-id="relationship--305a3eee-484e-4a20-9e16-8e038dde753f"/>
+      <mapping-source control="CM-7" relationship-id="relationship--afbb4a4c-97ba-41ee-9244-abca0275781d"/>
+    </candidate>
+    <candidate id="T1070" matches="3" score="0.6000">
+      <name>Indicator Removal</name>
+      <url>https://attack.mitre.org/techniques/T1070</url>
+      <tactic>stealth</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--b2ce6b77-7134-4852-9180-68c4c0db0c46"/>
+      <mapping-source control="AC-6" relationship-id="relationship--78002f98-a1b9-4f4a-9b79-de7d491027c9"/>
+      <mapping-source control="CM-6" relationship-id="relationship--b08748c3-505a-4660-aa54-c8aed4efb260"/>
+    </candidate>
+    <candidate id="T1070.008" matches="3" score="0.6000">
+      <name>Clear Mailbox Data</name>
+      <url>https://attack.mitre.org/techniques/T1070/008</url>
+      <tactic>stealth</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--a7cf9bf1-9169-472a-b372-bff5bb6dc662"/>
+      <mapping-source control="AC-6" relationship-id="relationship--46155fb0-aca9-49cf-a4f7-8e31adcf7a20"/>
+      <mapping-source control="CM-6" relationship-id="relationship--7e243657-cd60-4d99-a4c2-8f55a05c2b57"/>
+    </candidate>
+    <candidate id="T1078" matches="3" score="0.6000">
+      <name>Valid Accounts</name>
+      <url>https://attack.mitre.org/techniques/T1078</url>
+      <tactic>stealth</tactic>
+      <tactic>persistence</tactic>
+      <tactic>privilege-escalation</tactic>
+      <tactic>initial-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--5811c96d-6697-42f5-be3c-8d7e919c61e1"/>
+      <mapping-source control="CM-6" relationship-id="relationship--2054723e-845d-4839-a479-a5e12a1f19dd"/>
+      <mapping-source control="IA-2" relationship-id="relationship--78524d14-8594-4ef3-8407-6a99a107c92a"/>
+    </candidate>
+    <candidate id="T1078.002" matches="3" score="0.6000">
+      <name>Domain Accounts</name>
+      <url>https://attack.mitre.org/techniques/T1078/002</url>
+      <tactic>stealth</tactic>
+      <tactic>persistence</tactic>
+      <tactic>privilege-escalation</tactic>
+      <tactic>initial-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--2171325a-851b-46bb-ab14-4b2effd31db7"/>
+      <mapping-source control="CM-6" relationship-id="relationship--4e5720d3-f8de-49a1-9c01-7ca2931bafa6"/>
+      <mapping-source control="IA-2" relationship-id="relationship--9534b925-0d42-44f9-9332-5f317173a2ce"/>
+    </candidate>
+    <candidate id="T1078.003" matches="3" score="0.6000">
+      <name>Local Accounts</name>
+      <url>https://attack.mitre.org/techniques/T1078/003</url>
+      <tactic>stealth</tactic>
+      <tactic>persistence</tactic>
+      <tactic>privilege-escalation</tactic>
+      <tactic>initial-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--bdf67d28-f977-4e28-b772-c1d752c476d8"/>
+      <mapping-source control="CM-6" relationship-id="relationship--8088d46f-964b-439b-8e93-37e3b138f86a"/>
+      <mapping-source control="IA-2" relationship-id="relationship--b57ae337-c509-40ae-9c85-eab46d46bc80"/>
+    </candidate>
+    <candidate id="T1106" matches="3" score="0.6000">
+      <name>Native API</name>
+      <url>https://attack.mitre.org/techniques/T1106</url>
+      <tactic>execution</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--29c15abd-70c3-494d-9e82-29540ee1b36c"/>
+      <mapping-source control="CM-6" relationship-id="relationship--defa95bf-74f9-432d-b067-eb1606cbd8b0"/>
+      <mapping-source control="CM-7" relationship-id="relationship--5c7580f5-154e-4082-8170-6d480a0ab429"/>
+    </candidate>
+    <candidate id="T1110" matches="3" score="0.6000">
+      <name>Brute Force</name>
+      <url>https://attack.mitre.org/techniques/T1110</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--d8495e9e-14b3-4fcd-9475-1de67b967c41"/>
+      <mapping-source control="CM-6" relationship-id="relationship--d81a984f-4b44-480d-8f81-a0ace713456c"/>
+      <mapping-source control="IA-2" relationship-id="relationship--07303df1-8555-46df-b4ec-b75af133cb29"/>
+    </candidate>
+    <candidate id="T1110.001" matches="3" score="0.6000">
+      <name>Password Guessing</name>
+      <url>https://attack.mitre.org/techniques/T1110/001</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--11a51ea3-057e-4763-b2c3-8e13b32aab54"/>
+      <mapping-source control="CM-6" relationship-id="relationship--4b458314-aea0-4623-9af3-5ec6798b30f7"/>
+      <mapping-source control="IA-2" relationship-id="relationship--b9441f4c-b901-4d54-bea0-4c3aa525df00"/>
+    </candidate>
+    <candidate id="T1110.002" matches="3" score="0.6000">
+      <name>Password Cracking</name>
+      <url>https://attack.mitre.org/techniques/T1110/002</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--19cb2a4b-e4ba-4b55-ad6e-2e7046c489aa"/>
+      <mapping-source control="CM-6" relationship-id="relationship--9dd6d114-5e5d-4ce9-8fab-c194148e983d"/>
+      <mapping-source control="IA-2" relationship-id="relationship--b5cb38b9-7aaf-4029-8b7c-fab29c5da368"/>
+    </candidate>
+    <candidate id="T1110.003" matches="3" score="0.6000">
+      <name>Password Spraying</name>
+      <url>https://attack.mitre.org/techniques/T1110/003</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--86cde641-4707-4421-9860-2a810b4146f0"/>
+      <mapping-source control="CM-6" relationship-id="relationship--dee6dbb3-ab5f-4458-aec3-b479d59ed8ae"/>
+      <mapping-source control="IA-2" relationship-id="relationship--6ddd3f3d-b718-4508-9fcd-c5e1a80a1345"/>
+    </candidate>
+    <candidate id="T1110.004" matches="3" score="0.6000">
+      <name>Credential Stuffing</name>
+      <url>https://attack.mitre.org/techniques/T1110/004</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--d8d45237-0840-4837-8f1d-75e7685a50e2"/>
+      <mapping-source control="CM-6" relationship-id="relationship--4c27a71b-17f1-456c-9c2a-16de404bee24"/>
+      <mapping-source control="IA-2" relationship-id="relationship--5eaff2c9-6b28-4489-9a83-24dbb7a68df4"/>
+    </candidate>
+    <candidate id="T1114" matches="3" score="0.6000">
+      <name>Email Collection</name>
+      <url>https://attack.mitre.org/techniques/T1114</url>
+      <tactic>collection</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--ee3f7f1c-d2f6-4884-9f54-00b0c8f37a2c"/>
+      <mapping-source control="CM-6" relationship-id="relationship--cb7afcfd-aa78-4cff-af61-d4a4a27698d6"/>
+      <mapping-source control="IA-2" relationship-id="relationship--61fad600-875f-4dfe-a02c-e4e8bd221183"/>
+    </candidate>
+    <candidate id="T1136.001" matches="3" score="0.6000">
+      <name>Local Account</name>
+      <url>https://attack.mitre.org/techniques/T1136/001</url>
+      <tactic>persistence</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--27a65d4a-69a6-4e0d-b8d9-0ab8311ff645"/>
+      <mapping-source control="CM-6" relationship-id="relationship--9eedf3f4-5770-4dc1-a0d1-02fbe6921cec"/>
+      <mapping-source control="IA-2" relationship-id="relationship--e17948e7-883a-4147-84a4-ae6ec3027f73"/>
+    </candidate>
+    <candidate id="T1176" matches="3" score="0.6000">
+      <name>Software Extensions</name>
+      <url>https://attack.mitre.org/techniques/T1176</url>
+      <tactic>persistence</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--622e00d4-8c43-4da7-a8d5-388a1df81ce6"/>
+      <mapping-source control="CM-6" relationship-id="relationship--d7730070-e242-41e0-ba89-3df7a2d9efce"/>
+      <mapping-source control="CM-7" relationship-id="relationship--96afa3ec-a98d-48d0-80b2-350249b1c9d6"/>
+    </candidate>
+    <candidate id="T1199" matches="3" score="0.6000">
+      <name>Trusted Relationship</name>
+      <url>https://attack.mitre.org/techniques/T1199</url>
+      <tactic>initial-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--e9e07f33-eb21-4248-91b9-e84b087d0e29"/>
+      <mapping-source control="CM-6" relationship-id="relationship--32a2e78b-c416-4d4e-ba1a-5b97990048cc"/>
+      <mapping-source control="CM-7" relationship-id="relationship--ff695521-63e2-4740-a22c-c2765197efa5"/>
+    </candidate>
+    <candidate id="T1219" matches="3" score="0.6000">
+      <name>Remote Access Tools</name>
+      <url>https://attack.mitre.org/techniques/T1219</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--057a7214-0399-4a30-8f25-b7f0bca63135"/>
+      <mapping-source control="CM-6" relationship-id="relationship--b3610545-f09e-461f-b480-ff52b73bacc0"/>
+      <mapping-source control="CM-7" relationship-id="relationship--db8fdb25-54f1-4b03-a4a3-ead715c4ecab"/>
+    </candidate>
+    <candidate id="T1222" matches="3" score="0.6000">
+      <name>File and Directory Permissions Modification</name>
+      <url>https://attack.mitre.org/techniques/T1222</url>
+      <tactic>defense-impairment</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--08c06e88-9585-4abc-a982-e28f4691406e"/>
+      <mapping-source control="CM-6" relationship-id="relationship--cc5d754f-3c89-4982-a144-1c12a0ad3173"/>
+      <mapping-source control="IA-2" relationship-id="relationship--2cd94ea4-fbda-4776-bd53-6695d1b12969"/>
+    </candidate>
+    <candidate id="T1222.002" matches="3" score="0.6000">
+      <name>Linux and Mac Permissions</name>
+      <url>https://attack.mitre.org/techniques/T1222/002</url>
+      <tactic>defense-impairment</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--be9f770c-fd2e-4572-9def-8a838d762d79"/>
+      <mapping-source control="CM-6" relationship-id="relationship--931c2990-661c-4f6e-a038-04e3988807a7"/>
+      <mapping-source control="IA-2" relationship-id="relationship--c4390bf6-23d8-4558-85b5-1499fafabfd3"/>
+    </candidate>
+    <candidate id="T1490" matches="3" score="0.6000">
+      <name>Inhibit System Recovery</name>
+      <url>https://attack.mitre.org/techniques/T1490</url>
+      <tactic>impact</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--28e2f3de-b00a-4025-9d6c-adcdded5923c"/>
+      <mapping-source control="CM-6" relationship-id="relationship--4305e11e-b644-4221-aaf9-a288221bf152"/>
+      <mapping-source control="CM-7" relationship-id="relationship--783252de-9769-433d-bda4-1cf34ac18b21"/>
+    </candidate>
+    <candidate id="T1495" matches="3" score="0.6000">
+      <name>Firmware Corruption</name>
+      <url>https://attack.mitre.org/techniques/T1495</url>
+      <tactic>impact</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--8c1bd4ca-dd7c-4653-88eb-28ea1a9d89a6"/>
+      <mapping-source control="CM-6" relationship-id="relationship--976c6296-1d34-4154-b288-2990b22f350d"/>
+      <mapping-source control="IA-2" relationship-id="relationship--ae0f2616-d293-4014-a638-43e09cee606d"/>
+    </candidate>
+    <candidate id="T1505" matches="3" score="0.6000">
+      <name>Server Software Component</name>
+      <url>https://attack.mitre.org/techniques/T1505</url>
+      <tactic>persistence</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--856d4d3b-2306-4925-9d2a-fa9bf8d2cd25"/>
+      <mapping-source control="CM-6" relationship-id="relationship--3e7dfdf7-2d65-43f1-886a-84e82ee36de4"/>
+      <mapping-source control="IA-2" relationship-id="relationship--07d94ba2-1b22-46b3-a8be-f7b69f583cc4"/>
+    </candidate>
+    <candidate id="T1505.002" matches="3" score="0.6000">
+      <name>Transport Agent</name>
+      <url>https://attack.mitre.org/techniques/T1505/002</url>
+      <tactic>persistence</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--d5e9209d-329c-4f3f-8a83-8eeea1a04c58"/>
+      <mapping-source control="CM-6" relationship-id="relationship--a5176065-b33c-4e32-993b-783ee159bdc8"/>
+      <mapping-source control="IA-2" relationship-id="relationship--68717034-5325-459d-8898-ad9ef955e884"/>
+    </candidate>
+    <candidate id="T1539" matches="3" score="0.6000">
+      <name>Steal Web Session Cookie</name>
+      <url>https://attack.mitre.org/techniques/T1539</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--96c504ba-2c7c-4328-b229-a24f1ce6126c"/>
+      <mapping-source control="CM-6" relationship-id="relationship--19ffd8fa-4b06-4046-9d06-4a072d76804f"/>
+      <mapping-source control="IA-2" relationship-id="relationship--1efdf1e3-b63b-47f4-8864-9002fcc6bea7"/>
+    </candidate>
+    <candidate id="T1542" matches="3" score="0.6000">
+      <name>Pre-OS Boot</name>
+      <url>https://attack.mitre.org/techniques/T1542</url>
+      <tactic>stealth</tactic>
+      <tactic>persistence</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--03b5ee88-42df-4025-b1aa-b5e83b9e716a"/>
+      <mapping-source control="CM-6" relationship-id="relationship--30694dd6-a5f2-4182-85b6-21d9be9e2bf7"/>
+      <mapping-source control="IA-2" relationship-id="relationship--ca5950d3-455c-4745-9c45-3a9b384d8dfb"/>
+    </candidate>
+    <candidate id="T1542.003" matches="3" score="0.6000">
+      <name>Bootkit</name>
+      <url>https://attack.mitre.org/techniques/T1542/003</url>
+      <tactic>stealth</tactic>
+      <tactic>persistence</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--1c6c734b-e436-4c93-b2e6-e14c8e22225a"/>
+      <mapping-source control="CM-6" relationship-id="relationship--9777a7c1-21e9-4592-bcec-b272544f7dcf"/>
+      <mapping-source control="IA-2" relationship-id="relationship--905f4a0c-5075-4cfb-b65c-ae26851f04bf"/>
+    </candidate>
+    <candidate id="T1543.002" matches="3" score="0.6000">
+      <name>Systemd Service</name>
+      <url>https://attack.mitre.org/techniques/T1543/002</url>
+      <tactic>persistence</tactic>
+      <tactic>privilege-escalation</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--7ddf72d2-8c67-4cbf-bba2-31a74ad54dc3"/>
+      <mapping-source control="CM-6" relationship-id="relationship--713716fe-3fac-47d8-9069-5d002974d30a"/>
+      <mapping-source control="IA-2" relationship-id="relationship--3f98ee74-edc1-4bc2-a351-62b6ed4229c1"/>
+    </candidate>
+    <candidate id="T1550" matches="3" score="0.6000">
+      <name>Use Alternate Authentication Material</name>
+      <url>https://attack.mitre.org/techniques/T1550</url>
+      <tactic>lateral-movement</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--d3a0fd4d-0caf-4a71-933e-f63bc2919bb9"/>
+      <mapping-source control="CM-6" relationship-id="relationship--73f19de4-5f30-4d63-a03b-b1a7a6b2c29d"/>
+      <mapping-source control="IA-2" relationship-id="relationship--4ddda390-5ac5-45ef-afc3-c315f0020dbc"/>
+    </candidate>
+    <candidate id="T1552.001" matches="3" score="0.6000">
+      <name>Credentials In Files</name>
+      <url>https://attack.mitre.org/techniques/T1552/001</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--a9e301f4-43cf-4bb0-8a42-7b0769dcb2ed"/>
+      <mapping-source control="CM-6" relationship-id="relationship--1ce50f57-41f1-461d-9d08-7c8bebf82ba6"/>
+      <mapping-source control="IA-2" relationship-id="relationship--65f87963-1fcd-4440-9b98-b29d31907b84"/>
+    </candidate>
+    <candidate id="T1552.004" matches="3" score="0.6000">
+      <name>Private Keys</name>
+      <url>https://attack.mitre.org/techniques/T1552/004</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--8df740f0-f415-4214-a667-390a0fb1f2dc"/>
+      <mapping-source control="CM-6" relationship-id="relationship--357b1da6-41a7-4507-9543-683cb4aa36d2"/>
+      <mapping-source control="IA-2" relationship-id="relationship--674e0e0a-e15d-4d14-b425-dac7a645c3d3"/>
+    </candidate>
+    <candidate id="T1556.003" matches="3" score="0.6000">
+      <name>Pluggable Authentication Modules</name>
+      <url>https://attack.mitre.org/techniques/T1556/003</url>
+      <tactic>defense-impairment</tactic>
+      <tactic>persistence</tactic>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--fbec4097-ae34-47c7-a42d-a746e395245f"/>
+      <mapping-source control="CM-6" relationship-id="relationship--b212d0af-7943-44ee-88ab-515bfbda346b"/>
+      <mapping-source control="IA-2" relationship-id="relationship--ecbcfb3c-8a2d-4518-a641-7077e3f652b1"/>
+    </candidate>
+    <candidate id="T1557" matches="3" score="0.6000">
+      <name>Adversary-in-the-Middle</name>
+      <url>https://attack.mitre.org/techniques/T1557</url>
+      <tactic>credential-access</tactic>
+      <tactic>collection</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--36ed2bfc-585b-4ad1-ad3d-970d738d488c"/>
+      <mapping-source control="CM-6" relationship-id="relationship--36fe4b2f-ec39-4a41-ba0b-4ff74ac30ba1"/>
+      <mapping-source control="CM-7" relationship-id="relationship--7411eb83-4cb1-408d-8e29-4dcd68d06012"/>
+    </candidate>
+    <candidate id="T1557.002" matches="3" score="0.6000">
+      <name>ARP Cache Poisoning</name>
+      <url>https://attack.mitre.org/techniques/T1557/002</url>
+      <tactic>credential-access</tactic>
+      <tactic>collection</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--051723a9-bcbf-4dd8-ab1b-81b3627d92cc"/>
+      <mapping-source control="CM-6" relationship-id="relationship--9301ed2f-5be5-48e3-8fb7-0aaa26e31918"/>
+      <mapping-source control="CM-7" relationship-id="relationship--144344b3-91ba-4d2b-8d82-0d334627be4f"/>
+    </candidate>
+    <candidate id="T1565" matches="3" score="0.6000">
+      <name>Data Manipulation</name>
+      <url>https://attack.mitre.org/techniques/T1565</url>
+      <tactic>impact</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--7b571a27-0bbf-4544-a190-78407b736f27"/>
+      <mapping-source control="CM-6" relationship-id="relationship--f1279266-a13e-44a0-9f9b-ae281ebc9374"/>
+      <mapping-source control="CM-7" relationship-id="relationship--257222e9-a07f-4590-bf07-190baab1d1c3"/>
+    </candidate>
+    <candidate id="T1574.007" matches="3" score="0.6000">
+      <name>Path Interception by PATH Environment Variable</name>
+      <url>https://attack.mitre.org/techniques/T1574/007</url>
+      <tactic>stealth</tactic>
+      <tactic>execution</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--e6dcf1f1-61f5-4506-9749-081d03026fb7"/>
+      <mapping-source control="CM-6" relationship-id="relationship--b085529c-e003-4765-a5e6-721bb24e58ea"/>
+      <mapping-source control="CM-7" relationship-id="relationship--a806d572-96ac-40bd-a8b4-c03114ffa051"/>
+    </candidate>
+    <candidate id="T1008" matches="2" score="0.4000">
+      <name>Fallback Channels</name>
+      <url>https://attack.mitre.org/techniques/T1008</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--1f441936-388c-4145-a54c-69da0cbbc5ed"/>
+      <mapping-source control="CM-7" relationship-id="relationship--9028dc73-9b23-4459-a79b-bae74110da12"/>
+    </candidate>
+    <candidate id="T1011" matches="2" score="0.4000">
+      <name>Exfiltration Over Other Network Medium</name>
+      <url>https://attack.mitre.org/techniques/T1011</url>
+      <tactic>exfiltration</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--41c3fef4-7655-40f7-9e70-af494ce6c2a6"/>
+      <mapping-source control="CM-7" relationship-id="relationship--81f093df-9da1-4ea2-a07f-2776afb01e5c"/>
+    </candidate>
+    <candidate id="T1011.001" matches="2" score="0.4000">
+      <name>Exfiltration Over Bluetooth</name>
+      <url>https://attack.mitre.org/techniques/T1011/001</url>
+      <tactic>exfiltration</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--b0e21ceb-3682-4b03-8d54-61fb02925686"/>
+      <mapping-source control="CM-7" relationship-id="relationship--b1535705-c865-444b-b0ed-eb6d77a0053d"/>
+    </candidate>
+    <candidate id="T1036.003" matches="2" score="0.4000">
+      <name>Rename Legitimate Utilities</name>
+      <url>https://attack.mitre.org/techniques/T1036/003</url>
+      <tactic>stealth</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--a22b8f5a-bc95-4e4f-afac-bbc0bcc7b860"/>
+      <mapping-source control="CM-6" relationship-id="relationship--83c08651-7d6c-463f-b24a-a77d8bf6cecb"/>
+    </candidate>
+    <candidate id="T1040" matches="2" score="0.4000">
+      <name>Network Sniffing</name>
+      <url>https://attack.mitre.org/techniques/T1040</url>
+      <tactic>credential-access</tactic>
+      <tactic>discovery</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--25438de3-11b2-4199-be47-aef1929809ae"/>
+      <mapping-source control="IA-2" relationship-id="relationship--164c0423-e18f-4a89-931b-454d61d9fb68"/>
+    </candidate>
+    <candidate id="T1046" matches="2" score="0.4000">
+      <name>Network Service Discovery</name>
+      <url>https://attack.mitre.org/techniques/T1046</url>
+      <tactic>discovery</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--4d187383-502f-4e01-b8e2-16bed67c14c3"/>
+      <mapping-source control="CM-7" relationship-id="relationship--875d49ce-ee5f-4c23-93f1-8a4a6b2a4f68"/>
+    </candidate>
+    <candidate id="T1048.001" matches="2" score="0.4000">
+      <name>Exfiltration Over Symmetric Encrypted Non-C2 Protocol</name>
+      <url>https://attack.mitre.org/techniques/T1048/001</url>
+      <tactic>exfiltration</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--d455d0f1-b369-4366-8416-a2dd3ece71e5"/>
+      <mapping-source control="CM-7" relationship-id="relationship--f1a3c0d7-4b86-43b3-b2c6-ed99cae75f10"/>
+    </candidate>
+    <candidate id="T1053.003" matches="2" score="0.4000">
+      <name>Cron</name>
+      <url>https://attack.mitre.org/techniques/T1053/003</url>
+      <tactic>execution</tactic>
+      <tactic>persistence</tactic>
+      <tactic>privilege-escalation</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--f536a9d6-3cb5-445e-879a-8e265efaf26e"/>
+      <mapping-source control="IA-2" relationship-id="relationship--c5f44eed-791b-4519-8729-e27a963527ec"/>
+    </candidate>
+    <candidate id="T1070.003" matches="2" score="0.4000">
+      <name>Clear Command History</name>
+      <url>https://attack.mitre.org/techniques/T1070/003</url>
+      <tactic>stealth</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--6d8922d7-c526-496c-9168-5d9392477d69"/>
+      <mapping-source control="CM-6" relationship-id="relationship--068a7350-5cc8-447f-bf9e-b8e287a9c0d3"/>
+    </candidate>
+    <candidate id="T1070.007" matches="2" score="0.4000">
+      <name>Clear Network Connection History and Configurations</name>
+      <url>https://attack.mitre.org/techniques/T1070/007</url>
+      <tactic>stealth</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--ca97f1af-0241-498a-b680-59b3b872dbe6"/>
+      <mapping-source control="CM-6" relationship-id="relationship--be89ce2f-c102-4875-b046-5fe917030905"/>
+    </candidate>
+    <candidate id="T1070.009" matches="2" score="0.4000">
+      <name>Clear Persistence</name>
+      <url>https://attack.mitre.org/techniques/T1070/009</url>
+      <tactic>stealth</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--3ebec201-dd5e-4803-99c3-206c1b0f6f23"/>
+      <mapping-source control="CM-6" relationship-id="relationship--34a53cd2-186d-4b79-b279-755498fa0eee"/>
+    </candidate>
+    <candidate id="T1071" matches="2" score="0.4000">
+      <name>Application Layer Protocol</name>
+      <url>https://attack.mitre.org/techniques/T1071</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--e97d14a8-f0a8-4a7a-8ae0-3bf64844455f"/>
+      <mapping-source control="CM-7" relationship-id="relationship--31275af0-3d3f-4f13-806c-7d35e7b91e52"/>
+    </candidate>
+    <candidate id="T1071.001" matches="2" score="0.4000">
+      <name>Web Protocols</name>
+      <url>https://attack.mitre.org/techniques/T1071/001</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--f2ded32c-d264-40c7-a53a-cf76b898b9d9"/>
+      <mapping-source control="CM-7" relationship-id="relationship--8755beab-be55-4057-8eac-a72a1f9dd137"/>
+    </candidate>
+    <candidate id="T1071.002" matches="2" score="0.4000">
+      <name>File Transfer Protocols</name>
+      <url>https://attack.mitre.org/techniques/T1071/002</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--b509b7ff-6c33-49d9-8906-8874892e7536"/>
+      <mapping-source control="CM-7" relationship-id="relationship--d44e2148-0334-4176-b5cc-39dc5cad605f"/>
+    </candidate>
+    <candidate id="T1071.003" matches="2" score="0.4000">
+      <name>Mail Protocols</name>
+      <url>https://attack.mitre.org/techniques/T1071/003</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--7406f587-eb89-4e38-bfc8-dcc4f4ce1a02"/>
+      <mapping-source control="CM-7" relationship-id="relationship--2f4277be-7d0f-4912-993f-2365c54556df"/>
+    </candidate>
+    <candidate id="T1071.004" matches="2" score="0.4000">
+      <name>DNS</name>
+      <url>https://attack.mitre.org/techniques/T1071/004</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--e57f85a0-2cec-4997-ac02-b85f43f33672"/>
+      <mapping-source control="CM-7" relationship-id="relationship--909b3937-9bd8-4f55-96ec-fb5ffd94885a"/>
+    </candidate>
+    <candidate id="T1087" matches="2" score="0.4000">
+      <name>Account Discovery</name>
+      <url>https://attack.mitre.org/techniques/T1087</url>
+      <tactic>discovery</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--a7ac6e1a-b556-4077-ac37-2bed5ef4a7d8"/>
+      <mapping-source control="CM-7" relationship-id="relationship--9c7f4e33-e3b3-446f-9497-afd20b7cc718"/>
+    </candidate>
+    <candidate id="T1087.001" matches="2" score="0.4000">
+      <name>Local Account</name>
+      <url>https://attack.mitre.org/techniques/T1087/001</url>
+      <tactic>discovery</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--fe636dc1-23b6-4f1e-a04b-8720c829811c"/>
+      <mapping-source control="CM-7" relationship-id="relationship--39a396dd-e71b-4cbd-8d69-9c9f2debacd9"/>
+    </candidate>
+    <candidate id="T1087.002" matches="2" score="0.4000">
+      <name>Domain Account</name>
+      <url>https://attack.mitre.org/techniques/T1087/002</url>
+      <tactic>discovery</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--0cb97ab3-473c-4100-be05-9a1cd9222565"/>
+      <mapping-source control="CM-7" relationship-id="relationship--d784a40f-987d-4262-b273-948417fdf0d4"/>
+    </candidate>
+    <candidate id="T1090" matches="2" score="0.4000">
+      <name>Proxy</name>
+      <url>https://attack.mitre.org/techniques/T1090</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--1f4623ff-9508-4ad7-9f0a-fd7c4d65f8af"/>
+      <mapping-source control="CM-7" relationship-id="relationship--85759112-448d-40bf-a606-83b3c4bce356"/>
+    </candidate>
+    <candidate id="T1090.001" matches="2" score="0.4000">
+      <name>Internal Proxy</name>
+      <url>https://attack.mitre.org/techniques/T1090/001</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--80cf52a6-f279-4da4-8dab-a0b3142d9aa0"/>
+      <mapping-source control="CM-7" relationship-id="relationship--bdf2a2f9-56e4-4599-9a40-fc8914c6926b"/>
+    </candidate>
+    <candidate id="T1090.002" matches="2" score="0.4000">
+      <name>External Proxy</name>
+      <url>https://attack.mitre.org/techniques/T1090/002</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--cc65cc26-e5a5-4d0f-83a4-e1fcac04032c"/>
+      <mapping-source control="CM-7" relationship-id="relationship--ddc34004-dd4a-4bfe-a0f6-efdb4313f5d3"/>
+    </candidate>
+    <candidate id="T1090.003" matches="2" score="0.4000">
+      <name>Multi-hop Proxy</name>
+      <url>https://attack.mitre.org/techniques/T1090/003</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--dda545dc-ba84-453d-b1f6-8876e4c85011"/>
+      <mapping-source control="CM-7" relationship-id="relationship--e9f5fcce-cdff-44fa-ac10-fad492409582"/>
+    </candidate>
+    <candidate id="T1092" matches="2" score="0.4000">
+      <name>Communication Through Removable Media</name>
+      <url>https://attack.mitre.org/techniques/T1092</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--e5d595a8-d111-4a52-817a-eb9423ccbef4"/>
+      <mapping-source control="CM-7" relationship-id="relationship--e9befc31-265a-4cae-8cff-ba2c6a08ab49"/>
+    </candidate>
+    <candidate id="T1095" matches="2" score="0.4000">
+      <name>Non-Application Layer Protocol</name>
+      <url>https://attack.mitre.org/techniques/T1095</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--a2530d26-3a10-45ae-b5f0-45a78469a833"/>
+      <mapping-source control="CM-7" relationship-id="relationship--82157359-5a5b-4fe4-b9de-97301e349dd2"/>
+    </candidate>
+    <candidate id="T1102" matches="2" score="0.4000">
+      <name>Web Service</name>
+      <url>https://attack.mitre.org/techniques/T1102</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--06845311-e61b-4d7d-93a7-3e742220d141"/>
+      <mapping-source control="CM-7" relationship-id="relationship--a096a66f-9348-43a1-b907-0e0965db396d"/>
+    </candidate>
+    <candidate id="T1102.001" matches="2" score="0.4000">
+      <name>Dead Drop Resolver</name>
+      <url>https://attack.mitre.org/techniques/T1102/001</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--41cad2ee-24c4-4b0b-8481-dc1c22123b15"/>
+      <mapping-source control="CM-7" relationship-id="relationship--1ad92fb2-c179-4a18-ae0f-71a07f53be36"/>
+    </candidate>
+    <candidate id="T1102.002" matches="2" score="0.4000">
+      <name>Bidirectional Communication</name>
+      <url>https://attack.mitre.org/techniques/T1102/002</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--4817d47b-e095-41f6-a5c9-f505e9866f5d"/>
+      <mapping-source control="CM-7" relationship-id="relationship--e948505f-d26a-49a9-b5a5-632bdfc413f0"/>
+    </candidate>
+    <candidate id="T1102.003" matches="2" score="0.4000">
+      <name>One-Way Communication</name>
+      <url>https://attack.mitre.org/techniques/T1102/003</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--c459f6a8-e074-422c-a982-5a9d1a849d26"/>
+      <mapping-source control="CM-7" relationship-id="relationship--c4349233-f094-401d-8290-0e1752fb12d0"/>
+    </candidate>
+    <candidate id="T1104" matches="2" score="0.4000">
+      <name>Multi-Stage Channels</name>
+      <url>https://attack.mitre.org/techniques/T1104</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--38baeb15-590d-455e-87df-b555763069df"/>
+      <mapping-source control="CM-7" relationship-id="relationship--333e2cc3-50aa-4e90-a2f3-cf417e0f3189"/>
+    </candidate>
+    <candidate id="T1105" matches="2" score="0.4000">
+      <name>Ingress Tool Transfer</name>
+      <url>https://attack.mitre.org/techniques/T1105</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--d89947ba-e525-4279-ac22-196e20b96dc0"/>
+      <mapping-source control="CM-7" relationship-id="relationship--e2a4d037-2b67-4f50-9dd1-52c3052943fd"/>
+    </candidate>
+    <candidate id="T1111" matches="2" score="0.4000">
+      <name>Multi-Factor Authentication Interception</name>
+      <url>https://attack.mitre.org/techniques/T1111</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--eeaa3a0c-2c67-4b55-98ce-686fa2fe5a1a"/>
+      <mapping-source control="IA-2" relationship-id="relationship--0e4b0722-8846-4ff2-8092-ee2290f86ea0"/>
+    </candidate>
+    <candidate id="T1114.003" matches="2" score="0.4000">
+      <name>Email Forwarding Rule</name>
+      <url>https://attack.mitre.org/techniques/T1114/003</url>
+      <tactic>collection</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--2d39933a-434c-4525-80a0-d9f3aea9352c"/>
+      <mapping-source control="CM-6" relationship-id="relationship--d75c6109-c4ab-402c-ab64-becbe061290d"/>
+    </candidate>
+    <candidate id="T1119" matches="2" score="0.4000">
+      <name>Automated Collection</name>
+      <url>https://attack.mitre.org/techniques/T1119</url>
+      <tactic>collection</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--c06da38a-3501-4aad-9e19-bc357338a690"/>
+      <mapping-source control="CM-6" relationship-id="relationship--346583f7-0587-43cc-a765-22625b9efa5b"/>
+    </candidate>
+    <candidate id="T1135" matches="2" score="0.4000">
+      <name>Network Share Discovery</name>
+      <url>https://attack.mitre.org/techniques/T1135</url>
+      <tactic>discovery</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--9880a7b0-9387-4ec0-8bd1-17018d71a015"/>
+      <mapping-source control="CM-7" relationship-id="relationship--3dad6276-a826-4e96-8d47-3d342ee9ace7"/>
+    </candidate>
+    <candidate id="T1189" matches="2" score="0.4000">
+      <name>Drive-by Compromise</name>
+      <url>https://attack.mitre.org/techniques/T1189</url>
+      <tactic>initial-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--1403040e-475a-4cb8-a3ce-6e8c52f52c56"/>
+      <mapping-source control="CM-6" relationship-id="relationship--c8035aa2-cd85-45a5-a557-cfe55507fb20"/>
+    </candidate>
+    <candidate id="T1204" matches="2" score="0.4000">
+      <name>User Execution</name>
+      <url>https://attack.mitre.org/techniques/T1204</url>
+      <tactic>execution</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--dcc3093f-fec0-4b76-ac3d-e078935a451a"/>
+      <mapping-source control="CM-7" relationship-id="relationship--b5e4a1f6-c6e6-4906-bb6c-9d308c8427e9"/>
+    </candidate>
+    <candidate id="T1204.001" matches="2" score="0.4000">
+      <name>Malicious Link</name>
+      <url>https://attack.mitre.org/techniques/T1204/001</url>
+      <tactic>execution</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--63c92edd-6fb8-4823-a22a-d2577606fe24"/>
+      <mapping-source control="CM-7" relationship-id="relationship--7a2739d4-37bd-4367-8a1a-c28fa925c5ff"/>
+    </candidate>
+    <candidate id="T1204.002" matches="2" score="0.4000">
+      <name>Malicious File</name>
+      <url>https://attack.mitre.org/techniques/T1204/002</url>
+      <tactic>execution</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--98c00b43-a0e6-4640-b45f-944f4ae940f5"/>
+      <mapping-source control="CM-7" relationship-id="relationship--b91cb892-e8f4-488a-a1b0-d9683d0b92fc"/>
+    </candidate>
+    <candidate id="T1205" matches="2" score="0.4000">
+      <name>Traffic Signaling</name>
+      <url>https://attack.mitre.org/techniques/T1205</url>
+      <tactic>stealth</tactic>
+      <tactic>persistence</tactic>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--1bf1e658-3d5c-4c3f-856c-d24e69be9cf7"/>
+      <mapping-source control="CM-7" relationship-id="relationship--c6b00d96-57c4-4bd0-bd1e-f79e0dd3b562"/>
+    </candidate>
+    <candidate id="T1205.001" matches="2" score="0.4000">
+      <name>Port Knocking</name>
+      <url>https://attack.mitre.org/techniques/T1205/001</url>
+      <tactic>stealth</tactic>
+      <tactic>persistence</tactic>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--51ebccaf-1779-42b3-a7ff-0ea8844d1a86"/>
+      <mapping-source control="CM-7" relationship-id="relationship--c7900009-0115-4c94-8772-5e589cba1d9d"/>
+    </candidate>
+    <candidate id="T1211" matches="2" score="0.4000">
+      <name>Exploitation for Stealth</name>
+      <url>https://attack.mitre.org/techniques/T1211</url>
+      <tactic>stealth</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--c2480fdc-7f59-4330-bfdb-227c113decea"/>
+      <mapping-source control="CM-6" relationship-id="relationship--2d6d3357-80c5-46ca-9d55-e876079cae84"/>
+    </candidate>
+    <candidate id="T1212" matches="2" score="0.4000">
+      <name>Exploitation for Credential Access</name>
+      <url>https://attack.mitre.org/techniques/T1212</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--3cb415c4-5f9d-4896-8dd4-9c15908e9cd1"/>
+      <mapping-source control="CM-6" relationship-id="relationship--9eb898ac-8b26-43d1-8eb3-92d29eb0a662"/>
+    </candidate>
+    <candidate id="T1498" matches="2" score="0.4000">
+      <name>Network Denial of Service</name>
+      <url>https://attack.mitre.org/techniques/T1498</url>
+      <tactic>impact</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--c5ce2e97-d4d2-433a-8da8-767a5ba8d79e"/>
+      <mapping-source control="CM-7" relationship-id="relationship--d37449f8-b7ee-43da-a873-b27abe88cf1b"/>
+    </candidate>
+    <candidate id="T1498.001" matches="2" score="0.4000">
+      <name>Direct Network Flood</name>
+      <url>https://attack.mitre.org/techniques/T1498/001</url>
+      <tactic>impact</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--971e3ad8-db85-408e-86e2-db5add592b92"/>
+      <mapping-source control="CM-7" relationship-id="relationship--b84dcb5a-63a5-452f-bd8e-1772d3eeda5c"/>
+    </candidate>
+    <candidate id="T1498.002" matches="2" score="0.4000">
+      <name>Reflection Amplification</name>
+      <url>https://attack.mitre.org/techniques/T1498/002</url>
+      <tactic>impact</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--0b47be9a-6d77-4a0b-897c-2cd29901393b"/>
+      <mapping-source control="CM-7" relationship-id="relationship--0617320e-e0d8-41a2-bdcd-3064c3ae887d"/>
+    </candidate>
+    <candidate id="T1499" matches="2" score="0.4000">
+      <name>Endpoint Denial of Service</name>
+      <url>https://attack.mitre.org/techniques/T1499</url>
+      <tactic>impact</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--c998ec75-63ee-4236-95b6-22a33f3991d5"/>
+      <mapping-source control="CM-7" relationship-id="relationship--8fa80440-e2ec-4f4c-b867-764f35710215"/>
+    </candidate>
+    <candidate id="T1499.001" matches="2" score="0.4000">
+      <name>OS Exhaustion Flood</name>
+      <url>https://attack.mitre.org/techniques/T1499/001</url>
+      <tactic>impact</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--a0ad9072-1637-43e3-b085-78827931030a"/>
+      <mapping-source control="CM-7" relationship-id="relationship--381ee698-b62e-409d-b7c3-bf78e892a612"/>
+    </candidate>
+    <candidate id="T1499.002" matches="2" score="0.4000">
+      <name>Service Exhaustion Flood</name>
+      <url>https://attack.mitre.org/techniques/T1499/002</url>
+      <tactic>impact</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--af280d90-b6c0-4d6f-92b2-3b4995bfed7a"/>
+      <mapping-source control="CM-7" relationship-id="relationship--cc3b21f0-1482-47b4-bd93-d82319a2adf3"/>
+    </candidate>
+    <candidate id="T1499.003" matches="2" score="0.4000">
+      <name>Application Exhaustion Flood</name>
+      <url>https://attack.mitre.org/techniques/T1499/003</url>
+      <tactic>impact</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--5106c5f4-c031-4f06-bae1-d9f47d0d2ade"/>
+      <mapping-source control="CM-7" relationship-id="relationship--010696eb-c6e8-4c2f-818a-3caef481d198"/>
+    </candidate>
+    <candidate id="T1499.004" matches="2" score="0.4000">
+      <name>Application or System Exploitation</name>
+      <url>https://attack.mitre.org/techniques/T1499/004</url>
+      <tactic>impact</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--5fb6965a-f8f0-40e8-a8a0-592c5f74bd80"/>
+      <mapping-source control="CM-7" relationship-id="relationship--b179f2f5-e92a-491c-a357-9913118fa4fa"/>
+    </candidate>
+    <candidate id="T1505.001" matches="2" score="0.4000">
+      <name>SQL Stored Procedures</name>
+      <url>https://attack.mitre.org/techniques/T1505/001</url>
+      <tactic>persistence</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--dcc79f8f-b9d6-45f1-9ee3-92f261bfc936"/>
+      <mapping-source control="IA-2" relationship-id="relationship--94590d04-5245-456d-ae1a-ba08ce47cc47"/>
+    </candidate>
+    <candidate id="T1505.003" matches="2" score="0.4000">
+      <name>Web Shell</name>
+      <url>https://attack.mitre.org/techniques/T1505/003</url>
+      <tactic>persistence</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--b00d1c2d-9d64-45cc-b89b-1d8680cf1b17"/>
+      <mapping-source control="CM-6" relationship-id="relationship--c761dd85-5ca6-435e-9e60-666be35a44ec"/>
+    </candidate>
+    <candidate id="T1546.004" matches="2" score="0.4000">
+      <name>Unix Shell Configuration Modification</name>
+      <url>https://attack.mitre.org/techniques/T1546/004</url>
+      <tactic>privilege-escalation</tactic>
+      <tactic>persistence</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--e9b22277-7bfd-4f21-ab05-adde9b5c2284"/>
+      <mapping-source control="CM-6" relationship-id="relationship--0285e40d-f6f1-492a-9580-4fffc4214528"/>
+    </candidate>
+    <candidate id="T1546.016" matches="2" score="0.4000">
+      <name>Installer Packages</name>
+      <url>https://attack.mitre.org/techniques/T1546/016</url>
+      <tactic>privilege-escalation</tactic>
+      <tactic>persistence</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--079dbe5d-6152-4787-a249-a8486b081e70"/>
+      <mapping-source control="CM-6" relationship-id="relationship--64775479-038a-4f68-b497-49f280480b59"/>
+    </candidate>
+    <candidate id="T1548.001" matches="2" score="0.4000">
+      <name>Setuid and Setgid</name>
+      <url>https://attack.mitre.org/techniques/T1548/001</url>
+      <tactic>privilege-escalation</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--1b9384d2-f8c0-4d87-be89-57d5704aa1ce"/>
+      <mapping-source control="CM-7" relationship-id="relationship--191c4f74-9939-4539-941f-79070f1a6c0e"/>
+    </candidate>
+    <candidate id="T1552.003" matches="2" score="0.4000">
+      <name>Shell History</name>
+      <url>https://attack.mitre.org/techniques/T1552/003</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--2be4bb72-b5bd-4187-bcf4-347acf15a5bb"/>
+      <mapping-source control="CM-7" relationship-id="relationship--800e6638-ebc9-4b2b-a5d0-3842917e9a7c"/>
+    </candidate>
+    <candidate id="T1553.004" matches="2" score="0.4000">
+      <name>Install Root Certificate</name>
+      <url>https://attack.mitre.org/techniques/T1553/004</url>
+      <tactic>defense-impairment</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--e4f327fa-77b5-4385-91a7-4c177857aaac"/>
+      <mapping-source control="CM-7" relationship-id="relationship--f7fa3f20-6899-4b6d-a0e9-7078adb2c613"/>
+    </candidate>
+    <candidate id="T1555.005" matches="2" score="0.4000">
+      <name>Password Managers</name>
+      <url>https://attack.mitre.org/techniques/T1555/005</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--990016c1-83e2-4f96-8e2d-53c91fbad251"/>
+      <mapping-source control="IA-2" relationship-id="relationship--8b96b9ed-c6f6-443c-b3e1-ec14f4b624fa"/>
+    </candidate>
+    <candidate id="T1556.006" matches="2" score="0.4000">
+      <name>Multi-Factor Authentication</name>
+      <url>https://attack.mitre.org/techniques/T1556/006</url>
+      <tactic>defense-impairment</tactic>
+      <tactic>persistence</tactic>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--bb6ab1e5-c9ea-406c-b999-098765c206cb"/>
+      <mapping-source control="IA-2" relationship-id="relationship--2535325b-225b-462d-be2f-d7966cca668f"/>
+    </candidate>
+    <candidate id="T1557.003" matches="2" score="0.4000">
+      <name>DHCP Spoofing</name>
+      <url>https://attack.mitre.org/techniques/T1557/003</url>
+      <tactic>credential-access</tactic>
+      <tactic>collection</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--8dc66c35-ebda-4140-aa3a-cb47d606859a"/>
+      <mapping-source control="CM-7" relationship-id="relationship--c5123693-1721-4b5c-9612-fa5a88757cc8"/>
+    </candidate>
+    <candidate id="T1564.002" matches="2" score="0.4000">
+      <name>Hidden Users</name>
+      <url>https://attack.mitre.org/techniques/T1564/002</url>
+      <tactic>stealth</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--d2155478-e866-4833-ae89-4fd6150992aa"/>
+      <mapping-source control="CM-7" relationship-id="relationship--b109d538-b356-40ba-bba9-050b82720822"/>
+    </candidate>
+    <candidate id="T1564.006" matches="2" score="0.4000">
+      <name>Run Virtual Instance</name>
+      <url>https://attack.mitre.org/techniques/T1564/006</url>
+      <tactic>stealth</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--249ddf2b-e53f-4bc0-a945-4313ee04a9ed"/>
+      <mapping-source control="CM-7" relationship-id="relationship--5b79681a-aa96-4bed-9500-edb8a6b9b358"/>
+    </candidate>
+    <candidate id="T1565.001" matches="2" score="0.4000">
+      <name>Stored Data Manipulation</name>
+      <url>https://attack.mitre.org/techniques/T1565/001</url>
+      <tactic>impact</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--3946311f-5259-4618-8235-0541f402ff18"/>
+      <mapping-source control="CM-6" relationship-id="relationship--6b3f5f89-b0bc-47f7-bbe7-9a9a20d3d46f"/>
+    </candidate>
+    <candidate id="T1565.002" matches="2" score="0.4000">
+      <name>Transmitted Data Manipulation</name>
+      <url>https://attack.mitre.org/techniques/T1565/002</url>
+      <tactic>impact</tactic>
+      <mapping-source control="AC-17" relationship-id="relationship--3855c9e1-cbe5-4dcb-b28d-9b4ecfcd74c1"/>
+      <mapping-source control="CM-6" relationship-id="relationship--6afd487a-dcf5-4b0f-bb74-25cac38cde6c"/>
+    </candidate>
+    <candidate id="T1565.003" matches="2" score="0.4000">
+      <name>Runtime Data Manipulation</name>
+      <url>https://attack.mitre.org/techniques/T1565/003</url>
+      <tactic>impact</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--43aedfea-4914-4702-b77b-ee6889f793f3"/>
+      <mapping-source control="CM-7" relationship-id="relationship--a53c0391-f203-4fa5-b29d-b594b4a66f3d"/>
+    </candidate>
+    <candidate id="T1570" matches="2" score="0.4000">
+      <name>Lateral Tool Transfer</name>
+      <url>https://attack.mitre.org/techniques/T1570</url>
+      <tactic>lateral-movement</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--2938e19d-5c70-4b28-904a-a5e50c743717"/>
+      <mapping-source control="CM-7" relationship-id="relationship--c57551f3-ecfa-443d-a491-ae1b52164977"/>
+    </candidate>
+    <candidate id="T1571" matches="2" score="0.4000">
+      <name>Non-Standard Port</name>
+      <url>https://attack.mitre.org/techniques/T1571</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--7681533b-59e6-45d3-924f-da20aaa8db0d"/>
+      <mapping-source control="CM-7" relationship-id="relationship--69fefe2a-98ca-4fb6-a6c2-740600fea896"/>
+    </candidate>
+    <candidate id="T1572" matches="2" score="0.4000">
+      <name>Protocol Tunneling</name>
+      <url>https://attack.mitre.org/techniques/T1572</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--6cfcafd9-25ab-4afd-ad36-666bddf6c978"/>
+      <mapping-source control="CM-7" relationship-id="relationship--811815f3-5731-4f90-abb8-f5e494666443"/>
+    </candidate>
+    <candidate id="T1573" matches="2" score="0.4000">
+      <name>Encrypted Channel</name>
+      <url>https://attack.mitre.org/techniques/T1573</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--a981edf6-2b00-463e-b417-c77e82f2678b"/>
+      <mapping-source control="CM-7" relationship-id="relationship--0a87c417-5f16-42b0-b5d9-d49592d13fdd"/>
+    </candidate>
+    <candidate id="T1573.001" matches="2" score="0.4000">
+      <name>Symmetric Cryptography</name>
+      <url>https://attack.mitre.org/techniques/T1573/001</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--b41f8d98-0080-4df2-9bae-05fab20e1ef8"/>
+      <mapping-source control="CM-7" relationship-id="relationship--60bcd0cf-5a2e-40b8-b240-94e0d4e906ef"/>
+    </candidate>
+    <candidate id="T1573.002" matches="2" score="0.4000">
+      <name>Asymmetric Cryptography</name>
+      <url>https://attack.mitre.org/techniques/T1573/002</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--996f8043-7a81-4e10-b8c7-7a2046db7d45"/>
+      <mapping-source control="CM-7" relationship-id="relationship--ec006670-723e-4752-96aa-4a573c52c0d9"/>
+    </candidate>
+    <candidate id="T1574.006" matches="2" score="0.4000">
+      <name>Dynamic Linker Hijacking</name>
+      <url>https://attack.mitre.org/techniques/T1574/006</url>
+      <tactic>stealth</tactic>
+      <tactic>execution</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--37d4dede-4e3d-4b2d-a8e5-2355da19662e"/>
+      <mapping-source control="CM-7" relationship-id="relationship--b4ae693c-80e4-46d7-9715-9a93e72648d8"/>
+    </candidate>
+    <candidate id="T1621" matches="2" score="0.4000">
+      <name>Multi-Factor Authentication Request Generation</name>
+      <url>https://attack.mitre.org/techniques/T1621</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--67e5ff85-1e94-4413-8034-32f62b76a5e1"/>
+      <mapping-source control="IA-2" relationship-id="relationship--e5420d03-5939-42da-b220-596779a5fa6e"/>
+    </candidate>
+    <candidate id="T1622" matches="2" score="0.4000">
+      <name>Debugger Evasion</name>
+      <url>https://attack.mitre.org/techniques/T1622</url>
+      <tactic>stealth</tactic>
+      <tactic>discovery</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--ba900e7b-b0ff-405e-bbe3-ed614634db7e"/>
+      <mapping-source control="CM-7" relationship-id="relationship--830def33-5ce5-4432-b436-71ec2ab3956a"/>
+    </candidate>
+    <candidate id="T1001" matches="1" score="0.2000">
+      <name>Data Obfuscation</name>
+      <url>https://attack.mitre.org/techniques/T1001</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--59a5d231-d972-4d35-8bdb-0da2ceb597b9"/>
+    </candidate>
+    <candidate id="T1001.001" matches="1" score="0.2000">
+      <name>Junk Data</name>
+      <url>https://attack.mitre.org/techniques/T1001/001</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--b5ff6468-f4c8-45f4-acb1-2580b89f84ae"/>
+    </candidate>
+    <candidate id="T1001.002" matches="1" score="0.2000">
+      <name>Steganography</name>
+      <url>https://attack.mitre.org/techniques/T1001/002</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--16d54bfe-82e1-4c1c-a936-6364d304fcc7"/>
+    </candidate>
+    <candidate id="T1001.003" matches="1" score="0.2000">
+      <name>Protocol or Service Impersonation</name>
+      <url>https://attack.mitre.org/techniques/T1001/003</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--d7703d1d-4d83-4639-b632-f970ff85ba4f"/>
+    </candidate>
+    <candidate id="T1005" matches="1" score="0.2000">
+      <name>Data from Local System</name>
+      <url>https://attack.mitre.org/techniques/T1005</url>
+      <tactic>collection</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--9ed507ff-1c68-4add-8358-8d1cd174cdf7"/>
+    </candidate>
+    <candidate id="T1025" matches="1" score="0.2000">
+      <name>Data from Removable Media</name>
+      <url>https://attack.mitre.org/techniques/T1025</url>
+      <tactic>collection</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--b241b0f6-82de-4662-bf61-1c5f4661e1b3"/>
+    </candidate>
+    <candidate id="T1027" matches="1" score="0.2000">
+      <name>Obfuscated Files or Information</name>
+      <url>https://attack.mitre.org/techniques/T1027</url>
+      <tactic>stealth</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--853725ed-dd1e-4de4-bece-e5936e6ea8bc"/>
+    </candidate>
+    <candidate id="T1029" matches="1" score="0.2000">
+      <name>Scheduled Transfer</name>
+      <url>https://attack.mitre.org/techniques/T1029</url>
+      <tactic>exfiltration</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--f06e4ae8-892b-4026-8bc2-1c1ac54e6bd3"/>
+    </candidate>
+    <candidate id="T1030" matches="1" score="0.2000">
+      <name>Data Transfer Size Limits</name>
+      <url>https://attack.mitre.org/techniques/T1030</url>
+      <tactic>exfiltration</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--f1b8a107-fce7-4361-a7fc-4167b4873226"/>
+    </candidate>
+    <candidate id="T1037.004" matches="1" score="0.2000">
+      <name>RC Scripts</name>
+      <url>https://attack.mitre.org/techniques/T1037/004</url>
+      <tactic>persistence</tactic>
+      <tactic>privilege-escalation</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--d3793a42-8228-4223-8086-d834232b72f8"/>
+    </candidate>
+    <candidate id="T1041" matches="1" score="0.2000">
+      <name>Exfiltration Over C2 Channel</name>
+      <url>https://attack.mitre.org/techniques/T1041</url>
+      <tactic>exfiltration</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--15864a43-5fcd-49c8-8d10-46c3acbabeb1"/>
+    </candidate>
+    <candidate id="T1055.009" matches="1" score="0.2000">
+      <name>Proc Memory</name>
+      <url>https://attack.mitre.org/techniques/T1055/009</url>
+      <tactic>stealth</tactic>
+      <tactic>privilege-escalation</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--d55d96c2-240a-4883-a83c-09a04ecef1c2"/>
+    </candidate>
+    <candidate id="T1055.014" matches="1" score="0.2000">
+      <name>VDSO Hijacking</name>
+      <url>https://attack.mitre.org/techniques/T1055/014</url>
+      <tactic>stealth</tactic>
+      <tactic>privilege-escalation</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--12d249c7-c625-4b60-b42c-a94793447880"/>
+    </candidate>
+    <candidate id="T1078.001" matches="1" score="0.2000">
+      <name>Default Accounts</name>
+      <url>https://attack.mitre.org/techniques/T1078/001</url>
+      <tactic>stealth</tactic>
+      <tactic>persistence</tactic>
+      <tactic>privilege-escalation</tactic>
+      <tactic>initial-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--be34e965-b54e-41eb-ad9e-4604a962a3e7"/>
+    </candidate>
+    <candidate id="T1080" matches="1" score="0.2000">
+      <name>Taint Shared Content</name>
+      <url>https://attack.mitre.org/techniques/T1080</url>
+      <tactic>lateral-movement</tactic>
+      <mapping-source control="CM-7" relationship-id="relationship--7882240e-71e9-4db3-8356-4ee59213d371"/>
+    </candidate>
+    <candidate id="T1129" matches="1" score="0.2000">
+      <name>Shared Modules</name>
+      <url>https://attack.mitre.org/techniques/T1129</url>
+      <tactic>execution</tactic>
+      <mapping-source control="CM-7" relationship-id="relationship--9d1a4824-1c81-450e-be4b-ba7b3d7f81d0"/>
+    </candidate>
+    <candidate id="T1132" matches="1" score="0.2000">
+      <name>Data Encoding</name>
+      <url>https://attack.mitre.org/techniques/T1132</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--8d113154-1b12-4e47-bbc4-321316f101d8"/>
+    </candidate>
+    <candidate id="T1132.001" matches="1" score="0.2000">
+      <name>Standard Encoding</name>
+      <url>https://attack.mitre.org/techniques/T1132/001</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--66adca50-1810-4fb7-bf5c-9d1b48bf2ed5"/>
+    </candidate>
+    <candidate id="T1132.002" matches="1" score="0.2000">
+      <name>Non-Standard Encoding</name>
+      <url>https://attack.mitre.org/techniques/T1132/002</url>
+      <tactic>command-and-control</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--f071642f-ab63-4824-8169-799c6fe43c1c"/>
+    </candidate>
+    <candidate id="T1195" matches="1" score="0.2000">
+      <name>Supply Chain Compromise</name>
+      <url>https://attack.mitre.org/techniques/T1195</url>
+      <tactic>initial-access</tactic>
+      <mapping-source control="CM-7" relationship-id="relationship--ec125daa-1de4-4074-9db1-5d9a85f6a605"/>
+    </candidate>
+    <candidate id="T1195.001" matches="1" score="0.2000">
+      <name>Compromise Software Dependencies and Development Tools</name>
+      <url>https://attack.mitre.org/techniques/T1195/001</url>
+      <tactic>initial-access</tactic>
+      <mapping-source control="CM-7" relationship-id="relationship--1625b3ec-7cb0-42aa-a9af-34cf1c0a6b49"/>
+    </candidate>
+    <candidate id="T1195.002" matches="1" score="0.2000">
+      <name>Compromise Software Supply Chain</name>
+      <url>https://attack.mitre.org/techniques/T1195/002</url>
+      <tactic>initial-access</tactic>
+      <mapping-source control="CM-7" relationship-id="relationship--4f46a2f2-eaa8-4a4b-9006-58763fa26bcc"/>
+    </candidate>
+    <candidate id="T1200" matches="1" score="0.2000">
+      <name>Hardware Additions</name>
+      <url>https://attack.mitre.org/techniques/T1200</url>
+      <tactic>initial-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--a3bd718e-0b04-486f-afea-6d3893a4843c"/>
+    </candidate>
+    <candidate id="T1201" matches="1" score="0.2000">
+      <name>Password Policy Discovery</name>
+      <url>https://attack.mitre.org/techniques/T1201</url>
+      <tactic>discovery</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--e97de8dc-fc47-44fa-a594-1627e0e21e15"/>
+    </candidate>
+    <candidate id="T1203" matches="1" score="0.2000">
+      <name>Exploitation for Client Execution</name>
+      <url>https://attack.mitre.org/techniques/T1203</url>
+      <tactic>execution</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--322bf8aa-7a63-44aa-bc49-40bd38529911"/>
+    </candidate>
+    <candidate id="T1485" matches="1" score="0.2000">
+      <name>Data Destruction</name>
+      <url>https://attack.mitre.org/techniques/T1485</url>
+      <tactic>impact</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--2e6d7872-5ff8-4560-89c6-1ad66d24fec2"/>
+    </candidate>
+    <candidate id="T1486" matches="1" score="0.2000">
+      <name>Data Encrypted for Impact</name>
+      <url>https://attack.mitre.org/techniques/T1486</url>
+      <tactic>impact</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--f5dc32d7-22ed-40ff-b2c8-c97d2d6391ba"/>
+    </candidate>
+    <candidate id="T1491" matches="1" score="0.2000">
+      <name>Defacement</name>
+      <url>https://attack.mitre.org/techniques/T1491</url>
+      <tactic>impact</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--35551cb8-5cec-41ed-8b55-c02350856731"/>
+    </candidate>
+    <candidate id="T1491.001" matches="1" score="0.2000">
+      <name>Internal Defacement</name>
+      <url>https://attack.mitre.org/techniques/T1491/001</url>
+      <tactic>impact</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--54984c6e-2d9e-4958-82bb-ea554b427d93"/>
+    </candidate>
+    <candidate id="T1491.002" matches="1" score="0.2000">
+      <name>External Defacement</name>
+      <url>https://attack.mitre.org/techniques/T1491/002</url>
+      <tactic>impact</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--c3511249-d1e6-4a03-a3bb-90120bec376e"/>
+    </candidate>
+    <candidate id="T1546" matches="1" score="0.2000">
+      <name>Event Triggered Execution</name>
+      <url>https://attack.mitre.org/techniques/T1546</url>
+      <tactic>privilege-escalation</tactic>
+      <tactic>persistence</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--45d7696e-fd6c-4679-bd7f-a5859ce1faa2"/>
+    </candidate>
+    <candidate id="T1554" matches="1" score="0.2000">
+      <name>Compromise Host Software Binary</name>
+      <url>https://attack.mitre.org/techniques/T1554</url>
+      <tactic>persistence</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--9aaac4f3-61d9-4e6c-867d-c852c5b758c0"/>
+    </candidate>
+    <candidate id="T1561" matches="1" score="0.2000">
+      <name>Disk Wipe</name>
+      <url>https://attack.mitre.org/techniques/T1561</url>
+      <tactic>impact</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--877e4ae1-7ce3-461b-985d-bf1f318c4b66"/>
+    </candidate>
+    <candidate id="T1561.001" matches="1" score="0.2000">
+      <name>Disk Content Wipe</name>
+      <url>https://attack.mitre.org/techniques/T1561/001</url>
+      <tactic>impact</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--34e70ed3-e73e-4a7c-a5b8-d05af0922b4f"/>
+    </candidate>
+    <candidate id="T1561.002" matches="1" score="0.2000">
+      <name>Disk Structure Wipe</name>
+      <url>https://attack.mitre.org/techniques/T1561/002</url>
+      <tactic>impact</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--abe7aa2a-c6e2-4146-b87c-752a69b7c015"/>
+    </candidate>
+    <candidate id="T1564.003" matches="1" score="0.2000">
+      <name>Hidden Window</name>
+      <url>https://attack.mitre.org/techniques/T1564/003</url>
+      <tactic>stealth</tactic>
+      <mapping-source control="CM-7" relationship-id="relationship--8915ed5d-4041-4e45-8231-b3d404b9fbb0"/>
+    </candidate>
+    <candidate id="T1564.007" matches="1" score="0.2000">
+      <name>VBA Stomping</name>
+      <url>https://attack.mitre.org/techniques/T1564/007</url>
+      <tactic>stealth</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--4aab7be5-dd34-4033-bd21-198e9f0f70e9"/>
+    </candidate>
+    <candidate id="T1564.008" matches="1" score="0.2000">
+      <name>Email Hiding Rules</name>
+      <url>https://attack.mitre.org/techniques/T1564/008</url>
+      <tactic>stealth</tactic>
+      <mapping-source control="CM-7" relationship-id="relationship--71461232-9060-47af-ab85-d24711a3a275"/>
+    </candidate>
+    <candidate id="T1566" matches="1" score="0.2000">
+      <name>Phishing</name>
+      <url>https://attack.mitre.org/techniques/T1566</url>
+      <tactic>initial-access</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--7940e0a7-9b06-4cd3-9e79-54ed92e10335"/>
+    </candidate>
+    <candidate id="T1566.001" matches="1" score="0.2000">
+      <name>Spearphishing Attachment</name>
+      <url>https://attack.mitre.org/techniques/T1566/001</url>
+      <tactic>initial-access</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--14b400ee-cd33-451d-93ae-028c8d64cd08"/>
+    </candidate>
+    <candidate id="T1566.002" matches="1" score="0.2000">
+      <name>Spearphishing Link</name>
+      <url>https://attack.mitre.org/techniques/T1566/002</url>
+      <tactic>initial-access</tactic>
+      <mapping-source control="CM-6" relationship-id="relationship--96808845-fcb1-43a1-b696-9a0aa14db990"/>
+    </candidate>
+    <candidate id="T1567" matches="1" score="0.2000">
+      <name>Exfiltration Over Web Service</name>
+      <url>https://attack.mitre.org/techniques/T1567</url>
+      <tactic>exfiltration</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--8206f6d9-6765-4494-a2ee-1091a7e15366"/>
+    </candidate>
+    <candidate id="T1606" matches="1" score="0.2000">
+      <name>Forge Web Credentials</name>
+      <url>https://attack.mitre.org/techniques/T1606</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--de8e9359-dfb5-4f1b-9d7f-6fce616f6aed"/>
+    </candidate>
+    <candidate id="T1606.001" matches="1" score="0.2000">
+      <name>Web Cookies</name>
+      <url>https://attack.mitre.org/techniques/T1606/001</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="AC-6" relationship-id="relationship--e288c0e7-267f-4234-87f6-82717f980c21"/>
+    </candidate>
+    <candidate id="T1649" matches="1" score="0.2000">
+      <name>Steal or Forge Authentication Certificates</name>
+      <url>https://attack.mitre.org/techniques/T1649</url>
+      <tactic>credential-access</tactic>
+      <mapping-source control="IA-2" relationship-id="relationship--2fb6959b-a149-403e-b29c-0c8ad4ec81e3"/>
+    </candidate>
+  </rule>
+</attack-context>

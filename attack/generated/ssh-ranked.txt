@@ -1,0 +1,209 @@
+Technique    Matches  Score    Name
+T1021.005    5/5      1.00     VNC
+T1059        5/5      1.00     Command and Scripting Interpreter
+T1059.001    5/5      1.00     PowerShell
+T1133        5/5      1.00     External Remote Services
+T1213        5/5      1.00     Data from Information Repositories
+T1543        5/5      1.00     Create or Modify System Process
+T1552        5/5      1.00     Unsecured Credentials
+T1563        5/5      1.00     Remote Service Session Hijacking
+T1563.001    5/5      1.00     SSH Hijacking
+T1003        4/5      0.80     OS Credential Dumping
+T1003.005    4/5      0.80     Cached Domain Credentials
+T1021        4/5      0.80     Remote Services
+T1021.004    4/5      0.80     SSH
+T1053        4/5      0.80     Scheduled Task/Job
+T1053.002    4/5      0.80     At
+T1059.004    4/5      0.80     Unix Shell
+T1059.005    4/5      0.80     Visual Basic
+T1059.006    4/5      0.80     Python
+T1059.007    4/5      0.80     JavaScript
+T1072        4/5      0.80     Software Deployment Tools
+T1098        4/5      0.80     Account Manipulation
+T1098.004    4/5      0.80     SSH Authorized Keys
+T1136        4/5      0.80     Create Account
+T1136.002    4/5      0.80     Domain Account
+T1190        4/5      0.80     Exploit Public-Facing Application
+T1210        4/5      0.80     Exploitation of Remote Services
+T1218        4/5      0.80     System Binary Proxy Execution
+T1489        4/5      0.80     Service Stop
+T1547.006    4/5      0.80     Kernel Modules and Extensions
+T1547.013    4/5      0.80     XDG Autostart Entries
+T1548        4/5      0.80     Abuse Elevation Control Mechanism
+T1548.003    4/5      0.80     Sudo and Sudo Caching
+T1553        4/5      0.80     Subvert Trust Controls
+T1556        4/5      0.80     Modify Authentication Process
+T1558        4/5      0.80     Steal or Forge Kerberos Tickets
+T1559        4/5      0.80     Inter-Process Communication
+T1569        4/5      0.80     System Services
+T1574        4/5      0.80     Hijack Execution Flow
+T1611        4/5      0.80     Escape to Host
+T1003.007    3/5      0.60     Proc Filesystem
+T1003.008    3/5      0.60     /etc/passwd and /etc/shadow
+T1036        3/5      0.60     Masquerading
+T1036.005    3/5      0.60     Match Legitimate Resource Name or Location
+T1037        3/5      0.60     Boot or Logon Initialization Scripts
+T1048        3/5      0.60     Exfiltration Over Alternative Protocol
+T1048.002    3/5      0.60     Exfiltration Over Asymmetric Encrypted Non-C2 Protocol
+T1048.003    3/5      0.60     Exfiltration Over Unencrypted Non-C2 Protocol
+T1052        3/5      0.60     Exfiltration Over Physical Medium
+T1052.001    3/5      0.60     Exfiltration over USB
+T1053.006    3/5      0.60     Systemd Timers
+T1055        3/5      0.60     Process Injection
+T1055.008    3/5      0.60     Ptrace System Calls
+T1056.003    3/5      0.60     Web Portal Capture
+T1068        3/5      0.60     Exploitation for Privilege Escalation
+T1070        3/5      0.60     Indicator Removal
+T1070.008    3/5      0.60     Clear Mailbox Data
+T1078        3/5      0.60     Valid Accounts
+T1078.002    3/5      0.60     Domain Accounts
+T1078.003    3/5      0.60     Local Accounts
+T1106        3/5      0.60     Native API
+T1110        3/5      0.60     Brute Force
+T1110.001    3/5      0.60     Password Guessing
+T1110.002    3/5      0.60     Password Cracking
+T1110.003    3/5      0.60     Password Spraying
+T1110.004    3/5      0.60     Credential Stuffing
+T1114        3/5      0.60     Email Collection
+T1136.001    3/5      0.60     Local Account
+T1176        3/5      0.60     Software Extensions
+T1199        3/5      0.60     Trusted Relationship
+T1219        3/5      0.60     Remote Access Tools
+T1222        3/5      0.60     File and Directory Permissions Modification
+T1222.002    3/5      0.60     Linux and Mac Permissions
+T1490        3/5      0.60     Inhibit System Recovery
+T1495        3/5      0.60     Firmware Corruption
+T1505        3/5      0.60     Server Software Component
+T1505.002    3/5      0.60     Transport Agent
+T1539        3/5      0.60     Steal Web Session Cookie
+T1542        3/5      0.60     Pre-OS Boot
+T1542.003    3/5      0.60     Bootkit
+T1543.002    3/5      0.60     Systemd Service
+T1550        3/5      0.60     Use Alternate Authentication Material
+T1552.001    3/5      0.60     Credentials In Files
+T1552.004    3/5      0.60     Private Keys
+T1556.003    3/5      0.60     Pluggable Authentication Modules
+T1557        3/5      0.60     Adversary-in-the-Middle
+T1557.002    3/5      0.60     ARP Cache Poisoning
+T1565        3/5      0.60     Data Manipulation
+T1574.007    3/5      0.60     Path Interception by PATH Environment Variable
+T1008        2/5      0.40     Fallback Channels
+T1011        2/5      0.40     Exfiltration Over Other Network Medium
+T1011.001    2/5      0.40     Exfiltration Over Bluetooth
+T1036.003    2/5      0.40     Rename Legitimate Utilities
+T1040        2/5      0.40     Network Sniffing
+T1046        2/5      0.40     Network Service Discovery
+T1048.001    2/5      0.40     Exfiltration Over Symmetric Encrypted Non-C2 Protocol
+T1053.003    2/5      0.40     Cron
+T1070.003    2/5      0.40     Clear Command History
+T1070.007    2/5      0.40     Clear Network Connection History and Configurations
+T1070.009    2/5      0.40     Clear Persistence
+T1071        2/5      0.40     Application Layer Protocol
+T1071.001    2/5      0.40     Web Protocols
+T1071.002    2/5      0.40     File Transfer Protocols
+T1071.003    2/5      0.40     Mail Protocols
+T1071.004    2/5      0.40     DNS
+T1087        2/5      0.40     Account Discovery
+T1087.001    2/5      0.40     Local Account
+T1087.002    2/5      0.40     Domain Account
+T1090        2/5      0.40     Proxy
+T1090.001    2/5      0.40     Internal Proxy
+T1090.002    2/5      0.40     External Proxy
+T1090.003    2/5      0.40     Multi-hop Proxy
+T1092        2/5      0.40     Communication Through Removable Media
+T1095        2/5      0.40     Non-Application Layer Protocol
+T1102        2/5      0.40     Web Service
+T1102.001    2/5      0.40     Dead Drop Resolver
+T1102.002    2/5      0.40     Bidirectional Communication
+T1102.003    2/5      0.40     One-Way Communication
+T1104        2/5      0.40     Multi-Stage Channels
+T1105        2/5      0.40     Ingress Tool Transfer
+T1111        2/5      0.40     Multi-Factor Authentication Interception
+T1114.003    2/5      0.40     Email Forwarding Rule
+T1119        2/5      0.40     Automated Collection
+T1135        2/5      0.40     Network Share Discovery
+T1189        2/5      0.40     Drive-by Compromise
+T1204        2/5      0.40     User Execution
+T1204.001    2/5      0.40     Malicious Link
+T1204.002    2/5      0.40     Malicious File
+T1205        2/5      0.40     Traffic Signaling
+T1205.001    2/5      0.40     Port Knocking
+T1211        2/5      0.40     Exploitation for Stealth
+T1212        2/5      0.40     Exploitation for Credential Access
+T1498        2/5      0.40     Network Denial of Service
+T1498.001    2/5      0.40     Direct Network Flood
+T1498.002    2/5      0.40     Reflection Amplification
+T1499        2/5      0.40     Endpoint Denial of Service
+T1499.001    2/5      0.40     OS Exhaustion Flood
+T1499.002    2/5      0.40     Service Exhaustion Flood
+T1499.003    2/5      0.40     Application Exhaustion Flood
+T1499.004    2/5      0.40     Application or System Exploitation
+T1505.001    2/5      0.40     SQL Stored Procedures
+T1505.003    2/5      0.40     Web Shell
+T1546.004    2/5      0.40     Unix Shell Configuration Modification
+T1546.016    2/5      0.40     Installer Packages
+T1548.001    2/5      0.40     Setuid and Setgid
+T1552.003    2/5      0.40     Shell History
+T1553.004    2/5      0.40     Install Root Certificate
+T1555.005    2/5      0.40     Password Managers
+T1556.006    2/5      0.40     Multi-Factor Authentication
+T1557.003    2/5      0.40     DHCP Spoofing
+T1564.002    2/5      0.40     Hidden Users
+T1564.006    2/5      0.40     Run Virtual Instance
+T1565.001    2/5      0.40     Stored Data Manipulation
+T1565.002    2/5      0.40     Transmitted Data Manipulation
+T1565.003    2/5      0.40     Runtime Data Manipulation
+T1570        2/5      0.40     Lateral Tool Transfer
+T1571        2/5      0.40     Non-Standard Port
+T1572        2/5      0.40     Protocol Tunneling
+T1573        2/5      0.40     Encrypted Channel
+T1573.001    2/5      0.40     Symmetric Cryptography
+T1573.002    2/5      0.40     Asymmetric Cryptography
+T1574.006    2/5      0.40     Dynamic Linker Hijacking
+T1621        2/5      0.40     Multi-Factor Authentication Request Generation
+T1622        2/5      0.40     Debugger Evasion
+T1001        1/5      0.20     Data Obfuscation
+T1001.001    1/5      0.20     Junk Data
+T1001.002    1/5      0.20     Steganography
+T1001.003    1/5      0.20     Protocol or Service Impersonation
+T1005        1/5      0.20     Data from Local System
+T1025        1/5      0.20     Data from Removable Media
+T1027        1/5      0.20     Obfuscated Files or Information
+T1029        1/5      0.20     Scheduled Transfer
+T1030        1/5      0.20     Data Transfer Size Limits
+T1037.004    1/5      0.20     RC Scripts
+T1041        1/5      0.20     Exfiltration Over C2 Channel
+T1055.009    1/5      0.20     Proc Memory
+T1055.014    1/5      0.20     VDSO Hijacking
+T1078.001    1/5      0.20     Default Accounts
+T1080        1/5      0.20     Taint Shared Content
+T1129        1/5      0.20     Shared Modules
+T1132        1/5      0.20     Data Encoding
+T1132.001    1/5      0.20     Standard Encoding
+T1132.002    1/5      0.20     Non-Standard Encoding
+T1195        1/5      0.20     Supply Chain Compromise
+T1195.001    1/5      0.20     Compromise Software Dependencies and Development Tools
+T1195.002    1/5      0.20     Compromise Software Supply Chain
+T1200        1/5      0.20     Hardware Additions
+T1201        1/5      0.20     Password Policy Discovery
+T1203        1/5      0.20     Exploitation for Client Execution
+T1485        1/5      0.20     Data Destruction
+T1486        1/5      0.20     Data Encrypted for Impact
+T1491        1/5      0.20     Defacement
+T1491.001    1/5      0.20     Internal Defacement
+T1491.002    1/5      0.20     External Defacement
+T1546        1/5      0.20     Event Triggered Execution
+T1554        1/5      0.20     Compromise Host Software Binary
+T1561        1/5      0.20     Disk Wipe
+T1561.001    1/5      0.20     Disk Content Wipe
+T1561.002    1/5      0.20     Disk Structure Wipe
+T1564.003    1/5      0.20     Hidden Window
+T1564.007    1/5      0.20     VBA Stomping
+T1564.008    1/5      0.20     Email Hiding Rules
+T1566        1/5      0.20     Phishing
+T1566.001    1/5      0.20     Spearphishing Attachment
+T1566.002    1/5      0.20     Spearphishing Link
+T1567        1/5      0.20     Exfiltration Over Web Service
+T1606        1/5      0.20     Forge Web Credentials
+T1606.001    1/5      0.20     Web Cookies
+T1649        1/5      0.20     Steal or Forge Authentication Certificates

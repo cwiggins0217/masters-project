@@ -1,0 +1,120 @@
+{
+  "created": "2023-06-14T03:34:32.709Z",
+  "description": "The organization employs the principle of least privilege, allowing only authorized accesses for users (or processes acting on behalf of users) which are necessary to accomplish assigned tasks in accordance with organizational missions and business functions.\nOrganizations employ least privilege for specific duties and information systems. The principle of least privilege is also applied to information system processes, ensuring that the processes operate at privilege levels no higher than necessary to accomplish required organizational missions/business functions. Organizations consider the creation of additional processes, roles, and information system accounts as necessary, to achieve least privilege. Organizations also apply least privilege to the development, implementation, and operation of organizational information systems.",
+  "external_references": [
+    {
+      "external_id": "AC-6",
+      "source_name": "NIST 800-53 Revision 4"
+    }
+  ],
+  "id": "course-of-action--53fd4c92-c56d-4e2a-938d-b80040a0cc6e",
+  "modified": "2023-06-14T03:34:32.709Z",
+  "name": "Least Privilege",
+  "type": "course-of-action",
+  "x_mitre_family": "Access Control",
+  "x_mitre_impact": [
+    "MODERATE",
+    "HIGH"
+  ],
+  "x_mitre_priority": "P1"
+}
+{
+  "created": "2023-06-14T03:34:32.709Z",
+  "description": "The organization explicitly authorizes access to [Assignment: organization-defined security functions (deployed in hardware, software, and firmware) and security-relevant information].\nSecurity functions include, for example, establishing system accounts, configuring access authorizations (i.e., permissions, privileges), setting events to be audited, and setting intrusion detection parameters. Security-relevant information includes, for example, filtering rules for routers/firewalls, cryptographic key management information, configuration parameters for security services, and access control lists. Explicitly authorized personnel include, for example, security administrators, system and network administrators, system security officers, system maintenance personnel, system programmers, and other privileged users.",
+  "external_references": [
+    {
+      "external_id": "AC-6 (1)",
+      "source_name": "NIST 800-53 Revision 4"
+    }
+  ],
+  "id": "course-of-action--46c23868-df00-4771-8f19-ca87583a126f",
+  "modified": "2023-06-14T03:34:32.709Z",
+  "name": "Authorize Access To Security Functions",
+  "type": "course-of-action",
+  "x_mitre_family": "Access Control",
+  "x_mitre_impact": [
+    "MODERATE",
+    "HIGH"
+  ],
+  "x_mitre_priority": "P1"
+}
+{
+  "created": "2023-06-14T03:34:32.709Z",
+  "description": "The organization requires that users of information system accounts, or roles, with access to [Assignment: organization-defined security functions or security-relevant information], use non-privileged accounts or roles, when accessing nonsecurity functions.\nThis control enhancement limits exposure when operating from within privileged accounts or roles. The inclusion of roles addresses situations where organizations implement access control policies such as role-based access control and where a change of role provides the same degree of assurance in the change of access authorizations for both the user and all processes acting on behalf of the user as would be provided by a change between a privileged and non-privileged account.",
+  "external_references": [
+    {
+      "external_id": "AC-6 (2)",
+      "source_name": "NIST 800-53 Revision 4"
+    }
+  ],
+  "id": "course-of-action--fe323018-a806-44b9-8599-eaa969694a70",
+  "modified": "2023-06-14T03:34:32.709Z",
+  "name": "Non-Privileged Access For Nonsecurity Functions",
+  "type": "course-of-action",
+  "x_mitre_family": "Access Control",
+  "x_mitre_impact": [
+    "MODERATE",
+    "HIGH"
+  ],
+  "x_mitre_priority": "P1"
+}
+{
+  "created": "2023-06-14T03:34:32.709Z",
+  "description": "The organization authorizes network access to [Assignment: organization-defined privileged commands] only for [Assignment: organization-defined compelling operational needs] and documents the rationale for such access in the security plan for the information system.\nNetwork access is any access across a network connection in lieu of local access (i.e., user being physically present at the device).",
+  "external_references": [
+    {
+      "external_id": "AC-6 (3)",
+      "source_name": "NIST 800-53 Revision 4"
+    }
+  ],
+  "id": "course-of-action--563734f7-94e8-4c48-8d52-5be086231df2",
+  "modified": "2023-06-14T03:34:32.709Z",
+  "name": "Network Access To Privileged Commands",
+  "type": "course-of-action",
+  "x_mitre_family": "Access Control",
+  "x_mitre_impact": [
+    "HIGH"
+  ],
+  "x_mitre_priority": "P1"
+}
+{
+  "created": "2023-06-14T03:34:32.710Z",
+  "description": "The information system provides separate processing domains to enable finer-grained allocation of user privileges.\nProviding separate processing domains for finer-grained allocation of user privileges includes, for example: (i) using virtualization techniques to allow additional privileges within a virtual machine while restricting privileges to other virtual machines or to the underlying actual machine; (ii) employing hardware and/or software domain separation mechanisms; and (iii) implementing separate physical domains.",
+  "external_references": [
+    {
+      "external_id": "AC-6 (4)",
+      "source_name": "NIST 800-53 Revision 4"
+    }
+  ],
+  "id": "course-of-action--9f482880-622e-4310-aa39-9a3e1bff5a62",
+  "modified": "2023-06-14T03:34:32.710Z",
+  "name": "Separate Processing Domains",
+  "type": "course-of-action",
+  "x_mitre_family": "Access Control",
+  "x_mitre_priority": "P1"
+}
+{
+  "created": "2023-06-14T03:34:32.710Z",
+  "description": "The organization restricts privileged accounts on the information system to [Assignment: organization-defined personnel or roles].\nPrivileged accounts, including super user accounts, are typically described as system administrator for various types of commercial off-the-shelf operating systems. Restricting privileged accounts to specific personnel or roles prevents day-to-day users from having access to privileged information/functions. Organizations may differentiate in the application of this control enhancement between allowed privileges for local accounts and for domain accounts provided organizations retain the ability to control information system configurations for key security parameters and as otherwise necessary to sufficiently mitigate risk.",
+  "external_references": [
+    {
+      "external_id": "AC-6 (5)",
+      "source_name": "NIST 800-53 Revision 4"
+    }
+  ],
+  "id": "course-of-action--13e65ce9-f7e8-408f-b731-3cab3a2ca69a",
+  "modified": "2023-06-14T03:34:32.710Z",
+  "name": "Privileged Accounts",
+  "type": "course-of-action",
+  "x_mitre_family": "Access Control",
+  "x_mitre_impact": [
+    "MODERATE",
+    "HIGH"
+  ],
+  "x_mitre_priority": "P1"
+}
+{
+  "created": "2023-06-14T03:34:32.710Z",
+  "description": "The organization prohibits privileged access to the information system by non-organizational users.",
+  "external_references": [
+    {
