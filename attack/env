@@ -1,0 +1,24 @@
+export PROJECT=/home/attacker/Repos/github.com/cwiggins0217/masters-project
+export DS=$PROJECT/content/scap-security-guide-0.1.82/ssg-ubuntu2404-ds.xml
+export MAP="$PROJECT/attack/generated/control-mappings.xml"
+export CAT="$PROJECT/attack/generated/attack-catalog.xml"
+export CTX="$PROJECT/attack/generated/rule-attack-context.xml"
+export ATTACK="$CTX"
+
+# CTID source datasets
+export MAPDIR="$PROJECT/attack/data/control-mappings/frameworks/attack_12_1/nist800_53_r4/stix"
+
+export CONTROLS="$MAPDIR/nist800-53-r4-controls.json"
+export TECHNIQUES="$MAPDIR/nist800-53-r4-enterprise-attack.json"
+export MAPPINGS="$MAPDIR/nist800-53-r4-mappings.json"
+
+# XCCDF rule identifiers
+export RULE_PREFIX=xccdf_org.ssgproject.content_rule
+export RULE="${RULE_PREFIX}_sshd_disable_root_login"
+
+# Experimental evidence and reports
+export RESULTS="$PROJECT/evidence/EXP-01/20261104T203112Z/pre/results.xml"
+export REPORT="$PROJECT/attack/generated/ssh-attack-report.html"
+
+# OpenSCAP source repository
+export OPENSCAP="$PROJECT/tools/openscap"

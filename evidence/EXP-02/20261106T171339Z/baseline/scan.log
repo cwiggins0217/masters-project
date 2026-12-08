@@ -1,0 +1,10 @@
+--- Starting Evaluation ---
+
+Title	Uninstall nginx Package
+Rule	xccdf_org.ssgproject.content_rule_package_nginx_removed
+Result	fail
+
+Title	Disable nginx Service
+Rule	xccdf_org.ssgproject.content_rule_service_nginx_disabled
+Result	fail
+

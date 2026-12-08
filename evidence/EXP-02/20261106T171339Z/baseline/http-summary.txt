@@ -1,0 +1,2 @@
+http_code=200
+remote_ip=10.10.20.198

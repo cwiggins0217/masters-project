@@ -1,0 +1,8 @@
+Experiment: EXP-02
+Experiment VM ID: 300
+Hostname: scap-exp02
+Source snapshot: n01-baseline-observed
+Source VM ID: not yet recorded
+Original scap-b and scap-exp01: powered off, researcher-confirmed
+Requirement: HTTP GET /exp02.txt must return status 200 and the expected body.
+Expected body SHA-256: 4e4ded1a14ad585bd59367224aa42bba534367492ce4fb950e251bf507b0e6b8

@@ -1,208 +1,75 @@
-T1021.005
-T1059
-T1059.001
-T1133
-T1213
-T1543
-T1552
-T1563
-T1563.001
-T1003
-T1003.005
-T1021
-T1021.004
-T1053
-T1053.002
-T1059.004
-T1059.005
-T1059.006
-T1059.007
-T1072
-T1098
-T1098.004
-T1136
-T1136.002
-T1190
-T1210
-T1218
-T1489
-T1547.006
-T1547.013
-T1548
-T1548.003
-T1553
-T1556
-T1558
-T1559
-T1569
-T1574
-T1611
-T1003.007
-T1003.008
-T1036
-T1036.005
-T1037
-T1048
-T1048.002
-T1048.003
-T1052
-T1052.001
-T1053.006
-T1055
-T1055.008
-T1056.003
-T1068
-T1070
-T1070.008
-T1078
-T1078.002
-T1078.003
-T1106
-T1110
-T1110.001
-T1110.002
-T1110.003
-T1110.004
-T1114
-T1136.001
-T1176
-T1199
-T1219
-T1222
-T1222.002
-T1490
-T1495
-T1505
-T1505.002
-T1539
-T1542
-T1542.003
-T1543.002
-T1550
-T1552.001
-T1552.004
-T1556.003
-T1557
-T1557.002
-T1565
-T1574.007
-T1008
-T1011
-T1011.001
-T1036.003
-T1040
-T1046
-T1048.001
-T1053.003
-T1070.003
-T1070.007
-T1070.009
-T1071
-T1071.001
-T1071.002
-T1071.003
-T1071.004
-T1087
-T1087.001
-T1087.002
-T1090
-T1090.001
-T1090.002
-T1090.003
-T1092
-T1095
-T1102
-T1102.001
-T1102.002
-T1102.003
-T1104
-T1105
-T1111
-T1114.003
-T1119
-T1135
-T1189
-T1204
-T1204.001
-T1204.002
-T1205
-T1205.001
-T1211
-T1212
-T1498
-T1498.001
-T1498.002
-T1499
-T1499.001
-T1499.002
-T1499.003
-T1499.004
-T1505.001
-T1505.003
-T1546.004
-T1546.016
-T1548.001
-T1552.003
-T1553.004
-T1555.005
-T1556.006
-T1557.003
-T1564.002
-T1564.006
-T1565.001
-T1565.002
-T1565.003
-T1570
-T1571
-T1572
-T1573
-T1573.001
-T1573.002
-T1574.006
-T1621
-T1622
-T1001
-T1001.001
-T1001.002
-T1001.003
-T1005
-T1025
-T1027
-T1029
-T1030
-T1037.004
-T1041
-T1055.009
-T1055.014
-T1078.001
-T1080
-T1129
-T1132
-T1132.001
-T1132.002
-T1195
-T1195.001
-T1195.002
-T1200
-T1201
-T1203
-T1485
-T1486
-T1491
-T1491.001
-T1491.002
-T1546
-T1554
-T1561
-T1561.001
-T1561.002
-T1564.003
-T1564.007
-T1564.008
-T1566
-T1566.001
-T1566.002
-T1567
-T1606
-T1606.001
-T1649
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:cdf="http://checklists.nist.gov/xccdf/1.2" exclude-result-prefixes="cdf">
+<xsl:param name="assessment-uri" select="''"/>
+<xsl:param name="assessment-phase" select="''"/>
+<xsl:template name="evidence-assessment">
+  <xsl:param name="item"/><xsl:param name="testresult"/><xsl:param name="result"/>
+  <xsl:if test="$assessment-uri != ''">
+    <xsl:variable name="a" select="document($assessment-uri)/assessment[@schema='1.0']"/>
+    <xsl:variable name="p" select="$a/phase[@name=$assessment-phase]"/>
+    <xsl:variable name="r" select="$p/rule[@id=$item/@id]"/>
+    <!-- Keep uncovered rules unchanged. Known supported rules and rules recorded
+         in any phase remain in scope even when the selected phase is missing. -->
+    <xsl:if test="$item/@id='xccdf_org.ssgproject.content_rule_sshd_disable_root_login' or $item/@id='xccdf_org.ssgproject.content_rule_file_permissions_sshd_drop_in_config' or $a/phase/rule[@id=$item/@id]">
+    <div class="evidence-assessment panel panel-info">
+      <div class="panel-heading"><h4 class="panel-title">Assessment — OpenSCAP <xsl:value-of select="translate($result, 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')"/></h4></div>
+      <div class="panel-body">
+        <xsl:choose>
+          <xsl:when test="count($p)!=1 or count($r)!=1 or not($assessment-phase='pre' or $assessment-phase='post' or $assessment-phase='followup')">
+            <p>Indeterminate: no unique assessment for this phase and rule.</p>
+          </xsl:when>
+          <xsl:when test="not($p/test_result_id=$testresult/@id) or not(string($p/start_time)) or not(string($p/end_time)) or not($p/start_time=$testresult/@start-time) or not($p/end_time=$testresult/@end-time) or count($p/target)!=1 or count($testresult/cdf:target)!=1 or not($p/target=$testresult/cdf:target) or count($p/profile)!=1 or count($testresult/cdf:profile)!=1 or not($p/profile=$testresult/cdf:profile/@idref) or not($r/@status=$result)">
+            <p>Indeterminate: assessment metadata or rule result does not match this report. Check phase and input selection.</p>
+          </xsl:when>
+          <xsl:otherwise>
+            <xsl:variable name="root-login" select="$item/@id='xccdf_org.ssgproject.content_rule_sshd_disable_root_login'"/>
+            <xsl:variable name="permissions" select="$item/@id='xccdf_org.ssgproject.content_rule_file_permissions_sshd_drop_in_config'"/>
+            <xsl:variable name="setting" select="$p/setting[@name='permitrootlogin']"/>
+            <xsl:variable name="observed" select="count($setting)=1 and $setting/@status='observed' and count($setting/value)=1 and normalize-space($setting/value)!=''"/>
+            <h5>Why OpenSCAP returned this result</h5>
+            <ul>
+              <xsl:choose>
+                <xsl:when test="$result!='pass' and $result!='fail'">
+                  <li>OpenSCAP returned <code><xsl:value-of select="$result"/></code>. A pass/fail reason is unavailable.</li>
+                </xsl:when>
+                <xsl:when test="$root-login">
+                  <li>The rule requires direct root SSH login to be disabled (<code>PermitRootLogin no</code>).
+                    <a href="https://github.com/ComplianceAsCode/content/blob/v0.1.82/linux_os/guide/services/ssh/ssh_server/sshd_disable_root_login/rule.yml">SSG 0.1.82 rule</a>
+                  </li>
+                  <li><xsl:choose>
+                    <xsl:when test="not($observed)">The cause is indeterminate because this phase has no unique effective setting.</xsl:when>
+                    <xsl:when test="$p/consistency/@status!='consistent' or not($p/consistency/@status) or (($setting/value='no') != ($result='pass'))">The cause is indeterminate because the scan and configuration evidence require reconciliation.</xsl:when>
+                    <xsl:when test="$result='pass'">The captured setting meets this requirement and supports the PASS result.</xsl:when>
+                    <xsl:otherwise>The captured setting differs from the required value and supports the FAIL result.</xsl:otherwise>
+                  </xsl:choose></li>
+                </xsl:when>
+                <xsl:when test="$permissions">
+                  <li>The rule checks permissions on SSH configuration drop-in files.
+                    <a href="https://github.com/ComplianceAsCode/content/blob/v0.1.82/linux_os/guide/services/ssh/file_permissions_sshd_drop_in_config/rule.yml">SSG 0.1.82 rule</a>
+                  </li>
+                  <li>The exact file and permission bits behind this result are unavailable in the assessment input. Inspect the check details above.</li>
+                </xsl:when>
+                <xsl:otherwise><li>Inspect the rule's check details above for the conditions behind this result.</li></xsl:otherwise>
+              </xsl:choose>
+            </ul>
+            <h5>Experiment phase</h5>
+            <p><strong>Phase: </strong><xsl:choose>
+              <xsl:when test="$assessment-phase='pre'">Baseline — before the intervention</xsl:when>
+              <xsl:when test="$assessment-phase='post'">Post-change scan</xsl:when>
+              <xsl:otherwise>Follow-up scan</xsl:otherwise>
+            </xsl:choose></p>
+            <h5>Observed system state</h5>
+            <ul>
+              <xsl:choose>
+                <xsl:when test="$root-login and $observed">
+                  <li>The effective configuration was <code>PermitRootLogin <xsl:value-of select="$setting/value"/></code>.
+                    <a href="https://manpages.ubuntu.com/manpages/noble/man5/sshd_config.5.html#PermitRootLogin">OpenSSH setting reference</a>
+                  </li>
+                </xsl:when>
+                <xsl:when test="$root-login"><li>The effective PermitRootLogin value was not captured for this phase.</li></xsl:when>
+                <xsl:when test="$permissions"><li>The recorded scan result is <code><xsl:value-of select="$result"/></code>. Per-file modes and ownership were not captured in this assessment.</li></xsl:when>
+                <xsl:otherwise><li>The recorded scan result is <code><xsl:value-of select="$result"/></code>.</li></xsl:otherwise>
+              </xsl:choose>
+            </ul>
+            
+            <!-- SSH related-rule context v1 -->

@@ -1,0 +1,2 @@
+EXP-02 legitimate HTTP service
+Expected content: exp02-baseline-v1
