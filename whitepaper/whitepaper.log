@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Debian) (preloaded format=xelatex 2026.12.2)  4 DEC 2026 10:18
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Debian) (preloaded format=xelatex 2026.12.7)  8 DEC 2026 13:26
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1274,8 +1274,8 @@ Overfull \hbox (1.256pt too wide) in paragraph at lines 582--585
  []
 
 [4]
-File: charts/td.png Graphic file (type bmp)
-<charts/td.png>
+File: img/overall-prototype-architecture.png Graphic file (type bmp)
+<img/overall-prototype-architecture.png>
  [5]
 Overfull \hbox (10.5pt too wide) detected at line 773
 []    []\TU/lmtt/b/n/10 <[][]\TU/lmtt/m/n/10 xsl:value-of[][] select=[][]"$entr
@@ -1297,21 +1297,18 @@ LaTeX Warning: No positions in optional float specifier.
                Default added (so using `tbp') on input line 835.
 
 
-Underfull \vbox (badness 1242) has occurred while \output is active []
-
-
 Underfull \hbox (badness 3919) in paragraph at lines 890--898
 \TU/lmtt/m/n/10 assessment-uri \TU/ptm/bx/it/10 and selects a scan phase throug
 h
  []
 
-[7]
+
 Underfull \hbox (badness 4353) in paragraph at lines 908--918
 \TU/lmtt/m/n/10 file_permissions_cron_d \TU/ptm/bx/it/10 rule to a separate cro
 n-
  []
 
-[8]
+[7] [8]
 Underfull \hbox (badness 3547) in paragraph at lines 1116--1123
 []\TU/ptm/bx/it/10 The experiment revealed an unintended side effect:
  []
@@ -1331,12 +1328,11 @@ Underfull \hbox (badness 1472) in paragraph at lines 1194--1204
 []\TU/ptm/bx/it/10 The November 17th experiment showed us that the
  []
 
-[10]
 
 LaTeX Warning: No positions in optional float specifier.
                Default added (so using `tbp') on input line 1277.
 
-
+[10]
 Underfull \hbox (badness 10000) in paragraph at lines 1361--1369
 []\TU/ptm/bx/it/10 In the November 17th EXP-01 experiment, the
  []
@@ -1346,7 +1342,10 @@ Underfull \hbox (badness 2435) in paragraph at lines 1361--1369
 \TU/ptm/bx/it/10 for the tested key, while named-account SSH login
  []
 
-[11]
+
+Underfull \vbox (badness 5091) has occurred while \output is active []
+
+ [11]
 Underfull \hbox (badness 1874) in paragraph at lines 1427--1436
 []\TU/ptm/bx/it/10 Evidence association and interpretation also rely on
  []
@@ -1408,12 +1407,12 @@ Underfull \hbox (badness 10000) in paragraph at lines 1606--1608
 \TU/lmtt/m/n/10 reports/pre-assessed.html\TU/ptm/bx/it/10 , and
  []
 
-[13] (./whitepaper.bbl
+(./whitepaper.bbl
 Underfull \hbox (badness 1515) in paragraph at lines 24--28
 []\TU/ptm/bx/it/10 MITRE.  Valid accounts: Local accounts, t1078.003.
  []
 
-)
+[13])
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -1439,11 +1438,11 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
  ) 
 Here is how much of TeX's memory you used:
  21597 strings out of 469594
- 398839 string characters out of 5461884
+ 399064 string characters out of 5461884
  1006401 words of memory out of 5000000
  50447 multiletter control sequences out of 15000+600000
  634235 words of font info for 119 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 90i,11n,114p,1007b,553s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,11n,114p,1007b,533s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on whitepaper.pdf (14 pages).

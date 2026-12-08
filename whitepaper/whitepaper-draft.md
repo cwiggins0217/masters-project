@@ -473,7 +473,8 @@ root-login experiment failed.
 The prototype system is an evidence layer around OpenSCAP, not a
 replacement scanner.
 
-![System Architecture Overview](img/overall-prototype-architecture.png)
+![Overall Architecture of the proposed OpenSCAP report-enrichment
+prototype.](img/overall-prototype-architecture.png)
 
 The system uses three kinds of input, each with a different role:
 
