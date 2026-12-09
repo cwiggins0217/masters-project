@@ -564,7 +564,9 @@ This stage enriches the interpretation of the OpenSCAP result, but it
 does not change the scan or determine whether the target is compliant.
 The added context is curated reference material, not a new observation
 about the host. The report therefore keeps the scan result distinct from
-the explanatory material.
+the explanatory material. The report displays the ATT&CK reference and its 
+review status from the curated context entry.That status describes the 
+mapping's review state, not the host's compliance result.
 
 The template matches context using the benchmark ID, version, and rule
 ID, then renders the review status and curated guidance.
@@ -648,19 +650,119 @@ pass/fail result.
 
 The prototype also associates selected benchmark rules with curated MITRE ATT\&CK context. The association is supplied as enrichment metadata and matched to a rule using the benchmark identifier, content version, and rule identifier. OpenSCAP does not generate this mapping, and the report presents it as explanatory context rather than as a scanner finding or evidence that an attack occurred.
 
-For the SSH example, the root-login control is associated with ATT\&CK technique T1078.003, Valid Accounts: Local Accounts. This is an author-curated relationship: the experiment tests whether a party with an already authorized root key can obtain a direct root session. Before the change, the test succeeds; afterward, it is denied. The reports assessment can therefore describe the observed change in that access path while retaining the ATT\&CK context in both reports.
+For the SSH example, the root-login control is associated with ATT\&CK technique T1078.003, Valid Accounts: Local Accounts. This is an author-curated relationship: the experiment tests whether a party with an already authorized root key can obtain a direct root session. Before the change, the test succeeds; afterward, it is denied. The report's assessment can therefore describe the observed change in that access path while retaining the ATT\&CK context in both reports.
 
-The mapping does not mean that disabling direct root SSH eliminates abuse of valid local accounts. ATT\&CKs technique covers a broader set of behaviors, and this experiment tests only the specified SSH path. The mapping is not an official CIS-to-ATT\&CK mapping, an attack detection, or a measure of risk reduction. Cite the ATT\&CK technique source where you introduce the mapping.
+The mapping does not mean that disabling direct root SSH eliminates abuse of valid local accounts. ATT\&CK's technique covers a broader set of behaviors, and this experiment tests only the specified SSH path. The mapping is not an official CIS-to-ATT\&CK mapping, an attack detection, or a measure of risk reduction. Cite the ATT\&CK technique source where you introduce the mapping.
 
-For sshd_disable_root_login experiment, the enrichment metadata associates the rule with MITRE ATT&CK technique T1078.003, Valid Accounts: Local Accounts. This association is curated context; it is not a mapping produced by OpenSCAP. In the prepared baseline, the effective SSH setting was PermitRootLogin without-password, and the test workstation obtained a root session using its authorized key. After the intervention set PermitRootLogin no, OpenSCAP reported the rule as passing, the root SSH attempt was denied, and named-account login followed by sudo remained available. The report therefore describes the tested direct-root SSH path as blocked after the change. It retains the ATT&CK reference in both reports because the technique covers broader behavior than this one path.
+For sshd_disable_root_login experiment, the enrichment metadata associates the rule with MITRE ATT&CK technique T1078.003, Valid Accounts: Local Accounts [@mitre-t1078-003]. This association is curated context; it is not a mapping produced by OpenSCAP. In the prepared baseline, the effective SSH setting was PermitRootLogin without-password, and the test workstation obtained a root session using its authorized key. After the intervention set PermitRootLogin no, OpenSCAP reported the rule as passing, the root SSH attempt was denied, and named-account login followed by sudo remained available. The report therefore describes the tested direct-root SSH path as blocked after the change. It retains the ATT&CK reference in both reports because the technique covers broader behavior than this one path.
 
 | Report input | Before | After |
 |---|---|---|
-| OpenSCAP rule `sshd_disable_root_login` | Fail | Pass |
+| OpenSCAP rule `sshd_disable _root_login` | Fail | Pass |
 | Effective `PermitRootLogin` | `without-password` | `no` |
 | Root SSH test | Successful root session | Authentication denied |
 | Named-account login and sudo | Verified | Verified |
 | ATT&CK context | T1078.003, curated association | Same association; interpretation reflects the new test evidence |
+
+:Curated ATT&CK context {.float}
+
+### Data Ingestion and Preprocessing
+
+The integration of MITRE ATT&CK into the reporting prototype required a
+mechanism for acquiring, extracting, and organizing adversarial
+technique information in a format compatible with the existing XSLT
+reporting architecture. The Enterprise ATT&CK dataset is distributed in
+Structured Threat Information Expression (STIX) JSON format, containing
+technique definitions, relationships, and other security-related
+objects. Although this representation is suitable for exchanging threat
+intelligence, directly processing the complete dataset during report
+generation would introduce unnecessary complexity and computational
+overhead.
+
+A preprocessing mechanism was therefore implemented in Perl using the
+`JSON::PP` and `XML::LibXML` libraries. The first preprocessing script,
+`build-catalog.pl`, extracts attack-pattern objects from the Enterprise
+ATT&CK dataset and excludes revoked and deprecated techniques. Relevant
+attributes, including technique identifiers, STIX identifiers, names,
+descriptions, tactics, supported platforms, and documentation URLs, are
+extracted and organized into a structured XML catalog. This catalog
+provides a centralized representation of active ATT&CK techniques that
+can be queried directly through XPath expressions during report
+generation.
+
+Since the evaluated XCCDF content does not provide direct ATT&CK
+technique references, an intermediate mapping mechanism was required.
+The Center for Threat-Informed Defense (CTID) mapping dataset for NIST
+SP 800-53 Revision 4 was selected to establish indirect associations
+between XCCDF rules and ATT&CK techniques.
+
+A second preprocessing script, `build-mappings.pl`, extracts security
+control definitions and mitigation relationships from the CTID dataset.
+Because the mapping dataset corresponds to ATT&CK version 12.1, while
+the technique catalog was generated from version 20.1, historical
+technique identities must be reconciled against the newer dataset. Each
+historical association is evaluated against the active technique catalog
+using both the external ATT&CK technique identifier and the underlying
+STIX identifier. Associations that cannot be resolved to active
+techniques are excluded.
+
+The resulting control-mapping XML document preserves the NIST control
+identifiers, associated ATT&CK technique identifiers, and original
+relationship identifiers. Retaining this information provides
+traceability between automatically derived associations and their
+underlying mapping sources.
+
+By separating dataset preprocessing from report generation, the
+prototype avoids repeatedly processing the original STIX datasets. The
+generated XML catalogs can be reused across multiple compliance
+assessments and regenerated independently when updated datasets become
+available. This approach also maintains compatibility with the existing
+XML-based reporting architecture without requiring modifications to the
+OpenSCAP scanning engine.
+
+### XML Normalization
+
+The initial implementation of the automated rule-resolution mechanism
+generated a self-contained XML document in which each rule-specific
+candidate association included ATT&CK technique metadata. Although this
+simplified the retrieval of contextual information during report
+generation, it introduced considerable redundancy. Individual ATT&CK
+techniques frequently appeared as candidates for multiple XCCDF rules,
+resulting in repeated storage of identical technique information
+throughout the generated document.
+
+To address this limitation, the XML architecture was normalized by
+separating technique metadata from rule-specific association data. Under
+the revised architecture, the ATT&CK catalog serves as the authoritative
+source of technique information, while the rule-context XML document
+stores technique identifiers, resolved control references,
+control-overlap scores, and mapping provenance.
+
+During report generation, the XSLT stylesheet retrieves a candidate's
+technique identifier from the rule-context document and uses it to
+locate the corresponding technique definition within the ATT&CK catalog.
+Technique names, descriptions, and documentation references are
+therefore resolved dynamically rather than duplicated within each
+rule-specific association.
+
+This separation also accommodates manually reviewed technique
+associations without requiring a separate copy of the underlying
+technique metadata. Reviewed associations retain only the technique
+identifier, rule-specific rationale, and relevant limitations, while
+descriptive information is retrieved from the shared catalog.
+
+The normalized architecture reduces data redundancy and separates
+externally maintained technique information from locally generated
+contextual associations. It also improves maintainability by providing a
+single location for technique metadata and allowing the individual
+components of the preprocessing and reporting pipeline to be updated
+independently, subject to version compatibility.
+
+The effects of this architectural refinement on storage requirements and
+observed rule-resolution execution time are examined in the Evaluation
+and Results section.
+
+![XML Normalization Performance](img/xml-norm.png)
 
 ## Integration and Rule-Specific Handling
 
@@ -710,11 +812,11 @@ example, a heartbeat or service check provides evidence about that
 tested function, but does not prove that every scheduled job behaved
 correctly.
 
-The prototype also associates selected benchmark rules with curated MITRE ATT\&CK context. The association is supplied as enrichment metadata and matched to a rule using the benchmark identifier, content version, and rule identifier. OpenSCAP does not generate this mapping, and the report presents it as explanatory context rather than as a scanner finding or evidence that an attack occurred.
+![Disable Root SSH Login example](img/shot1.png)
+![continued](img/shot2.png)
+![continued](img/shot3.png)
+![continued](img/shot4.png)
 
-For the SSH example, the root-login control is associated with ATT\&CK technique T1078.003, Valid Accounts: Local Accounts. This is an author-curated relationship: the experiment tests whether a party with an already authorized root key can obtain a direct root session. Before the change, the test succeeds; afterward, it is denied. The report's assessment can therefore describe the observed change in that access path while retaining the ATT\&CK context in both reports.
-
-The mapping does not mean that disabling direct root SSH eliminates abuse of valid local accounts. ATT\&CK's technique covers a broader set of behaviors, and this experiment tests only the specified SSH path. The mapping is not an official CIS-to-ATT\&CK mapping, an attack detection, or a measure of risk reduction. Cite the ATT\&CK technique source where you introduce the mapping.
 
 ## Testing reporting logic
 
@@ -1067,6 +1169,36 @@ beforehand.
 
 After tightening access to the cron configuration directory, the
 observed scheduled task kept running through the test window.
+
+### Evaluation of XML Normalization
+
+The original and normalized XML architectures were evaluated by
+executing the automated rule-resolution mechanism against the complete
+Ubuntu 24.04 LTS security content datastream, containing 648 distinct
+XCCDF rules. Both implementations generated a total of 60,122 candidate
+associations.
+
+The original implementation produced approximately 116 MiB of
+rule-context XML data, whereas the normalized implementation reduced
+this requirement to approximately 15 MiB, representing an estimated
+reduction of 87.1%. The observed execution time also decreased from
+12.111 seconds to 3.006 seconds, representing a reduction of
+approximately 75.2%.
+
+These results suggest that separating technique metadata from
+rule-specific associations reduces both storage requirements and the
+computational overhead associated with generating redundant XML
+elements. Furthermore, subsequent report-generation tests confirmed that
+technique names and documentation URLs remained available through
+dynamic catalog lookups.
+
+Although both implementations generated an identical number of candidate
+associations, complete identifier-level equivalence was not
+independently established. Additionally, the recorded execution times
+represent individual observations rather than repeated measurements
+under controlled benchmarking conditions. The results should therefore
+be interpreted as evidence of an architectural improvement within the
+evaluated environment rather than a generalized performance guarantee.
 
 # Discussion
 

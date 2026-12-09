@@ -1,7 +1,11 @@
 #!/usr/bin/env perl
+#use: perl attack/scripts/buid-catalog.pl \
+#         attack/data/enterprise-attack-20.1.json \
+#         attack/generated/attack-catalog.xml
 
 use strict;
 use warnings;
+
 use JSON::PP;
 use XML::LibXML;
 

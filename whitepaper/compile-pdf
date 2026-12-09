@@ -5,6 +5,9 @@
 pandoc whitepaper-draft.md \
 	--standalone \
 	--natbib \
+	-M natbiboptions=numbers,square \
+	-M biblio-style=IEEEtranN \
+	--pdf-engine=xelatex \
 	--bibliography=references.bib \
 	--template=whitepaper-template.tex \
 	-o whitepaper.tex

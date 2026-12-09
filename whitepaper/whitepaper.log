@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Debian) (preloaded format=xelatex 2026.12.7)  8 DEC 2026 13:26
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026/Debian) (preloaded format=xelatex 2026.12.7)  9 DEC 2026 12:17
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1277,142 +1277,187 @@ Overfull \hbox (1.256pt too wide) in paragraph at lines 582--585
 File: img/overall-prototype-architecture.png Graphic file (type bmp)
 <img/overall-prototype-architecture.png>
  [5]
-Overfull \hbox (10.5pt too wide) detected at line 773
+Overfull \hbox (10.5pt too wide) detected at line 776
 []    []\TU/lmtt/b/n/10 <[][]\TU/lmtt/m/n/10 xsl:value-of[][] select=[][]"$entr
 y/@review-status"[][]\TU/lmtt/b/n/10 />[] 
  []
 
 [6]
-Overfull \hbox (5.25pt too wide) detected at line 811
+Overfull \hbox (5.25pt too wide) detected at line 814
 []  \TU/lmtt/m/n/10 The cause is indeterminate because the scan and 
  []
 
 
-Overfull \hbox (5.25pt too wide) detected at line 815
+Overfull \hbox (5.25pt too wide) detected at line 818
 []  \TU/lmtt/m/n/10 The captured setting meets this requirement and 
  []
 
 
 LaTeX Warning: No positions in optional float specifier.
-               Default added (so using `tbp') on input line 835.
+               Default added (so using `tbp') on input line 838.
 
 
-Underfull \hbox (badness 3919) in paragraph at lines 890--898
+LaTeX Warning: No positions in optional float specifier.
+               Default added (so using `tbp') on input line 909.
+
+[7]
+Underfull \hbox (badness 1472) in paragraph at lines 950--960
+\TU/ptm/bx/it/10 attack-pattern objects from the Enterprise ATT&CK
+ []
+
+File: img/xml-norm.png Graphic file (type bmp)
+<img/xml-norm.png>
+[8]
+Underfull \hbox (badness 3919) in paragraph at lines 1060--1068
 \TU/lmtt/m/n/10 assessment-uri \TU/ptm/bx/it/10 and selects a scan phase throug
 h
  []
 
 
-Underfull \hbox (badness 4353) in paragraph at lines 908--918
+Underfull \hbox (badness 4353) in paragraph at lines 1078--1088
 \TU/lmtt/m/n/10 file_permissions_cron_d \TU/ptm/bx/it/10 rule to a separate cro
 n-
  []
 
-[7] [8]
-Underfull \hbox (badness 3547) in paragraph at lines 1116--1123
+File: img/shot1.png Graphic file (type bmp)
+<img/shot1.png>
+File: img/shot2.png Graphic file (type bmp)
+<img/shot2.png>
+File: img/shot3.png Graphic file (type bmp)
+<img/shot3.png>
+File: img/shot4.png Graphic file (type bmp)
+<img/shot4.png>
+
+Underfull \hbox (badness 10000) in paragraph at lines 1089--1093
+[][]
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1089--1093
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1089--1093
+[]
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [9]
+[10]
+Underfull \hbox (badness 3547) in paragraph at lines 1291--1298
 []\TU/ptm/bx/it/10 The experiment revealed an unintended side effect:
  []
 
 
-Underfull \hbox (badness 5637) in paragraph at lines 1116--1123
+Underfull \hbox (badness 5637) in paragraph at lines 1291--1298
 \TU/ptm/bx/it/10 the new drop-in was mode 0644, so the related
  []
 
-[9]
+[11]
 
 LaTeX Warning: No positions in optional float specifier.
-               Default added (so using `tbp') on input line 1163.
+               Default added (so using `tbp') on input line 1338.
 
 
-Underfull \hbox (badness 1472) in paragraph at lines 1194--1204
+Underfull \hbox (badness 1472) in paragraph at lines 1369--1379
 []\TU/ptm/bx/it/10 The November 17th experiment showed us that the
  []
 
 
 LaTeX Warning: No positions in optional float specifier.
-               Default added (so using `tbp') on input line 1277.
+               Default added (so using `tbp') on input line 1452.
 
-[10]
-Underfull \hbox (badness 10000) in paragraph at lines 1361--1369
+[12]
+Underfull \hbox (badness 10000) in paragraph at lines 1567--1575
 []\TU/ptm/bx/it/10 In the November 17th EXP-01 experiment, the
  []
 
 
-Underfull \hbox (badness 2435) in paragraph at lines 1361--1369
+Underfull \hbox (badness 2435) in paragraph at lines 1567--1575
 \TU/ptm/bx/it/10 for the tested key, while named-account SSH login
  []
 
-
-Underfull \vbox (badness 5091) has occurred while \output is active []
-
- [11]
-Underfull \hbox (badness 1874) in paragraph at lines 1427--1436
+[13]
+Underfull \hbox (badness 1874) in paragraph at lines 1633--1642
 []\TU/ptm/bx/it/10 Evidence association and interpretation also rely on
  []
 
-[12]
+[14]
 
 LaTeX Warning: No positions in optional float specifier.
-               Default added (so using `tbp') on input line 1524.
+               Default added (so using `tbp') on input line 1730.
 
 
-Overfull \hbox (11.32011pt too wide) in paragraph at lines 1540--1541
+Overfull \hbox (11.32011pt too wide) in paragraph at lines 1746--1747
 \TU/lmr/m/n/8 _sshd_drop_in_config: 
  []
 
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <8> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 1564.
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 1770.
 
-Overfull \hbox (12.20811pt too wide) in paragraph at lines 1560--1564
+Overfull \hbox (12.20811pt too wide) in paragraph at lines 1766--1770
 \TU/lmtt/b/n/8 package_nginx_removed 
  []
 
 
-Overfull \hbox (16.40813pt too wide) in paragraph at lines 1560--1564
+Overfull \hbox (16.40813pt too wide) in paragraph at lines 1766--1770
 \TU/lmtt/b/n/8 service_nginx_disabled 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1577--1582
+Underfull \hbox (badness 10000) in paragraph at lines 1783--1788
 []\TU/ptm/bx/it/10 The EXP-01 demonstration used
  []
 
 
-Underfull \hbox (badness 1412) in paragraph at lines 1586--1590
+Underfull \hbox (badness 1412) in paragraph at lines 1792--1796
 []\TU/ptm/bx/it/10 The experiment evidence archive contains the phase-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1594--1597
+Underfull \hbox (badness 10000) in paragraph at lines 1800--1803
 []\TU/lmtt/m/n/10 evidence/pre/results.xml \TU/ptm/bx/it/10 and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1597--1600
+Underfull \hbox (badness 10000) in paragraph at lines 1803--1806
 []\TU/lmtt/m/n/10 evidence/pre/sshd-effective.txt \TU/ptm/bx/it/10 and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1603--1606
+Underfull \hbox (badness 10000) in paragraph at lines 1809--1812
 []\TU/lmtt/m/n/10 evidence/intervention.log \TU/ptm/bx/it/10 and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1606--1608
+Underfull \hbox (badness 10000) in paragraph at lines 1812--1814
 []\TU/lmtt/m/n/10 reports/assessment.xml\TU/ptm/bx/it/10 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1606--1608
+Underfull \hbox (badness 10000) in paragraph at lines 1812--1814
 \TU/lmtt/m/n/10 reports/pre-assessed.html\TU/ptm/bx/it/10 , and
  []
 
-(./whitepaper.bbl
-Underfull \hbox (badness 1515) in paragraph at lines 24--28
-[]\TU/ptm/bx/it/10 MITRE.  Valid accounts: Local accounts, t1078.003.
+[15] (./whitepaper.bbl
+Underfull \hbox (badness 10000) in paragraph at lines 62--67
+[]\TU/ptm/bx/it/10 P. Stöckle, I. Pruteanu, B. Grobauer, and
  []
 
-[13])
+
+Underfull \hbox (badness 10000) in paragraph at lines 62--67
+\TU/ptm/bx/it/10 A. Pretschner, “Hardening with scapolite: a
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 62--67
+\TU/ptm/bx/it/10 devops-based approach for improved authoring
+ []
+
+)
 
 ** Conference Paper **
 Before submitting the final camera ready copy, remember to:
@@ -1424,7 +1469,7 @@ Before submitting the final camera ready copy, remember to:
  uses only Type 1 fonts and that every step in the generation
  process uses the appropriate paper size.
 
-[14
+[16
 
 ] (./whitepaper.aux)
  ***********
@@ -1437,12 +1482,12 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
  ) 
 Here is how much of TeX's memory you used:
- 21597 strings out of 469594
- 399064 string characters out of 5461884
- 1006401 words of memory out of 5000000
- 50447 multiletter control sequences out of 15000+600000
+ 21654 strings out of 469594
+ 400140 string characters out of 5461884
+ 1006691 words of memory out of 5000000
+ 50499 multiletter control sequences out of 15000+600000
  634235 words of font info for 119 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 90i,11n,114p,1007b,533s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,11n,114p,1007b,555s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on whitepaper.pdf (14 pages).
+Output written on whitepaper.pdf (16 pages).
