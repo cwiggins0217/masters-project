@@ -644,6 +644,24 @@ pass/fail result.
 
 : Progress from Default Report to Enriched Assessment Report {.float}
 
+## Mitre ATT&CK Integration
+
+The prototype also associates selected benchmark rules with curated MITRE ATT\&CK context. The association is supplied as enrichment metadata and matched to a rule using the benchmark identifier, content version, and rule identifier. OpenSCAP does not generate this mapping, and the report presents it as explanatory context rather than as a scanner finding or evidence that an attack occurred.
+
+For the SSH example, the root-login control is associated with ATT\&CK technique T1078.003, Valid Accounts: Local Accounts. This is an author-curated relationship: the experiment tests whether a party with an already authorized root key can obtain a direct root session. Before the change, the test succeeds; afterward, it is denied. The reports assessment can therefore describe the observed change in that access path while retaining the ATT\&CK context in both reports.
+
+The mapping does not mean that disabling direct root SSH eliminates abuse of valid local accounts. ATT\&CKs technique covers a broader set of behaviors, and this experiment tests only the specified SSH path. The mapping is not an official CIS-to-ATT\&CK mapping, an attack detection, or a measure of risk reduction. Cite the ATT\&CK technique source where you introduce the mapping.
+
+For sshd_disable_root_login experiment, the enrichment metadata associates the rule with MITRE ATT&CK technique T1078.003, Valid Accounts: Local Accounts. This association is curated context; it is not a mapping produced by OpenSCAP. In the prepared baseline, the effective SSH setting was PermitRootLogin without-password, and the test workstation obtained a root session using its authorized key. After the intervention set PermitRootLogin no, OpenSCAP reported the rule as passing, the root SSH attempt was denied, and named-account login followed by sudo remained available. The report therefore describes the tested direct-root SSH path as blocked after the change. It retains the ATT&CK reference in both reports because the technique covers broader behavior than this one path.
+
+| Report input | Before | After |
+|---|---|---|
+| OpenSCAP rule `sshd_disable_root_login` | Fail | Pass |
+| Effective `PermitRootLogin` | `without-password` | `no` |
+| Root SSH test | Successful root session | Authentication denied |
+| Named-account login and sudo | Verified | Verified |
+| ATT&CK context | T1078.003, curated association | Same association; interpretation reflects the new test evidence |
+
 ## Integration and Rule-Specific Handling
 
 The report extensions are integrated into OpenSCAP's existing HTML
@@ -681,7 +699,6 @@ test evidence. If per-file permissions were not captured, the report
 says that those details are unavailable instead of inferring them from
 the rule status.
 
-[maybe put the following in the experiments section]
 For EXP-03, the assessment template dispatches the
 `file_permissions_cron_d` rule to a separate cron-specific template.
 That template checks the assessment metadata against the scan's
@@ -692,6 +709,12 @@ evidence references. The report also qualifies those observations: for
 example, a heartbeat or service check provides evidence about that
 tested function, but does not prove that every scheduled job behaved
 correctly.
+
+The prototype also associates selected benchmark rules with curated MITRE ATT\&CK context. The association is supplied as enrichment metadata and matched to a rule using the benchmark identifier, content version, and rule identifier. OpenSCAP does not generate this mapping, and the report presents it as explanatory context rather than as a scanner finding or evidence that an attack occurred.
+
+For the SSH example, the root-login control is associated with ATT\&CK technique T1078.003, Valid Accounts: Local Accounts. This is an author-curated relationship: the experiment tests whether a party with an already authorized root key can obtain a direct root session. Before the change, the test succeeds; afterward, it is denied. The report's assessment can therefore describe the observed change in that access path while retaining the ATT\&CK context in both reports.
+
+The mapping does not mean that disabling direct root SSH eliminates abuse of valid local accounts. ATT\&CK's technique covers a broader set of behaviors, and this experiment tests only the specified SSH path. The mapping is not an official CIS-to-ATT\&CK mapping, an attack detection, or a measure of risk reduction. Cite the ATT\&CK technique source where you introduce the mapping.
 
 ## Testing reporting logic
 
