@@ -623,9 +623,15 @@ For example, in EXP-01, the report can show the effective
 `PermitRootLogin` value alongside the rule's scan result and the
 access-test evidence for that phase.
 
-Before explaining a pass or fail, the template checks whether the
-captured configuration agrees with the scan result. If they conflict, it
-reports the cause as "indeterminate" rather than guessing.
+The assessment layer adds a rule-level explanation to the native XCCDF
+result. For each report phase, the renderer receives the scan result and
+a separate assessment XML document. Before using the assessment data, it
+checks that the phase, TestResult identifier, scan timestamps, target,
+profile, and selected rule result match the XCCDF input. If required
+data is missing or those values conflict, the report presents the
+assessment as indeterminate rather than attaching uncertain evidence to
+the finding. These checks help prevent phase or scan mix-ups; they do
+not independently authenticate how the evidence was collected.
 
 ```xslt
 <xsl:when test="
@@ -655,6 +661,24 @@ information is missing, duplicated, or inconsistent, the report
 identifies the assessment as indeterminate. Where the experiment did not
 capture a detail, the report says so instead of inferring it from a
 pass/fail result.
+
+For the SSH root-login rule, the report uses the captured effective
+PermitRootLogin setting to explain how the configuration relates to the
+scan result. It reports related controls, such as SSH drop-in file
+permissions, as separate context rather than folding them into the
+root-login verdict. The report then summarizes the finding, its security
+relevance, and possible remediation, with supporting references and
+evidence. The native OpenSCAP result remains visible alongside this
+added explanation.
+
+The SSH access tests and the named-account-and-sudo checks are
+experimental evidence for interpreting the change’s observed effects.
+Keep them distinct from the scanner’s compliance result. In particular,
+don’t say the current renderer independently ran or verified those tests
+unless its assessment input actually parses their records. The
+assessment is bounded decision support: it does not by itself prove
+exploitability, attack prevention, or preservation of untested
+functionality.
 
 | Report iteration  | Added content                                                                                                                                                                                   | Contribution                                                                                                                                           |
 |---                |---                                                                                                                                                                                              |---                                                                                                                                                     |
@@ -781,6 +805,33 @@ observed rule-resolution execution time are examined in the Evaluation
 and Results section.
 
 ![XML Normalization Performance](img/xml-norm.png)
+
+The ATT&CK extension prepares and joins three kinds of data: OpenSCAP
+rule references, ATT&CK technique data, and control-to-technique
+mappings. The technique catalog is built from MITRE’s Enterprise ATT&CK
+STIX 2.1 data and retains identifiers, names, tactics, descriptions,
+links, and release information for report generation.
+
+For each XCCDF rule, the resolution process reads its NIST SP 800-53
+references. Where necessary, it resolves a reference through its parent
+control, then uses the available CTID NIST-to-ATT&CK mappings to
+identify candidate techniques. The generated rule context retains the
+control-resolution method and the controls supporting each candidate.
+This uses published control mappings as a bridge; it does not mean that
+ATT&CK techniques are inferred from the host’s scan results. CTID
+describes its mappings as a way to relate controls to ATT&CK techniques,
+while cautioning that a mapping alone does not measure control
+effectiveness.
+
+The report stylesheet joins this context to the matching XCCDF rule and
+the local ATT&CK catalog. It displays automatically derived candidates
+separately from reviewed, rule-specific associations, including their
+rationale and limitations. In the SSH example, the report shows reviewed
+association T1021.004. The association adds threat context to the
+finding; it does not establish that the technique is exploitable on the
+assessed host or that the control prevents it. The OpenSCAP result
+remains the scan result, and the association’s review status describes
+the mapping’s review state.
 
 ## Integration and Rule-Specific Handling
 
