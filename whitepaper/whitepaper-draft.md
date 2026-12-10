@@ -470,8 +470,26 @@ root-login experiment failed.
 
 ## Architecture and Data Flow
 
-The prototype system is an evidence layer around OpenSCAP, not a
-replacement scanner.
+The prototype extends the OpenSCAP report-rendering path while retaining
+the scanner’s original XCCDF results. The report receives the XCCDF
+results and separate XML inputs for curated rule guidance,
+phase-specific assessment data, ATT&CK context, ATT&CK technique
+details, and reviewed rule-specific associations. Curated guidance is
+selected using the benchmark identifier, content version, and rule
+identifier. ATT&CK entries are associated with the XCCDF rule and
+include control-reference resolution and candidate techniques derived
+through NIST SP 800-53 Rev. 4 mappings. Separately reviewed associations
+can add rule-specific rationale and limitations, with technique
+descriptions supplied by the ATT&CK catalog.
+
+At render time, the XSLT templates combine these inputs with the
+selected scan phase to produce the HTML report. The assessment template
+checks that its phase and metadata match the XCCDF result before
+presenting a narrative; missing or inconsistent input produces an
+indeterminate assessment. The ATT&CK context stays explanatory:
+candidate associations do not prove exploitability or mitigation, and
+the same mapping may appear in both pre- and post-change reports even as
+the evidence-based assessment changes.
 
 ![Overall Architecture of the proposed OpenSCAP report-enrichment
 prototype.](img/overall-prototype-architecture.png)
@@ -564,8 +582,8 @@ This stage enriches the interpretation of the OpenSCAP result, but it
 does not change the scan or determine whether the target is compliant.
 The added context is curated reference material, not a new observation
 about the host. The report therefore keeps the scan result distinct from
-the explanatory material. The report displays the ATT&CK reference and its 
-review status from the curated context entry.That status describes the 
+the explanatory material. The report displays the ATT&CK reference and its
+review status from the curated context entry.That status describes the
 mapping's review state, not the host's compliance result.
 
 The template matches context using the benchmark ID, version, and rule
