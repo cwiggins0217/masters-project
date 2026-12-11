@@ -13,38 +13,45 @@ documentclass: IEEEtran
 classoption: conference
 
 abstract: |
-    Security compliance scanning identifies benchmark failures but
-    provides limited context for understanding their security
-    implications or operational effects. This paper presents a prototype
-    method for enriching OpenSCAP reports with rule explanations,
-    configuration evidence, security context, and observed functionality
-    outcomes. The method was evaluated in three controlled experiments
-    on Ubuntu 24.04 Server virtual machines assessed against the CIS
-    Level 1 Server profile: restricting SSH root login, disabling nginx,
-    and changing permissions on /etc/cron.d. In the SSH experiment, the
-    relevant OpenSCAP rule changed from fail to pass, root SSH access
-    was denied, and administrative access for a named user remained
-    available. Disabling nginx made the test web service unavailable,
-    demonstrating a direct functionality cost. After the cron directory
-    permissions were changed, the cron service remained active and its
-    test heartbeat continued, showing that runtime checks can reveal
-    whether a configuration change disrupts a workload. These
-    experiments illustrate how scan results paired with configuration
-    and service evidence can help administrators assess both hardening
-    outcomes and operational tradeoffs. The evaluation is limited to
-    three scenarios and does not establish broad generalizability.
+    Modern security compliance scanning software like OpenSCAP identify
+    benchmark failures but provide limited context for understanding
+    their security implications or operational effects. In this paper,
+    we propose a prototype method for enriching OpenSCAP reports with
+    rule explanations, configuration evidence, security context, and
+    observed functionality outcomes. The proposed prototype combines
+    XCCDF results with phase-specific assessment data and curated rule
+    context, and checks the assessment metadata with the corresponding
+    scan. ATT&CK context is resolved through NIST SP 800-53 control
+    references and CTID mapping data; separately reviewed rule-specific
+    associations are displayed with their rationale and limitations. A
+    controlled SSH hardening case illustrates the report across pre- and
+    post-remediation phases. Separate access tests found that direct
+    root SSH was denied after the change while user account
+    administration through sudo remained available. This bounded
+    evaluation demonstrates the reporting approach’s feasibility; it
+    does not establish general exploitability, mitigation effectiveness,
+    or administrator usability. These experiments illustrate how scan
+    results paired with configuration and service evidence can help
+    administrators assess both hardening outcomes and operational
+    tradeoffs. This bounded evaluation demonstrates the reporting
+    approach’s feasibility; it does not establish general
+    exploitability, mitigation effectiveness, or administrator
+    usability.
 ---
 
 # Introduction
 
-One of the leading problems in the current Information Systems Industry is
-effective security hardening of servers and the systems they run. One of
-the most important aspects of the solution is the scanning, detection
-and remediation of security vulnerabilities. The Security Content Automation
-Protocol (SCAP), developed by the National Institute of Standards and
-Technology (NIST), was created to facilitate this solution, and is an
-attempt to provide a standard that could be used by different products
-to automate security compliance scanning and hardening [@nist-scap13].
+Effective security hardening of servers and the systems they run is a
+critical aspect of a System Administrator's job. The most widely used
+solutions automate the scanning, detection and remediation of security
+vulnerabilities. Current security compliance scanning identifies
+compliance failures but provide limited context for understanding the
+security implications of the failure or operational effects of the
+remediation. The Security Content Automation Protocol (SCAP), developed
+by the National Institute of Standards and Technology (NIST), was
+created to facilitate this solution, and is an attempt to provide a
+standard that could be used by different products to automate security
+compliance scanning and hardening [@nist-scap13].
 
 OpenSCAP assesses a system's security compliance against established
 baselines and scans for known software vulnerabilities. It provides
@@ -325,8 +332,6 @@ as follows:
 - Assessment context: ComplianceAsCode 0.1.82
 - Validated implementations: report features/rules assessment logic
   supports
-- Experiments: Nov 17 ssh and Nov 4-5 permissions regression/follow as
-  separate cases. ID nginx and cron observations as supporting work
 - Meaning of "dynamic":  as stated before, we will define dynamic as the
   report's ability to change interpretation when given different
   evidence.
@@ -334,69 +339,6 @@ as follows:
 The study does not evaluate other operating systems or profiles, every
 CIS control, all services or attack paths, quantitative risk, or
 administrator comprehension.
-
-# Related Work
-
-## SCAP Assessment and Reporting
-
-OpenSCAP provides the assessment and reporting foundation for this
-project. Its command-line tool evaluates SCAP content against a selected
-XCCDF profile and can save the results as an ARF record. It can also
-generate a human-readable HTML report during the scan or later from
-saved XCCDF or ARF results. When the content includes remediation data,
-OpenSCAP can generate scripts or Ansible playbooks for selected rules
-[@openscap-manual].
-
-This project builds on the workflow by extending report generation while
-preserving the native OpenSCAP result. It adds curated rule context and
-an assessment based on separately collected configuration, access-test,
-and administrative-function evidence. The extension therefore adds an
-evidence-linked interpretation alongside the scan result; it does not
-replace the scanner’s evaluation.
-
-## Context in Configuration-Assessment Tools
-
-Configuration-assessment tools often provide explanatory material
-alongside a compliance result. CIS-CAT Pro’s HTML report can include a
-recommendation’s description, rationale, remediation, references, the
-collected state of the target, and the expected conditions for passing.
-Its “Impact” field describes adverse consequences that may occur when a
-recommendation is implemented [@cis-cat-html-report].
-
-Wazuh’s Security Configuration Assessment (SCA) also supports
-contextualized checks. Its check definitions can include a description,
-rationale, remediation, and compliance mappings, including MITRE ATT&CK
-mappings in the documented example. Wazuh reports check states such as
-passed, failed, and not applicable; for a check that cannot be
-evaluated, it can provide a reason [@wazuh-sca-how-it-works].
-
-Rule explanations, remediation guidance, impact descriptions, and
-framework mappings are already established features of assessment tools,
-shown in these examples . The distinction in this project is its use of
-separately collected, host-specific behavioral evidence alongside the
-scan result: for example, testing whether the SSH access path was denied
-and whether the required administrative workflow remained available
-after the change. This is a comparison of the documented capabilities
-relevant to the project, not a comprehensive evaluation of either
-product.
-
-## Testing Hardening Guidance
-
-Scapolite addresses the quality and maintenance of
-security-configuration guides. Its authors describe guides that store
-machine-readable implementation and validation information, with
-automated pipelines that generate implementation and checking artifacts
-and test them on system images. They emphasize this testing because
-errors in hardening instructions or checks can affect both security and
-system functionality [@stockle2022scapolite].
-
-Scapolite is related to this project through its emphasis on validating
-hardening guidance and its effects. The focus differs: Scapolite’s
-pipeline tests the implementation and validation artifacts are generated
-from a guide, while this project extends the report workflow to
-interpret scan results alongside separately collected evidence of system
-behavior. This is a comparison of emphasis, not a claim that Scapolite
-cannot produce contextual reports.
 
 # Experimental Methodology
 
@@ -418,13 +360,12 @@ metadata established which target the evidence came from.
 
 | Item                  | Recorded details                                                                                                                                                                                                                                                                   |
 |---                    |---                                                                                                                                                                                                                                                                                 |
-| Target                | Ubuntu Server 24.04.5 LTS; kernel `6.8.0-147-generic` was recorded on baseline VM `scap-b`. The notes I found don’t independently confirm the kernel on the primary experiment VM, `scap-exp01`.                                                                                   |
-| Scanner and content   | OpenSCAP 1.3.9; ComplianceAsCode content 0.1.82; CIS Ubuntu 24.04 Level 1 Server profile (`xccdf_org.ssgproject.content _profile_cis_level1_server`).                                                                                                                               |
+| Target                | Ubuntu Server 24.04.5 LTS; kernel `6.8.0-147-generic` was recorded on baseline VM `scap-b`.                                                                                                                                                                                        |
+| Scanner and content   | OpenSCAP 1.3.9; ComplianceAsCode content 0.1.82; CIS Ubuntu 24.04 Level 1 Server profile (`xccdf_org.ssgproject.content _profile_cis_level1_server`).                                                                                                                              |
 | Attacker              | Parrot Security 7.4 workstation used for the SSH tests.                                                                                                                                                                                                                            |
-| VM state              | Primary run: Proxmox VM 100, `scap-exp01`, with snapshot `exp01-pre` recorded. The baseline notes identify VM 200, `scap-b`, snapshot `b00-clean-os`. Snapshots provided a recovery point; the primary run’s recovery procedure was not tested.                                    |
+| VM state              | Primary run: Proxmox VM 100, `scap-exp01`, with snapshot `exp01-pre` recorded. The baseline notes identify VM 200, `scap-b`, snapshot `b00-clean-os`.                                                                                                                              |
 | Target identification | For the primary run, clones shared the `cis-test` account and IP `10.10.20.136`, so IP alone was insufficient. The run was identified using hostname `scap-exp01`, VM/snapshot notes, and scan metadata. Older notes record `10.10.20.198`; keep that address tied to its own run. |
-| VM/network specs      | Baseline VM `scap-b`: 2 vCPU, 4 GB RAM, 64 GB disk. I found no confirmed Proxmox version, VM 100 resource record, or virtual bridge/VLAN details. The lab notebook’s other resource figures are marked as planned values, so I left them out.                                      |
-
+| VM/network specs      | Baseline VM `scap-b`: 2 vCPU, 4 GB RAM, 64 GB disk.                                                                                                                                                                                                                                |
 : Laboratory Environment {.float}
 
 ## Prepared Baseline
@@ -470,10 +411,29 @@ root-login experiment failed.
 
 ## Architecture and Data Flow
 
-The prototype system is an evidence layer around OpenSCAP, not a
-replacement scanner.
+The prototype extends the OpenSCAP report-rendering path while retaining
+the scanner’s original XCCDF results. The report receives the XCCDF
+results and separate XML inputs for curated rule guidance,
+phase-specific assessment data, ATT&CK context, ATT&CK technique
+details, and reviewed rule-specific associations. Curated guidance is
+selected using the benchmark identifier, content version, and rule
+identifier. ATT&CK entries are associated with the XCCDF rule and
+include control-reference resolution and candidate techniques derived
+through NIST SP 800-53 Rev. 4 mappings. Separately reviewed associations
+can add rule-specific rationale and limitations, with technique
+descriptions supplied by the ATT&CK catalog.
 
-![System Architecture Overview](charts/td.png)
+At render time, the XSLT templates combine these inputs with the
+selected scan phase to produce the HTML report. The assessment template
+checks that its phase and metadata match the XCCDF result before
+presenting a narrative; missing or inconsistent input produces an
+indeterminate assessment. The ATT&CK context stays explanatory:
+candidate associations do not prove exploitability or mitigation, and
+the same mapping may appear in both pre- and post-change reports even as
+the evidence-based assessment changes.
+
+![Overall Architecture of the proposed OpenSCAP report-enrichment
+prototype.](whitepaper/img/overall-prototype-architecture.png)
 
 The system uses three kinds of input, each with a different role:
 
@@ -563,7 +523,9 @@ This stage enriches the interpretation of the OpenSCAP result, but it
 does not change the scan or determine whether the target is compliant.
 The added context is curated reference material, not a new observation
 about the host. The report therefore keeps the scan result distinct from
-the explanatory material.
+the explanatory material. The report displays the ATT&CK reference and its
+review status from the curated context entry.That status describes the
+mapping's review state, not the host's compliance result.
 
 The template matches context using the benchmark ID, version, and rule
 ID, then renders the review status and curated guidance.
@@ -602,9 +564,15 @@ For example, in EXP-01, the report can show the effective
 `PermitRootLogin` value alongside the rule's scan result and the
 access-test evidence for that phase.
 
-Before explaining a pass or fail, the template checks whether the
-captured configuration agrees with the scan result. If they conflict, it
-reports the cause as "indeterminate" rather than guessing.
+The assessment layer adds a rule-level explanation to the native XCCDF
+result. For each report phase, the renderer receives the scan result and
+a separate assessment XML document. Before using the assessment data, it
+checks that the phase, TestResult identifier, scan timestamps, target,
+profile, and selected rule result match the XCCDF input. If required
+data is missing or those values conflict, the report presents the
+assessment as indeterminate rather than attaching uncertain evidence to
+the finding. These checks help prevent phase or scan mix-ups; they do
+not independently authenticate how the evidence was collected.
 
 ```xslt
 <xsl:when test="
@@ -635,6 +603,24 @@ identifies the assessment as indeterminate. Where the experiment did not
 capture a detail, the report says so instead of inferring it from a
 pass/fail result.
 
+For the SSH root-login rule, the report uses the captured effective
+PermitRootLogin setting to explain how the configuration relates to the
+scan result. It reports related controls, such as SSH drop-in file
+permissions, as separate context rather than folding them into the
+root-login verdict. The report then summarizes the finding, its security
+relevance, and possible remediation, with supporting references and
+evidence. The native OpenSCAP result remains visible alongside this
+added explanation.
+
+The SSH access tests and the named-account-and-sudo checks are
+experimental evidence for interpreting the change’s observed effects.
+Keep them distinct from the scanner’s compliance result. In particular,
+don’t say the current renderer independently ran or verified those tests
+unless its assessment input actually parses their records. The
+assessment is bounded decision support: it does not by itself prove
+exploitability, attack prevention, or preservation of untested
+functionality.
+
 | Report iteration  | Added content                                                                                                                                                                                   | Contribution                                                                                                                                           |
 |---                |---                                                                                                                                                                                              |---                                                                                                                                                     |
 | Default OpenSCAP  | XCCDF rule results and check details in the generated HTML report.                                                                                                                              | Preserves the scan’s findings, but leaves their broader security and operational meaning to the reader.                                                |
@@ -642,6 +628,177 @@ pass/fail result.
 | Assessment report | Phase-specific experiment evidence linked to the scan: reason for the result, observed configuration, security or functional observations where captured summary, and supporting documentation. | Shows how the finding relates to the tested system state before or after remediation. Missing or inconsistent evidence is identified as indeterminate. |
 
 : Progress from Default Report to Enriched Assessment Report {.float}
+
+## Mitre ATT&CK Integration
+
+The prototype also associates selected benchmark rules with curated
+MITRE ATT\&CK context. The association is supplied as enrichment
+metadata and matched to a rule using the benchmark identifier, content
+version, and rule identifier. OpenSCAP does not generate this mapping,
+and the report presents it as explanatory context rather than as a
+scanner finding or evidence that an attack occurred.
+
+For the SSH example, the root-login control is associated with ATT\&CK
+technique T1078.003, Valid Accounts: Local Accounts. This is an
+author-curated relationship: the experiment tests whether a party with
+an already authorized root key can obtain a direct root session. Before
+the change, the test succeeds; afterward, it is denied. The report's
+assessment can therefore describe the observed change in that access
+path while retaining the ATT\&CK context in both reports.
+
+The mapping does not mean that disabling direct root SSH eliminates
+abuse of valid local accounts. ATT\&CK's technique covers a broader set
+of behaviors, and this experiment tests only the specified SSH path. The
+mapping is not an official CIS-to-ATT\&CK mapping, an attack detection,
+or a measure of risk reduction. Cite the ATT\&CK technique source where
+you introduce the mapping.
+
+For sshd_disable_root_login experiment, the enrichment metadata
+associates the rule with MITRE ATT&CK technique T1078.003, Valid
+Accounts: Local Accounts [@mitre-t1078-003]. This association is curated
+context; it is not a mapping produced by OpenSCAP. In the prepared
+baseline, the effective SSH setting was PermitRootLogin
+without-password, and the test workstation obtained a root session using
+its authorized key. After the intervention set PermitRootLogin no,
+OpenSCAP reported the rule as passing, the root SSH attempt was denied,
+and named-account login followed by sudo remained available. The report
+therefore describes the tested direct-root SSH path as blocked after the
+change. It retains the ATT&CK reference in both reports because the
+technique covers broader behavior than this one path.
+
+| Report input                             | Before                         | After                                                           |
+|---                                       |---                             |---                                                              |
+| OpenSCAP rule `sshd_disable _root_login` | Fail                           | Pass                                                            |
+| Effective `PermitRootLogin`              | `without-password`             | `no`                                                            |
+| Root SSH test                            | Successful root session        | Authentication denied                                           |
+| Named-account login and sudo             | Verified                       | Verified                                                        |
+| ATT&CK context                           | T1078.003, curated association | Same association; interpretation reflects the new test evidence |
+:Curated ATT&CK context {.float}
+
+### Data Ingestion and Preprocessing
+
+The integration of MITRE ATT&CK into the reporting prototype required a
+mechanism for acquiring, extracting, and organizing adversarial
+technique information in a format compatible with the existing XSLT
+reporting architecture. The Enterprise ATT&CK dataset is distributed in
+Structured Threat Information Expression (STIX) JSON format, containing
+technique definitions, relationships, and other security-related objects
+[@mitreattack_stix_data]. Although this representation is suitable for
+exchanging threat intelligence, directly processing the complete dataset
+during report generation would introduce unnecessary complexity and
+computational overhead.
+
+A preprocessing mechanism was therefore implemented in Perl using the
+`JSON::PP` and `XML::LibXML` libraries. The first preprocessing script,
+`build-catalog.pl`, extracts attack-pattern objects from the Enterprise
+ATT&CK dataset and excludes revoked and deprecated techniques. Relevant
+attributes, including technique identifiers, STIX identifiers, names,
+descriptions, tactics, supported platforms, and documentation URLs, are
+extracted and organized into a structured XML catalog. This catalog
+provides a centralized representation of active ATT&CK techniques that
+can be queried directly through XPath expressions during report
+generation.
+
+Since the evaluated XCCDF content does not provide direct ATT&CK
+technique references, an intermediate mapping mechanism was required.
+The Center for Threat-Informed Defense (CTID) mapping dataset for NIST
+SP 800-53 Revision 4 was selected to establish indirect associations
+between XCCDF rules and ATT&CK techniques [@citd_nist_mapping_methodology].
+
+A second preprocessing script, `build-mappings.pl`, extracts security
+control definitions and mitigation relationships from the CTID dataset.
+Because the mapping dataset corresponds to ATT&CK version 12.1, while
+the technique catalog was generated from version 20.1, historical
+technique identities must be reconciled against the newer dataset. Each
+historical association is evaluated against the active technique catalog
+using both the external ATT&CK technique identifier and the underlying
+STIX identifier. Associations that cannot be resolved to active
+techniques are excluded.
+
+The resulting control-mapping XML document preserves the NIST control
+identifiers, associated ATT&CK technique identifiers, and original
+relationship identifiers. Retaining this information provides
+traceability between automatically derived associations and their
+underlying mapping sources.
+
+By separating dataset preprocessing from report generation, the
+prototype avoids repeatedly processing the original STIX datasets. The
+generated XML catalogs can be reused across multiple compliance
+assessments and regenerated independently when updated datasets become
+available. This approach also maintains compatibility with the existing
+XML-based reporting architecture without requiring modifications to the
+OpenSCAP scanning engine.
+
+### XML Normalization
+
+The initial implementation of the automated rule-resolution mechanism
+generated a self-contained XML document in which each rule-specific
+candidate association included ATT&CK technique metadata. Although this
+simplified the retrieval of contextual information during report
+generation, it introduced considerable redundancy. Individual ATT&CK
+techniques frequently appeared as candidates for multiple XCCDF rules,
+resulting in repeated storage of identical technique information
+throughout the generated document.
+
+To address this limitation, the XML architecture was normalized by
+separating technique metadata from rule-specific association data. Under
+the revised architecture, the ATT&CK catalog serves as the authoritative
+source of technique information, while the rule-context XML document
+stores technique identifiers, resolved control references,
+control-overlap scores, and mapping provenance.
+
+During report generation, the XSLT stylesheet retrieves a candidate's
+technique identifier from the rule-context document and uses it to
+locate the corresponding technique definition within the ATT&CK catalog.
+Technique names, descriptions, and documentation references are
+therefore resolved dynamically rather than duplicated within each
+rule-specific association.
+
+This separation also accommodates manually reviewed technique
+associations without requiring a separate copy of the underlying
+technique metadata. Reviewed associations retain only the technique
+identifier, rule-specific rationale, and relevant limitations, while
+descriptive information is retrieved from the shared catalog.
+
+The normalized architecture reduces data redundancy and separates
+externally maintained technique information from locally generated
+contextual associations. It also improves maintainability by providing a
+single location for technique metadata and allowing the individual
+components of the preprocessing and reporting pipeline to be updated
+independently, subject to version compatibility.
+
+The effects of this architectural refinement on storage requirements and
+observed rule-resolution execution time are examined in the Evaluation
+and Results section.
+
+![XML Normalization Performance](whitepaper/img/xml-norm.png)
+
+The ATT&CK extension prepares and joins three kinds of data: OpenSCAP
+rule references, ATT&CK technique data, and control-to-technique
+mappings. The technique catalog is built from MITRE’s Enterprise ATT&CK
+STIX 2.1 data and retains identifiers, names, tactics, descriptions,
+links, and release information for report generation.
+
+For each XCCDF rule, the resolution process reads its NIST SP 800-53
+references. Where necessary, it resolves a reference through its parent
+control, then uses the available CTID NIST-to-ATT&CK mappings to
+identify candidate techniques. The generated rule context retains the
+control-resolution method and the controls supporting each candidate.
+This uses published control mappings as a bridge; it does not mean that
+ATT&CK techniques are inferred from the host’s scan results. CTID
+describes its mappings as a way to relate controls to ATT&CK techniques,
+while cautioning that a mapping alone does not measure control
+effectiveness.
+
+The report stylesheet joins this context to the matching XCCDF rule and
+the local ATT&CK catalog. It displays automatically derived candidates
+separately from reviewed, rule-specific associations, including their
+rationale and limitations. In the SSH example, the report shows reviewed
+association T1021.004 [@mitre_t1021_004]. The association adds threat context to the
+finding; it does not establish that the technique is exploitable on the
+assessed host or that the control prevents it. The OpenSCAP result
+remains the scan result, and the association’s review status describes
+the mapping’s review state.
 
 ## Integration and Rule-Specific Handling
 
@@ -680,17 +837,7 @@ test evidence. If per-file permissions were not captured, the report
 says that those details are unavailable instead of inferring them from
 the rule status.
 
-[maybe put the following in the experiments section]
-For EXP-03, the assessment template dispatches the
-`file_permissions_cron_d` rule to a separate cron-specific template.
-That template checks the assessment metadata against the scan's
-benchmark, version, phase, target, profile, timestamp, and rule result.
-It then renders the recorded directory mode, observed security effect,
-functional verification, related rule results, decision guidance, and
-evidence references. The report also qualifies those observations: for
-example, a heartbeat or service check provides evidence about that
-tested function, but does not prove that every scheduled job behaved
-correctly.
+![Summarizes how ATT&CK context is resolved and incorporated into the report.](whitepaper/img/attack-context-resolution.png)
 
 ## Testing reporting logic
 
@@ -707,6 +854,9 @@ The tests passed in development and were rerun on the workstation,
 where the output reported
 `Ran 8 tests ... OK.`.
 
+![Enhanced narrative report output](whitepaper/img/shot1.png)
+
+![continued](whitepaper/img/shot2.png)
 
 ## Implementation and Validation Limitations
 
@@ -734,11 +884,10 @@ control’s association with a vulnerability or threat does not establish
 that the host has a particular CVE.
 
 The assessment logic contains cases for the rules and experiments
-implemented so far, including SSH settings and the cron directory
-permission experiment. These cases can connect a rule result to details
-that matter for that experiment, such as an effective SSH setting or a
-recorded directory mode. They do not provide a universal explanation for
-every XCCDF rule.
+implemented so far for the SSH settings. These cases can connect a rule
+result to details that matter for that experiment, such as an effective
+SSH setting or a recorded directory mode. They do not provide a
+universal explanation for every XCCDF rule.
 
 Adding another control may require more than adding text to the report.
 The experiment must capture suitable evidence, represent it in the
@@ -749,10 +898,7 @@ tailored assessment.
 
 A result is only as informative as the evidence captured for its phase.
 For example, the SSH assessment can relate `PermitRootLogin` to the scan
-result and display the access tests that were recorded. A service or
-heartbeat check in the cron experiment supports a statement about that
-tested behavior; it does not show that every scheduled task ran
-correctly or that all workloads were unaffected.
+result and display the access tests that were recorded.
 
 Evidence is also time- and environment-specific. A scan and a
 configuration capture made at different times may reflect different
@@ -942,107 +1088,35 @@ to keep the root login restriction where user account administration
 meets the host's requirements, and separately review automation that
 relies on direct root SSH.
 
+### Evaluation of XML Normalization
 
-## Second System Experiment: Nginx Service Availability and Exposure
+The original and normalized XML architectures were evaluated by
+executing the automated rule-resolution mechanism against the complete
+Ubuntu 24.04 LTS security content datastream, containing 648 distinct
+XCCDF rules. Both implementations generated a total of 60,122 candidate
+associations.
 
-The second experiment, named `EXP-02`, was intended to examine two
-related but different CIS checks: whether nginx is installed, and
-whether its service is enabled or running. The point was to distinguish
-software presence from service operation, while checking what disabling
-nginx does to a legitimate web request.
+The original implementation produced approximately 116 MiB of
+rule-context XML data, whereas the normalized implementation reduced
+this requirement to approximately 15 MiB, representing an estimated
+reduction of 87.1%. The observed execution time also decreased from
+12.111 seconds to 3.006 seconds, representing a reduction of
+approximately 75.2%.
 
-The baseline machine was cloned from the same control as the EXP-01. The
-second experiment had nginx 1.24.0 installed from the default ubuntu
-repository, and created a test page at /var/www/html/exp02.txt  with the
-expected text "exp02-baseline-v1". Before the intervention, a request
-returned HTTP 200 and the page checksum was recorded.
+These results suggest that separating technique metadata from
+rule-specific associations reduces both storage requirements and the
+computational overhead associated with generating redundant XML
+elements. Furthermore, subsequent report-generation tests confirmed that
+technique names and documentation URLs remained available through
+dynamic catalog lookups.
 
-The nginx experiment seeks to separates three states that are easy to
-conflate:
-
-1. *Package installed*: nginx files are present.
-2. *Service Enabled*: systemd is configured to start nginx automatically.
-3. *Service active and reachable*: nginx is running and the test client
-   can reach the web page.
-
-The benchmark rules address separate parts of the whole:
-`package_nginx_removed` checks package presence, while
-`service_nginx_disabled` concerns the service. Both belong to the
-benchmark's "web server services are not in use" control
-[@complianceascode-ubuntu2404].
-
-The baseline scan reported both rules as failing:
-
-- `package_nginx_removed:` nginx was installed.
-- `service_nginx_disabled`: nginx was enabled and running.
-
-These findings identify configuration states and do no establish the
-possibility of an attacker exploiting nginx. The HTTP check adds evidence
-that the test page was being served from the test client's position.
-
-The recorded intervention was to disable nginx with `systemctl disable
-nginx`. The service was later confirmed inactive and disabled. The
-package remained installed, so this condition tested service
-disablement, not package removal. The CIS content's suggested remediation
-for the service rule uses `systemctl mask --now nginx.service`.
-
-The pre-intervention test included an HTTP request to test the nginx
-service, which resulted in an HTTP 200 response.
-
-
-| Condition                          | Package Rule     | Service Rule                                  | Functional Check                           |
-|---                                 |---               |---                                            |---                                         |
-| nginx serving test page            | fail             | fail                                          | HTTP 200 with expected content             |
-| service disabled, package retained | expected to fail | expected to pass if requred state was reached | repeat same HTTP request and record result |
-| package removed                    | expected to pass | exptected to pass if service is absent        | repeat same request, record response       |
-
-:test {.float}
-
-The complete paired scan and post-intervention HTTP record still need to
-be assembled, so the above will be treated as an observation, not a
-claim for a measured HTTP failure or scan pass.
-
-## System experiment 3: cron directory permissions
-
-The third experiment, named "EXP-03" is a permissions change to
-/etc/cron.d, followed by a check that a scheduled heartbeat job ran. It
-ran on a cloned VM similar to the former experiments with changes only
-to cron. The baseline /etc/cron.d was recorded as mode 0755, owned by
-root:root. The experiment changed the directory to 0700, which leaves
-the owner and root with read, write and execute permissions, while group
-and other users lose access to list or traverse. A user named
-'exp03-probe' was created to test listing and reading the heartbeat job
-before and after the change.
-
-After the permission change, the cron restart returned exit code 0 and
-the service was reported active. The heartbeat log contains entries at
-one-minute intervals through 21:54:01 UTC; the log was read at 21:54:25
-UTC. This supports the conclusion that the measured heartbeat continued
-during the observed period, including after the cron restart. It doesn't
-prove that other scheduled jobs on the system continued to work or that
-the permission change is safe for every cron workload.
-
-The targeted rule `file_permissions_cron_d` from the OpenSCAP scan
-changed from fail before the intervention to pass in the first post-scan
-and the repeat post-scan. The scan exit codes were 2 before and 0 for
-both post-scans. Each result file contains 648 entries: one evaluated
-rule and 647 marked `notselected`.
-
-Evidence also showed that the exp03-user could list and read the
-heartbeat job before the change, but not after. Appending to the job
-with `cat '' >> /etc/cron.d/file` was denied both before and after.
-Administrator reading succeeded and the heartbeat continued both before
-and after cron restarted successfully.
-
-The change restricts group and other users from reading or traversing
-/etc/cron.d, but mode 0755 from before intervention already denied them
-write access. Therefore, the change does not by itself demonstrate that
-an unprivileged user was prevented from modifying cron jobs; the
-recorded modes indicate that they lacked that write permission
-beforehand.
-
-After tightening access to the cron configuration directory, the
-observed scheduled task kept running through the test window.
+Although both implementations generated an identical number of candidate
+associations, complete identifier-level equivalence was not
+independently established. Additionally, the recorded execution times
+represent individual observations rather than repeated measurements
+under controlled benchmarking conditions. The results should therefore
+be interpreted as evidence of an architectural improvement within the
+evaluated environment rather than a generalized performance guarantee.
 
 # Discussion
 
@@ -1135,165 +1209,100 @@ independent review. Accordingly, the results support feasibility of the
 evidence-linked reporting approach within this bounded case, not general
 effectiveness or improved operational outcomes.
 
+# Related Work
+
+## SCAP Assessment and Reporting
+
+OpenSCAP provides the assessment and reporting foundation for this
+project. Its command-line tool evaluates SCAP content against a selected
+XCCDF profile and can save the results as an ARF record. It can also
+generate a human-readable HTML report during the scan or later from
+saved XCCDF or ARF results. When the content includes remediation data,
+OpenSCAP can generate scripts or Ansible playbooks for selected rules
+[@openscap-manual].
+
+This project builds on the workflow by extending report generation while
+preserving the native OpenSCAP result. It adds curated rule context and
+an assessment based on separately collected configuration, access-test,
+and administrative-function evidence. The extension therefore adds an
+evidence-linked interpretation alongside the scan result; it does not
+replace the scanner’s evaluation.
+
+## Context in Configuration-Assessment Tools
+
+Configuration-assessment tools often provide explanatory material
+alongside a compliance result. CIS-CAT Pro’s HTML report can include a
+recommendation’s description, rationale, remediation, references, the
+collected state of the target, and the expected conditions for passing.
+Its “Impact” field describes adverse consequences that may occur when a
+recommendation is implemented [@cis-cat-html-report].
+
+Wazuh’s Security Configuration Assessment (SCA) also supports
+contextualized checks. Its check definitions can include a description,
+rationale, remediation, and compliance mappings, including MITRE ATT&CK
+mappings in the documented example. Wazuh reports check states such as
+passed, failed, and not applicable; for a check that cannot be
+evaluated, it can provide a reason [@wazuh-sca-how-it-works].
+
+Rule explanations, remediation guidance, impact descriptions, and
+framework mappings are already established features of assessment tools,
+shown in these examples . The distinction in this project is its use of
+separately collected, host-specific behavioral evidence alongside the
+scan result: for example, testing whether the SSH access path was denied
+and whether the required administrative workflow remained available
+after the change. This is a comparison of the documented capabilities
+relevant to the project, not a comprehensive evaluation of either
+product.
+
+## Testing Hardening Guidance
+
+Scapolite addresses the quality and maintenance of
+security-configuration guides. Its authors describe guides that store
+machine-readable implementation and validation information, with
+automated pipelines that generate implementation and checking artifacts
+and test them on system images. They emphasize this testing because
+errors in hardening instructions or checks can affect both security and
+system functionality [@stockle2022scapolite].
+
+Scapolite is related to this project through its emphasis on validating
+hardening guidance and its effects. The focus differs: Scapolite’s
+pipeline tests the implementation and validation artifacts are generated
+from a guide, while this project extends the report workflow to
+interpret scan results alongside separately collected evidence of system
+behavior. This is a comparison of emphasis, not a claim that Scapolite
+cannot produce contextual reports.
+
+
+
 # Conclusion and Future Work
 
 This project examined whether an enriched OpenSCAP report could explain
-selected configuration findings and update its assessment when evidence
-about access paths, related controls, and required functionality
-changes. The prototype demonstrated the feasibility of the solution
-within the evaluated SSH scenario. In the November 17th experiment
-EXP-01, the tested root SSH path changed from successful to denied after
-root restriction, while account login followed by sudo remained
-available. The earlier run also showed why an assessment should retain
-related context: a permissions result can change independently of the
-primary root login result.
+a configuration finding and update its assessment in light of related
+controls, changes in access, and required functionality. The prototype
+provides a bounded affirmative answer and demonstrated the feasibility
+of the solution within the evaluated SSH scenario. It preserves
+OpenSCAP's native results while appending rule-specific explanation,
+related control context, supporting evidence, and a qualified
+assessment. Comparing reports generated from the prepared pre- and post-
+change evidence makes the effect of the intervention more clear than
+pass/fail alone.
 
-These results support a bounded conclusion. A report that combines the
-native scan result with saved configuration and behavior evidence can
-describe the measured security and functionality changes more
-specifically than a pass/fail transition alone. The evaluation does not
-establish that all attack paths were prevented, that other workloads
-would remain functional, or that administrators make better decisions
-with the enriched report. It uses a small and intentionally seleted
-implementation behavior rather than security outcomes. The project
-therefore demonstrates a reporting approach and laboratory method, not a
-general measure of risk or proof that remediation is operationally safe
-in every environment.
+EXP-01 demonstrates the value and limits of the reporting. After
+`PermitRootLogin no` was applied, the root-login rule changed from fail to
+pass, and the controlled direct-root SSH test changed from successful to
+denied. Named-account login and sudo remained available in the tested
+workflow. The earlier EXP-01 run also shows why a report should retain
+related-control context: an improvement in the primary rule can coincide
+with a problem in permissions that needs separate attention. These results
+support the restriction for the workflow tested; they do not establish
+that every administrative or automated workflow will continue to
+function.
 
-Future work should first complete and document reproduction of the
-reporting implementation from a clean checkout, including the integrated
-source revision and visual verification of the generated reports and
-evidence links. The SSH demonstration should then be repeated using
-explicitly identified snapshots and consistent evidence collection, so
-that scan results, effective configuration, and behavioral tests can be
-attributed to each condition with greater confidence.
-
-The method can next be evaluated with additional scenarios, including
-the reported nginx and cron observations. Each scenario should define
-its security and functionality measurements before intervention, and
-should distinguish a whole-profile comparison from a test designed to
-isolate one control. Evidence handling should also be extended to detect
-stale, conflicting, or incorrectly associated records, and to capture
-connection-specific configuration where relevant.
-
-Broader rule coverage will require further curated explanations and
-independent review of the threat relationships, prerequisites, and
-limitations. Finally, determining whether the enriched reports improve
-administrator understanding or decisions requires a comparative user
-evaluation. Until such a study is conducted, the prototype should be
-described as evidence-linked decision support, without claiming measured
-improvements in administrator outcomes.
-
-# Appendix
-
-# Appendix A. Experimental Environment and Evidence
-
-## A.1 Test environment
-
-Experiments were conducted on Ubuntu Server 24.04 virtual machines
-managed with Proxmox VE. The target system reported Ubuntu 24.04.5 LTS
-and kernel 6.8.0-147. Scans used OpenSCAP 1.3.9 with ComplianceAsCode
-content 0.1.82, the `ssg-ubuntu2404-ds.xml` data stream, and the CIS
-Ubuntu 24.04 Level 1 Server profile
-(`xccdf_org.ssgproject.content_profile_cis_
-level1_server`). Parrot
-Security 7.4 was used as the external test workstation for the SSH
-experiment.
-
-Proxmox snapshots provided rollback points between experiment phases.
-The lab also used cloned virtual machines that shared the `cis-test`
-account and private IP address. Consequently, IP address alone was not
-treated as proof of target identity; run notes, hostname output, VM and
-snapshot selection, and scan metadata were used together. These
-snapshots and clones supported controlled state changes but do not
-constitute independent experimental trials.
-
-## A.2 Experiment observations
-
-| Experiment and phase| Configuration or scan evidence|Functional evidence|
-|---       |---                                                                                                                                                                                                                                                                               |---                                                                                                                                                                                                                        |
-| EXP-01 historical, pre          | sshd_disable _root_login: fail; file_permissions _sshd_drop_in_config: pass                                                                                                                                                                                                      | Historical access-test records are insufficient to establish comparable pre/post authentication outcomes.                                                                                                                 |
-| EXP-01 historical, initial post | Root-login rule: pass; drop-in permissions rule: fail                                                                                                                                                                                                                            | The new SSH drop-in was recorded as mode `0644`.                                                                                                                                                                          |
-| EXP-01 historical, follow-up    | Root-login rule: pass; drop-in permissions rule: pass                                                                                                                                                                                                                            | The drop-in permission was corrected to `0600`.                                                                                                                                                                           |
-| EXP-01 demonstration, pre       | Effective `PermitRootLogin without-password`; root-login rule: fail; drop-in permissions rule: pass                                                                                                                                                                              | Controlled root SSH succeeded with exit status 0. Named-account login and `sudo` succeeded.                                                                                                                               |
-| EXP-01 demonstration, post      | Effective `PermitRootLogin no`; root-login rule: pass; drop-in permissions rule: pass                                                                                                                                                                                            | Controlled root SSH was denied with exit status 255. Named-account login and `sudo` still succeeded. The full-profile scan exited 2 in both phases; selected strong-cipher, key-exchange, and MAC checks remained failed. |
-| EXP-02 nginx                    | Nginx packages remained installed. After `systemctl disable nginx`, the service was observed inactive and no Nginx listener was observed. **Insert exact saved pre/post scan results for `package_nginx_removed` and `service_nginx_disabled` after checking the result files.** | Before the intervention, the test page returned HTTP 200 with body `exp02-baseline-v1`.                                                                                                                                   |
-| EXP-03 cron directory           | `/etc/cron.d` changed from mode `0755` to `0700`; the recorded heartbeat-file hash was unchanged. **Insert the exact cron-directory rule result from the saved OpenSCAP results.**                                                                                               | Cron restart returned 0, the service remained active, and heartbeat entries continued at roughly one-minute intervals through 21:54 UTC.                                                                                  |
-
-: Experiments and their Evidence {.float}
-
-The EXP-01 demonstration used
-`/etc/ssh/sshd_config.d/00-exp01-demo.conf`, owned by root with mode
-`0600`, containing `PermitRootLogin no`. The intervention record reports
-that SSH configuration was validated and the service reloaded.
-
-## A.3 Evidence and reproduction index
-
-The experiment evidence archive contains the phase-specific scan
-results, effective SSH settings, root-login and named-account test
-output, intervention record, and generated reports. The EXP-01
-assessment package includes:
-
-- `evidence/pre/results.xml` and `evidence/post/results.xml`
-- `evidence/pre/sshd-effective.txt` and `evidence/post/sshd-effective.txt`
-- Each phase’s root-login and administrator-login logs and exit-status files
-- `evidence/intervention.log` and `evidence/post/drop-in-permissions.txt`
-- `reports/assessment.xml`, `reports/pre-assessed.html`, and `reports/post-assessed.html`
-
-From the extracted EXP-01 package, the report and software checks can be
-reproduced with:
-
-```sh
-python3 tools/build_assessment.py \
- evidence reports --xsl xsl/xccdf-report.xsl
-
-python3 tools/test_assessment.py
-```
+The contribution therefore is an evidence-linked reporting method
+demonstrated on a selected SSH scenario. The report helps readers
+connect a scanner result to recorded configuration and test evidence
+while keeping uncertainty transparent. Further evaluation across additional
+controls and workloads is needed to determine how well the method
+generalizes.
 
 # References
-
-Center for Internet Security. HTML Report: CIS-CAT Pro
-Assessor v4 Guide. https://ciscat-assessor.docs.cisecuri
-ty.org/en/latest/ReportHTML/. Accessed: 2026-12-04.
-
-ComplianceAsCode Project. Guide to the secure configuration
-of ubuntu 24.04: Cis level 1 server. URL
-https://complianceascode.github.io/content-pages/
-guides/ssg-ubuntu2404-guide-cis_level1_server.html.
-Content release v0.1.82; profile aligned with CIS Benchmark
-v1.0.0.
-
-MITRE. Valid accounts: Local accounts, t1078.003.
-MITRE ATT&CK. URL https://attack.mitre.org/t
-echniques/T1078/003/.
-
-National Institute of Standards and Technology. Specification
-for the extensible configuration checklist description
-format (xccdf) version 1.2. NISTIR 7275 Rev. 4,
-NIST, 2011.
-
-National Institute of Standards and Technology. The technical
-specification for the security content automation
-protocol (scap): Scap version 1.3. Special Publication
-800-126 Rev. 3, NIST, 2018.
-
-OpenSCAP Project. OpenSCAP User Manual. Open-
-SCAP Project. URL https://static.open-scap.org/o
-penscap-1.3/oscap_user_manual.html. Version 1.3.x.
-
-Patrick Stöckle, Ionut Pruteanu, Bernd Grobauer, and
-Alexander Pretschner. Hardening with scapolite: a
-devops-based approach for improved authoring and testing
-of security-configuration guides in large-scale organizations.
-In Proceedings of the 12th ACM Conference on
-Data and Application Security and Privacy. ACM, 2022.
-doi: 10.1145/3508398.3511525.
-
-Wazuh. How SCA works: Security Configuration Assessment.
-https://documentation.wazuh.com/current/usermanual/
-capabilities/sec-config-assessment/how-itworks.
-html. Accessed: 2026-12-04.
-
-World Wide Web Consortium. Xsl transformations (xslt)
-version 1.0. W3C Recommendation, 1999. URL https:
-//www.w3.org/TR/xslt-10/.

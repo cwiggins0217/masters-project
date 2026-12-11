@@ -1,60 +1,62 @@
-This is BibTeX, Version 0.99e (TeX Live 2026/Arch Linux)
+This is BibTeX, Version 0.99e (TeX Live 2026/Debian)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: whitepaper.aux
 The style file: IEEEtranN.bst
-Reallocated singl_function (elt_size=8) to 100 items from 50.
-Reallocated singl_function (elt_size=8) to 100 items from 50.
-Reallocated singl_function (elt_size=8) to 100 items from 50.
-Reallocated wiz_functions (elt_size=8) to 6000 items from 3000.
-Reallocated singl_function (elt_size=8) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
 Database file #1: references.bib
+Warning--I didn't find a database entry for "citd_nist_mapping_methodology"
 -- IEEEtranN.bst version 1.14 (2015/08/26) by Michael Shell.
 -- http://www.michaelshell.org/tex/ieeetran/bibtex/
 -- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
 ** Natbib version - not for normal IEEE work.
-Reallocated glb_str_ptr (elt_size=8) to 20 items from 10.
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
 Reallocated global_strs (elt_size=200001) to 20 items from 10.
-Reallocated glb_str_end (elt_size=8) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
 
 Done.
-You've used 9 entries,
+You've used 11 entries,
             4855 wiz_defined-function locations,
-            994 strings with 9877 characters,
-and the built_in function-call counts, 4874 in all, are:
-= -- 458
-> -- 86
-< -- 10
-+ -- 45
-- -- 24
-* -- 226
-:= -- 877
-add.period$ -- 18
-call.type$ -- 9
-change.case$ -- 21
-chr.to.int$ -- 9
-cite$ -- 9
-duplicate$ -- 363
-empty$ -- 386
-format.name$ -- 34
-if$ -- 1028
-int.to.chr$ -- 1
-int.to.str$ -- 10
-missing$ -- 75
-newline$ -- 59
-num.names$ -- 27
-pop$ -- 222
+            1003 strings with 10140 characters,
+and the built_in function-call counts, 5868 in all, are:
+= -- 554
+> -- 100
+< -- 12
++ -- 54
+- -- 28
+* -- 266
+:= -- 1046
+add.period$ -- 22
+call.type$ -- 11
+change.case$ -- 27
+chr.to.int$ -- 10
+cite$ -- 11
+duplicate$ -- 441
+empty$ -- 470
+format.name$ -- 40
+if$ -- 1245
+int.to.chr$ -- 2
+int.to.str$ -- 12
+missing$ -- 91
+newline$ -- 65
+num.names$ -- 33
+pop$ -- 276
 preamble$ -- 1
-purify$ -- 9
+purify$ -- 11
 quote$ -- 2
-skip$ -- 353
+skip$ -- 422
 stack$ -- 0
-substring$ -- 34
-swap$ -- 189
+substring$ -- 44
+swap$ -- 229
 text.length$ -- 2
 text.prefix$ -- 0
 top$ -- 6
-type$ -- 138
+type$ -- 168
 warning$ -- 0
-while$ -- 18
+while$ -- 22
 width$ -- 0
-write$ -- 125
+write$ -- 145
+(There was 1 warning)
