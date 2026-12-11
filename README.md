@@ -1326,8 +1326,8 @@ December 10, 2026.
 [8] ComplianceAsCode Project, “Guide to the secure
 configuration of ubuntu 24.04: Cis level 1 server,”
 content release v0.1.82; profile aligned with CIS
-Benchmark v1.0.0. [Online]. Available: https://co
-mplianceascode.github.io/content-pages/guides/ssg-
+Benchmark v1.0.0. [Online]. Available:
+https://complianceascode.github.io/content-pages/guides/ssg-
 ubuntu2404-guide-cis_level1_server.html
 
 [9] Center for Internet Security, “HTML Report: CIS-
