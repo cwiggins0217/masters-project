@@ -1,19 +1,5 @@
----
-title: "Context-aware Assessment of Linux Hardening"
-subtitle: "Enriching OpenSCAP Reports with Security and Functional Impact"
-author: "Christopher Wiggins"
-affiliation: "School of Computing and Informatics, University of Louisiana at Lafayette"
-location: "Lafayette, Louisiana, USA"
-email: "christopher.wiggins1@louisiana.edu"
-date: "2026-12-03"
-bibliography: references.bib
-toc: false
-numbersections: true
-documentclass: IEEEtran
-classoption: conference
-
-abstract: |
-    Modern security compliance scanning software like OpenSCAP identify
+```abstract
+Modern security compliance scanning software like OpenSCAP identify
     benchmark failures but provide limited context for understanding
     their security implications or operational effects. In this paper,
     we propose a prototype method for enriching OpenSCAP reports with
@@ -37,8 +23,7 @@ abstract: |
     approach’s feasibility; it does not establish general
     exploitability, mitigation effectiveness, or administrator
     usability.
----
-
+```
 # Introduction
 
 Effective security hardening of servers and the systems they run is a
