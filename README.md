@@ -1291,3 +1291,59 @@ controls and workloads is needed to determine how well the method
 generalizes.
 
 # References
+
+1] National Institute of Standards and Technology, “The
+technical specification for the security content automa-
+tion protocol (scap): Scap version 1.3,” NIST, Special
+Publication 800-126 Rev. 3, 2018.
+
+[2] OpenSCAP Project, OpenSCAP User Manual,
+OpenSCAP Project, version 1.3.x. [Online].
+Available: https://static.open-scap.org/openscap-
+1.3/oscap_user_manual.html
+
+[3] National Institute of Standards and Technology, “Spec-
+ification for the extensible configuration checklist
+description format (xccdf) version 1.2,” NIST, NISTIR
+7275 Rev. 4, 2011.
+
+[4] World Wide Web Consortium, “Xsl transformations
+(xslt) version 1.0,” W3C Recommendation, 1999.
+[Online]. Available: https://www.w3.org/TR/xslt-10/
+
+[5] MITRE, “Valid accounts: Local accounts, t1078.003,”
+MITRE ATT&CK. [Online]. Available: https://atta
+ck.mitre.org/techniques/T1078/003/
+
+[6] MITRE ATT&CK, “ATT&CK STIX Data,” https:
+//github.com/mitre-attack/attack-stix-data, accessed
+December 10, 2026.
+
+[7] ——, “Remote services: Ssh (t1021.004),” https://
+attack.mitre.org/techniques/T1021/004/, accessed
+December 10, 2026.
+
+[8] ComplianceAsCode Project, “Guide to the secure
+configuration of ubuntu 24.04: Cis level 1 server,”
+content release v0.1.82; profile aligned with CIS
+Benchmark v1.0.0. [Online]. Available: https://co
+mplianceascode.github.io/content-pages/guides/ssg-
+ubuntu2404-guide-cis_level1_server.html
+
+[9] Center for Internet Security, “HTML Report: CIS-
+CAT Pro Assessor v4 Guide,” https://ciscat-asse
+ssor.docs.cisecurity.org/en/latest/ReportHTML/,
+accessed: 2026-12-04.
+
+[10] Wazuh, “How SCA works: Security Configuration
+Assessment,” https://documentation.wazuh.co
+m/current/user-manual/capabilities/sec-conf ig-
+assessment/how-it-works.html, accessed: 2026-12-04.
+
+[11] P. Stöckle, I. Pruteanu, B. Grobauer, and
+A. Pretschner, “Hardening with scapolite: a
+devops-based approach for improved authoring and
+testing of security-configuration guides in large-scale
+organizations,” in Proceedings of the 12th ACM
+Conference on Data and Application Security and
+Privacy. ACM, 2022
