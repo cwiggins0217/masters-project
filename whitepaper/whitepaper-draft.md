@@ -13,7 +13,7 @@ documentclass: IEEEtran
 classoption: conference
 
 abstract: |
-    Security compliance scanning identifies benchmark failures but
+    Modern security compliance scanning identifies benchmark failures but
     provides limited context for understanding their security
     implications or operational effects. This paper presents a prototype
     method for enriching OpenSCAP reports with rule explanations,
@@ -37,14 +37,17 @@ abstract: |
 
 # Introduction
 
-One of the leading problems in the current Information Systems Industry is
-effective security hardening of servers and the systems they run. One of
-the most important aspects of the solution is the scanning, detection
-and remediation of security vulnerabilities. The Security Content Automation
-Protocol (SCAP), developed by the National Institute of Standards and
-Technology (NIST), was created to facilitate this solution, and is an
-attempt to provide a standard that could be used by different products
-to automate security compliance scanning and hardening [@nist-scap13].
+Effective security hardening of servers and the systems they run is a
+critical aspect of a System Administrator's job. The most widely used
+solutions automate the scanning, detection and remediation of security
+vulnerabilities. Current security compliance scanning identifies
+compliance failures but provide limited context for understanding the
+security implications of the failure or operational effects of the
+remediation. The Security Content Automation Protocol (SCAP), developed
+by the National Institute of Standards and Technology (NIST), was
+created to facilitate this solution, and is an attempt to provide a
+standard that could be used by different products to automate security
+compliance scanning and hardening [@nist-scap13].
 
 OpenSCAP assesses a system's security compliance against established
 baselines and scans for known software vulnerabilities. It provides
@@ -418,13 +421,12 @@ metadata established which target the evidence came from.
 
 | Item                  | Recorded details                                                                                                                                                                                                                                                                   |
 |---                    |---                                                                                                                                                                                                                                                                                 |
-| Target                | Ubuntu Server 24.04.5 LTS; kernel `6.8.0-147-generic` was recorded on baseline VM `scap-b`. The notes I found don’t independently confirm the kernel on the primary experiment VM, `scap-exp01`.                                                                                   |
-| Scanner and content   | OpenSCAP 1.3.9; ComplianceAsCode content 0.1.82; CIS Ubuntu 24.04 Level 1 Server profile (`xccdf_org.ssgproject.content _profile_cis_level1_server`).                                                                                                                               |
+| Target                | Ubuntu Server 24.04.5 LTS; kernel `6.8.0-147-generic` was recorded on baseline VM `scap-b`.                                                                                                                                                                                        |
+| Scanner and content   | OpenSCAP 1.3.9; ComplianceAsCode content 0.1.82; CIS Ubuntu 24.04 Level 1 Server profile (`xccdf_org.ssgproject.content _profile_cis_level1_server`).                                                                                                                              |
 | Attacker              | Parrot Security 7.4 workstation used for the SSH tests.                                                                                                                                                                                                                            |
-| VM state              | Primary run: Proxmox VM 100, `scap-exp01`, with snapshot `exp01-pre` recorded. The baseline notes identify VM 200, `scap-b`, snapshot `b00-clean-os`. Snapshots provided a recovery point; the primary run’s recovery procedure was not tested.                                    |
+| VM state              | Primary run: Proxmox VM 100, `scap-exp01`, with snapshot `exp01-pre` recorded. The baseline notes identify VM 200, `scap-b`, snapshot `b00-clean-os`.                                                                                                                              |
 | Target identification | For the primary run, clones shared the `cis-test` account and IP `10.10.20.136`, so IP alone was insufficient. The run was identified using hostname `scap-exp01`, VM/snapshot notes, and scan metadata. Older notes record `10.10.20.198`; keep that address tied to its own run. |
-| VM/network specs      | Baseline VM `scap-b`: 2 vCPU, 4 GB RAM, 64 GB disk. I found no confirmed Proxmox version, VM 100 resource record, or virtual bridge/VLAN details. The lab notebook’s other resource figures are marked as planned values, so I left them out.                                      |
-
+| VM/network specs      | Baseline VM `scap-b`: 2 vCPU, 4 GB RAM, 64 GB disk.                                                                                                                                                                                                                                |
 : Laboratory Environment {.float}
 
 ## Prepared Baseline
@@ -690,22 +692,48 @@ functionality.
 
 ## Mitre ATT&CK Integration
 
-The prototype also associates selected benchmark rules with curated MITRE ATT\&CK context. The association is supplied as enrichment metadata and matched to a rule using the benchmark identifier, content version, and rule identifier. OpenSCAP does not generate this mapping, and the report presents it as explanatory context rather than as a scanner finding or evidence that an attack occurred.
+The prototype also associates selected benchmark rules with curated
+MITRE ATT\&CK context. The association is supplied as enrichment
+metadata and matched to a rule using the benchmark identifier, content
+version, and rule identifier. OpenSCAP does not generate this mapping,
+and the report presents it as explanatory context rather than as a
+scanner finding or evidence that an attack occurred.
 
-For the SSH example, the root-login control is associated with ATT\&CK technique T1078.003, Valid Accounts: Local Accounts. This is an author-curated relationship: the experiment tests whether a party with an already authorized root key can obtain a direct root session. Before the change, the test succeeds; afterward, it is denied. The report's assessment can therefore describe the observed change in that access path while retaining the ATT\&CK context in both reports.
+For the SSH example, the root-login control is associated with ATT\&CK
+technique T1078.003, Valid Accounts: Local Accounts. This is an
+author-curated relationship: the experiment tests whether a party with
+an already authorized root key can obtain a direct root session. Before
+the change, the test succeeds; afterward, it is denied. The report's
+assessment can therefore describe the observed change in that access
+path while retaining the ATT\&CK context in both reports.
 
-The mapping does not mean that disabling direct root SSH eliminates abuse of valid local accounts. ATT\&CK's technique covers a broader set of behaviors, and this experiment tests only the specified SSH path. The mapping is not an official CIS-to-ATT\&CK mapping, an attack detection, or a measure of risk reduction. Cite the ATT\&CK technique source where you introduce the mapping.
+The mapping does not mean that disabling direct root SSH eliminates
+abuse of valid local accounts. ATT\&CK's technique covers a broader set
+of behaviors, and this experiment tests only the specified SSH path. The
+mapping is not an official CIS-to-ATT\&CK mapping, an attack detection,
+or a measure of risk reduction. Cite the ATT\&CK technique source where
+you introduce the mapping.
 
-For sshd_disable_root_login experiment, the enrichment metadata associates the rule with MITRE ATT&CK technique T1078.003, Valid Accounts: Local Accounts [@mitre-t1078-003]. This association is curated context; it is not a mapping produced by OpenSCAP. In the prepared baseline, the effective SSH setting was PermitRootLogin without-password, and the test workstation obtained a root session using its authorized key. After the intervention set PermitRootLogin no, OpenSCAP reported the rule as passing, the root SSH attempt was denied, and named-account login followed by sudo remained available. The report therefore describes the tested direct-root SSH path as blocked after the change. It retains the ATT&CK reference in both reports because the technique covers broader behavior than this one path.
+For sshd_disable_root_login experiment, the enrichment metadata
+associates the rule with MITRE ATT&CK technique T1078.003, Valid
+Accounts: Local Accounts [@mitre-t1078-003]. This association is curated
+context; it is not a mapping produced by OpenSCAP. In the prepared
+baseline, the effective SSH setting was PermitRootLogin
+without-password, and the test workstation obtained a root session using
+its authorized key. After the intervention set PermitRootLogin no,
+OpenSCAP reported the rule as passing, the root SSH attempt was denied,
+and named-account login followed by sudo remained available. The report
+therefore describes the tested direct-root SSH path as blocked after the
+change. It retains the ATT&CK reference in both reports because the
+technique covers broader behavior than this one path.
 
-| Report input | Before | After |
-|---|---|---|
-| OpenSCAP rule `sshd_disable _root_login` | Fail | Pass |
-| Effective `PermitRootLogin` | `without-password` | `no` |
-| Root SSH test | Successful root session | Authentication denied |
-| Named-account login and sudo | Verified | Verified |
-| ATT&CK context | T1078.003, curated association | Same association; interpretation reflects the new test evidence |
-
+| Report input                             | Before                         | After                                                           |
+|---                                       |---                             |---                                                              |
+| OpenSCAP rule `sshd_disable _root_login` | Fail                           | Pass                                                            |
+| Effective `PermitRootLogin`              | `without-password`             | `no`                                                            |
+| Root SSH test                            | Successful root session        | Authentication denied                                           |
+| Named-account login and sudo             | Verified                       | Verified                                                        |
+| ATT&CK context                           | T1078.003, curated association | Same association; interpretation reflects the new test evidence |
 :Curated ATT&CK context {.float}
 
 ### Data Ingestion and Preprocessing
@@ -881,11 +909,7 @@ example, a heartbeat or service check provides evidence about that
 tested function, but does not prove that every scheduled job behaved
 correctly.
 
-![Disable Root SSH Login example](img/shot1.png)
-![continued](img/shot2.png)
-![continued](img/shot3.png)
-![continued](img/shot4.png)
-
+![Summarizes how ATT&CK context is resolved and incorporated into the report.](img/attack-context-resolution.png)
 
 ## Testing reporting logic
 

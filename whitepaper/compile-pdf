@@ -2,19 +2,19 @@
 #pandoc whitepaper-draft.md -o paper.pdf --pdf-engine=xelatex
 
 # use this when ready to start editing citations
-pandoc whitepaper-draft.md \
-	--standalone \
-	--natbib \
-	-M natbiboptions=numbers,square \
-	-M biblio-style=IEEEtranN \
-	--pdf-engine=xelatex \
-	--bibliography=references.bib \
-	--template=whitepaper-template.tex \
-	-o whitepaper.tex
+#pandoc whitepaper-draft.md \
+#	--standalone \
+#	--natbib \
+#	-M natbiboptions=numbers,square \
+#	-M biblio-style=IEEEtranN \
+#	--pdf-engine=xelatex \
+#	--bibliography=references.bib \
+#	--template=whitepaper-template.tex \
+#	-o whitepaper.tex
 
 xelatex whitepaper.tex
 bibtex whitepaper
 xelatex whitepaper.tex
 xelatex whitepaper.tex
 
-cp whitepaper.pdf $WIN/Downloads/
+#cp whitepaper.pdf $WIN/Downloads/
